@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" role="img" aria-label="Sakshi Taxi Service">
+  <path d="M4 54V24a20 20 0 0 1 40 0v30z" fill="#17191E"/>
+  <path d="M8 32V24a16 16 0 0 1 32 0v8z" fill="#F4B400"/>
+  <path d="M15.5 31.5C15.5 22 32.5 25 32.5 13.5" fill="none" stroke="#17191E" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M15.5 31.5C15.5 22 32.5 25 32.5 13.5" fill="none" stroke="#F4B400" stroke-width="1.1" stroke-dasharray="2.2 2.2"/>
+  <rect x="12" y="38" width="24" height="3" rx="1.5" fill="#F6F0E2"/>
+  <rect x="16" y="45" width="16" height="3" rx="1.5" fill="#F6F0E2"/>
+  <text x="58" y="33" font-family="'Anek Gurmukhi','Arial Narrow',Arial,sans-serif" font-stretch="condensed" font-weight="800" font-size="31" letter-spacing="0.5" fill="#17191E">SAKSHI</text>
+  <text x="59" y="48" font-family="'Figtree',Arial,sans-serif" font-weight="700" font-size="9.6" letter-spacing="2.2" fill="#555A63">TAXI SERVICE · LUDHIANA</text></svg>

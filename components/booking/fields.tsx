@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertCircle, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, MapPin } from "lucide-react";
+import { createPortal } from "react-dom";
 import {
   useEffect,
   useRef,
@@ -97,14 +98,17 @@ export function sanitizePhoneNumber(value: string) {
 }
 
 function useDismissOnOutside<T extends HTMLElement>(
-  ref: { current: T | null },
+  ref: { current: T | null } | Array<{ current: T | null }>,
   open: boolean,
   setOpen: Dispatch<SetStateAction<boolean>>,
 ) {
   useEffect(() => {
     if (!open) return;
     const handlePointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !ref.current?.contains(event.target)) setOpen(false);
+      const refs = Array.isArray(ref) ? ref : [ref];
+      if (event.target instanceof Node && !refs.some((item) => item.current?.contains(event.target as Node))) {
+        setOpen(false);
+      }
     };
     document.addEventListener("pointerdown", handlePointerDown);
     return () => document.removeEventListener("pointerdown", handlePointerDown);
@@ -256,9 +260,11 @@ export function DatePicker({
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const today = useToday();
-  useDismissOnOutside(rootRef, open, setOpen);
+  const calendarRef = useRef<HTMLDivElement>(null);
+  useDismissOnOutside([rootRef, calendarRef], open, setOpen);
   const [month, setMonth] = useState(() => new Date(2000, 0, 1));
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const [calendarPosition, setCalendarPosition] = useState({ top: 0, left: 0 });
   const monthStart = new Date(month.getFullYear(), month.getMonth(), 1);
   const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   const firstWeekday = monthStart.getDay();
@@ -267,6 +273,34 @@ export function DatePicker({
   const displayedDate = selectedDate
     ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" }).format(selectedDate)
     : "";
+
+  useEffect(() => {
+    if (!open) return;
+    const positionCalendar = () => {
+      const trigger = triggerRef.current;
+      const calendar = calendarRef.current;
+      if (!trigger || !calendar) return;
+      const triggerBounds = trigger.getBoundingClientRect();
+      const calendarBounds = calendar.getBoundingClientRect();
+      const gap = 8;
+      const top =
+        triggerBounds.bottom + calendarBounds.height + gap <= window.innerHeight
+          ? triggerBounds.bottom + gap
+          : Math.max(gap, triggerBounds.top - calendarBounds.height - gap);
+      const left = Math.min(
+        Math.max(gap, triggerBounds.left),
+        Math.max(gap, window.innerWidth - calendarBounds.width - gap),
+      );
+      setCalendarPosition({ top, left });
+    };
+    positionCalendar();
+    window.addEventListener("resize", positionCalendar);
+    window.addEventListener("scroll", positionCalendar, true);
+    return () => {
+      window.removeEventListener("resize", positionCalendar);
+      window.removeEventListener("scroll", positionCalendar, true);
+    };
+  }, [open, month]);
 
   return (
     <div ref={rootRef} className="relative">
@@ -293,71 +327,77 @@ export function DatePicker({
         <span className={displayedDate ? "" : "text-ink-muted"}>{displayedDate || "Choose a date"}</span>
         <CalendarDays className="size-5 shrink-0 text-sign" aria-hidden="true" />
       </button>
-      <div
-        id={`${id}-calendar`}
-        role="dialog"
-        aria-label="Choose travel date"
-        hidden={!open}
-        className="absolute z-50 mt-2 w-[min(20rem,calc(100vw-3rem))] rounded-2xl border border-paper-2 bg-milestone p-4 shadow-[var(--shadow-lift)]"
-      >
-        <div className="mb-3 flex items-center justify-between">
-          <button
-            type="button"
-            aria-label="Previous month"
-            onClick={() => setMonth((current) => new Date(current.getFullYear(), current.getMonth() - 1, 1))}
-            className="grid size-10 place-items-center rounded-lg hover:bg-paper"
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            ref={calendarRef}
+            id={`${id}-calendar`}
+            role="dialog"
+            aria-label="Choose travel date"
+            className="fixed z-[1000] max-h-[calc(100dvh-1rem)] w-[min(20rem,calc(100vw-1rem))] overflow-y-auto rounded-2xl border border-paper-2 bg-milestone p-4 shadow-[var(--shadow-lift)]"
+            style={{ top: calendarPosition.top, left: calendarPosition.left }}
           >
-            <ChevronLeft className="size-5" aria-hidden="true" />
-          </button>
-          <p className="font-bold">
-            {new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" }).format(month)}
-          </p>
-          <button
-            type="button"
-            aria-label="Next month"
-            onClick={() => setMonth((current) => new Date(current.getFullYear(), current.getMonth() + 1, 1))}
-            className="grid size-10 place-items-center rounded-lg hover:bg-paper"
-          >
-            <ChevronRight className="size-5" aria-hidden="true" />
-          </button>
-        </div>
-        <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-ink-muted" aria-hidden="true">
-          {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
-            <span key={day} className="py-1">{day}</span>
-          ))}
-        </div>
-        <div className="grid grid-cols-7 gap-1" role="grid" aria-label="Days">
-          {Array.from({ length: firstWeekday }, (_, index) => (
-            <span key={`empty-${index}`} aria-hidden="true" />
-          ))}
-          {Array.from({ length: daysInMonth }, (_, index) => {
-            const day = index + 1;
-            const date = new Date(month.getFullYear(), month.getMonth(), day);
-            const dateValue = isoDate(date);
-            const disabled = Boolean(minimumDate && date < minimumDate);
-            return (
+            <div className="mb-3 flex items-center justify-between">
               <button
-                key={dateValue}
                 type="button"
-                role="gridcell"
-                aria-label={new Intl.DateTimeFormat("en-IN", { dateStyle: "full" }).format(date)}
-                aria-selected={value === dateValue}
-                disabled={disabled}
-                onClick={() => {
-                  onChange(dateValue);
-                  setOpen(false);
-                  triggerRef.current?.focus();
-                }}
-                className={`grid size-9 place-items-center rounded-full text-sm font-medium disabled:cursor-not-allowed disabled:opacity-30 ${
-                  value === dateValue ? "bg-sarson text-asphalt" : "hover:bg-paper"
-                }`}
+                aria-label="Previous month"
+                onClick={() => setMonth((current) => new Date(current.getFullYear(), current.getMonth() - 1, 1))}
+                className="grid size-10 place-items-center rounded-lg hover:bg-paper"
               >
-                {day}
+                <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
-            );
-          })}
-        </div>
-      </div>
+              <p className="font-bold">
+                {new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" }).format(month)}
+              </p>
+              <button
+                type="button"
+                aria-label="Next month"
+                onClick={() => setMonth((current) => new Date(current.getFullYear(), current.getMonth() + 1, 1))}
+                className="grid size-10 place-items-center rounded-lg hover:bg-paper"
+              >
+                <ChevronRight className="size-5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-ink-muted" aria-hidden="true">
+              {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
+                <span key={day} className="py-1">{day}</span>
+              ))}
+            </div>
+            <div className="grid grid-cols-7 gap-1" role="grid" aria-label="Days">
+              {Array.from({ length: firstWeekday }, (_, index) => (
+                <span key={`empty-${index}`} aria-hidden="true" />
+              ))}
+              {Array.from({ length: daysInMonth }, (_, index) => {
+                const day = index + 1;
+                const date = new Date(month.getFullYear(), month.getMonth(), day);
+                const dateValue = isoDate(date);
+                const disabled = Boolean(minimumDate && date < minimumDate);
+                return (
+                  <button
+                    key={dateValue}
+                    type="button"
+                    role="gridcell"
+                    aria-label={new Intl.DateTimeFormat("en-IN", { dateStyle: "full" }).format(date)}
+                    aria-selected={value === dateValue}
+                    disabled={disabled}
+                    onClick={() => {
+                      onChange(dateValue);
+                      setOpen(false);
+                      triggerRef.current?.focus();
+                    }}
+                    className={`grid size-9 place-items-center rounded-full text-sm font-medium disabled:cursor-not-allowed disabled:opacity-30 ${
+                      value === dateValue ? "bg-sarson text-asphalt" : "hover:bg-paper"
+                    }`}
+                  >
+                    {day}
+                  </button>
+                );
+              })}
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

@@ -73,7 +73,18 @@ export function buildBookingMessage(d: BookingDetails) {
   ].join("\n");
 }
 
-/** Opens WhatsApp in a new tab. Must be called from a user event (click/submit). */
+let whatsappWindow: Window | null = null;
+
+/** Opens or reuses this site's WhatsApp tab. Must be called from a user event (click/submit). */
 export function openWhatsApp(text: string) {
-  window.open(waLink(text), "_blank", "noopener,noreferrer");
+  const url = waLink(text);
+  if (whatsappWindow && !whatsappWindow.closed) {
+    whatsappWindow.location.href = url;
+    whatsappWindow.focus();
+    return;
+  }
+
+  whatsappWindow = window.open(url, "sakshi-whatsapp");
+  if (whatsappWindow) whatsappWindow.opener = null;
+  else window.location.assign(url);
 }

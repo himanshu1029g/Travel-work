@@ -272,7 +272,7 @@ export function BookingForm({ placeSuggestions }: { placeSuggestions: string[] }
           WhatsApp will open with your message ready. Just tap Send.
         </p>
         <p role="status" aria-live="polite" className="mt-2 text-sm font-semibold text-sign">
-          {sent ? "WhatsApp opened in a new tab. If it did not open, please allow pop-ups or call us." : ""}
+          {sent ? "WhatsApp opened with your message ready. Tap Send there to complete the booking." : ""}
         </p>
       </div>
     </form>

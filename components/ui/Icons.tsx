@@ -30,22 +30,3 @@ export function InstagramIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
-
-/** The milestone mark (logo icon). Colours via props so it works on light and dark. */
-export function MilestoneMark({
-  body = "var(--color-asphalt)",
-  cap = "var(--color-sarson)",
-  lines = "var(--color-paper)",
-  ...props
-}: SVGProps<SVGSVGElement> & { body?: string; cap?: string; lines?: string }) {
-  return (
-    <svg viewBox="0 0 48 56" aria-hidden="true" focusable="false" {...props}>
-      <path d="M4 54V24a20 20 0 0 1 40 0v30z" fill={body} />
-      <path d="M8 32V24a16 16 0 0 1 32 0v8z" fill={cap} />
-      <path d="M15.5 31.5C15.5 22 32.5 25 32.5 13.5" fill="none" stroke={body} strokeWidth="5.2" strokeLinecap="round" />
-      <path d="M15.5 31.5C15.5 22 32.5 25 32.5 13.5" fill="none" stroke={cap} strokeWidth="1.1" strokeDasharray="2.2 2.2" />
-      <rect x="12" y="38" width="24" height="3" rx="1.5" fill={lines} />
-      <rect x="16" y="45" width="16" height="3" rx="1.5" fill={lines} />
-    </svg>
-  );
-}

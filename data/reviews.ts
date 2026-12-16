@@ -39,9 +39,9 @@ export const reviews: Review[] = [
   {
     name: "Neha M.",
     place: "BRS Nagar",
-    trip: "Local, 8 hr rental",
+    trip: "Round trip to Shimla",
     rating: 4,
-    text: "Used the 8 hour package for wedding shopping. Driver was patient with all the stops. Only wish the AC was a bit stronger in the afternoon.",
+    text: "Family trip to Shimla and back. Driver was patient with all our stops and careful on the hill road. Only wish the AC was a bit stronger in the afternoon.",
     isSample: true,
   },
   {

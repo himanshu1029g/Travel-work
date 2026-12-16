@@ -30,7 +30,7 @@ export default function FleetPage() {
           ))}
         </ul>
         <p className="mt-8 text-sm text-ink-muted">
-          Illustrations shown; actual model and colour may vary. Per-km prices are the lowest rate for that car (local trips) and are placeholders.
+          Illustrations shown; actual model and colour may vary. Per-km prices are the lowest rate for that car (outstation trips) and are placeholders.
           Tempo Traveller in 17 and 25 seats and Urbania in 17 seats are available on request.
         </p>
       </Container>

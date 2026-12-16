@@ -18,7 +18,7 @@ export function TripTypeTabs({
   return (
     <fieldset>
       <legend className={`mb-1.5 text-sm font-semibold ${dark ? "text-paper" : "text-asphalt"}`}>Trip type</legend>
-      <div className={`grid grid-cols-2 gap-1 rounded-2xl p-1 sm:grid-cols-4 ${dark ? "bg-asphalt-2" : "bg-paper-2"}`}>
+      <div className={`grid grid-cols-3 gap-1 rounded-2xl p-1 ${dark ? "bg-asphalt-2" : "bg-paper-2"}`}>
         {tripTypes.map((t) => {
           const id = `${name}-${t.value}`;
           return (
@@ -34,7 +34,7 @@ export function TripTypeTabs({
               />
               <label
                 htmlFor={id}
-                className={`flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors duration-150 peer-checked:bg-sarson peer-checked:text-asphalt peer-checked:shadow-sm peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign ${
+                className={`flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-2 text-sm font-semibold transition-colors duration-150 peer-checked:bg-sarson peer-checked:text-asphalt peer-checked:shadow-sm peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign ${
                   dark ? "text-paper hover:bg-asphalt-3" : "text-asphalt hover:bg-milestone"
                 }`}
               >

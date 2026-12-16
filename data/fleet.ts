@@ -38,9 +38,9 @@ export const fleet: Vehicle[] = [
     category: "Economy",
     seats: 4,
     luggage: "2 small bags",
-    bestFor: "City errands, station drops, solo or couple trips",
+    bestFor: "Short intercity hops like Jalandhar or Chandigarh, solo or couple trips",
     description:
-      "Swift, WagonR or similar. Easy to park in old-city lanes and the lightest on your pocket for short rides.",
+      "Swift, WagonR or similar. Light on your pocket for shorter one-way trips with light luggage.",
     image: "/images/fleet/hatchback.svg",
     imageAlt: "Illustration of a compact hatchback taxi",
   },

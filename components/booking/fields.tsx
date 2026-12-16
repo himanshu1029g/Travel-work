@@ -15,7 +15,7 @@ import {
 } from "react";
 
 export const inputClass =
-  "block w-full min-h-12 rounded-xl border-[1.5px] border-paper-2 bg-milestone px-3.5 py-2.5 text-base text-asphalt placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 hover:border-asphalt-3/40 focus:border-asphalt focus:outline-none focus:ring-4 focus:ring-sarson/40 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/20";
+  "block w-full min-h-12 rounded-xl border-[1.5px] border-paper-2 bg-milestone px-3.5 py-2.5 text-base text-asphalt placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 hover:border-asphalt-3/40 focus:border-asphalt focus:outline-hidden focus:ring-4 focus:ring-sarson/40 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/20";
 
 /** Label + control + error message, wired for screen readers. */
 export function Field({

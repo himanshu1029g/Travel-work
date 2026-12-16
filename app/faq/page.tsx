@@ -12,7 +12,7 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 export const metadata = pageMetadata({
   title: "FAQ: Booking, Fares, Airport & Outstation Taxi",
   description:
-    "Answers about booking a taxi in Ludhiana: how fares work, one-way trips, payment, airport pickups, night travel, luggage, tolls, cancellations and rentals.",
+    "Answers about booking a taxi in Ludhiana: how fares work, one-way trips, payment, airport pickups, night travel, luggage, tolls and cancellations.",
   path: "/faq/",
 });
 

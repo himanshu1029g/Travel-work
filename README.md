@@ -1,6 +1,6 @@
 # Sakshi Taxi Service — website
 
-A multi-page website for **Sakshi Taxi Service, Ludhiana**: local, outstation, airport and one-way cabs,
+A multi-page website for **Sakshi Taxi Service, Ludhiana**: outstation (one-way and round-trip) and airport cabs,
 tempo travellers and Urbania. It runs entirely in the browser. Every booking enquiry opens **WhatsApp**
 with a ready-made message, so there is no backend, database or email server.
 
@@ -15,9 +15,9 @@ with a ready-made message, so there is no backend, database or email server.
 | --- | --- |
 | `/` | Home: animated hero with quick booking, city ticker, services, why us, fleet, fare teaser, popular routes, how it works, stats, reviews, FAQ, CTA |
 | `/book/` | Full booking form (validation + WhatsApp). Accepts prefill: `?vehicle=sedan&seats=17&trip=airport&from=…&to=…&date=YYYY-MM-DD&notes=…` |
-| `/fare-estimator/` | Fare estimator (vehicle × trip type × route/custom km × round trip), rate card, rental packages |
+| `/fare-estimator/` | Fare estimator (vehicle × trip type × route/custom km × round trip), rate card |
 | `/fleet/` | 7 vehicles with seats, luggage, AC, per-km "from" price, book buttons |
-| `/services/` | 7 services with anchors (`#local`, `#outstation`, `#airport`, …) |
+| `/services/` | 5 services with anchors (`#outstation`, `#airport`, …) |
 | `/routes/` | All routes grouped by hub, with a live filter |
 | `/routes/<slug>/` | 17 route pages with unique copy, fare table, road notes, tips, FAQ (+ JSON-LD) |
 | `/about/`, `/faq/`, `/contact/` | About, FAQ (FAQPage JSON-LD), contact form + Google Map |

@@ -13,13 +13,13 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="on-dark relative bg-asphalt text-paper">
-      <div aria-hidden="true" className="lane-dashes absolute inset-x-0 top-0" />
+      <div aria-hidden="true" data-lane-scrub className="lane-dashes absolute inset-x-0 top-0" />
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:py-16">
         <div>
-          <Logo tone="dark" />
+          <Logo tone="dark" className="-ml-1" />
           <p className="mt-4 max-w-xs text-on-dark-muted">
-            A Ludhiana taxi service for local rides, outstation trips and airport transfers. Clean cars, polite
-            drivers, clear fares.
+            Outstation and airport taxi from Ludhiana: one-way and round trips across North India. Clean cars,
+            polite drivers, clear fares.
           </p>
           <p lang="pa" className="signage mt-4 text-xl font-bold text-sarson [text-transform:none]">
             {site.taglinePa}

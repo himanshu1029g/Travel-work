@@ -2,12 +2,14 @@ import Link from "next/link";
 import { Calculator } from "lucide-react";
 import { getRoute } from "@/data/routes";
 import { getVehicle, type VehicleId } from "@/data/fleet";
-import { fareDisclaimer, rentalIncluded, rentalPlans } from "@/data/fares";
+import { fareDisclaimer, rates } from "@/data/fares";
 import { estimateFare } from "@/lib/fare";
 import { formatINR } from "@/lib/format";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonClass } from "@/components/ui/Button";
+
+const rateCars: VehicleId[] = ["sedan", "ertiga", "innova-crysta", "tempo-traveller"];
 
 const examples: { slug: string; vehicle: VehicleId }[] = [
   { slug: "ludhiana-to-chandigarh", vehicle: "sedan" },
@@ -55,33 +57,33 @@ export function FareTeaser() {
 
         <div className="reveal">
           <h3 className="text-2xl font-extrabold sm:text-3xl">
-            Rental packages <span className="text-ink-muted">· {rentalIncluded.hours} hr / {rentalIncluded.km} km</span>
+            Per-km rates <span className="text-ink-muted">· outstation &amp; airport</span>
           </h3>
           <p className="mt-2 text-ink-muted">
-            Keep the car and driver for the day. Every plan includes {rentalIncluded.hours} hours and {rentalIncluded.km} km.
+            One-way fares on popular routes, round trips with waiting, and airport runs timed to your flight.
           </p>
           <div className="mt-5 overflow-x-auto rounded-2xl border border-paper-2">
             <table className="w-full min-w-[22rem] text-left text-sm">
-              <caption className="sr-only">Rental plans with seating and extra per-km rate</caption>
+              <caption className="sr-only">Per-km rate for outstation and airport trips by car</caption>
               <thead className="bg-asphalt text-paper">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">Vehicle</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Seating</th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">Extra km</th>
+                  <th scope="col" className="px-4 py-3 text-right font-semibold">Outstation</th>
+                  <th scope="col" className="px-4 py-3 text-right font-semibold">Airport</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-paper-2 bg-milestone">
-                {rentalPlans.map((p) => (
-                  <tr key={`${p.vehicle}-${p.seating}`}>
-                    <td className="px-4 py-3 font-medium">{p.vehicle}</td>
-                    <td className="px-4 py-3 text-ink-muted">{p.seating}</td>
-                    <td className="px-4 py-3 text-right font-semibold tabular-nums">{formatINR(p.extraPerKm)}/km</td>
+                {rateCars.map((id) => (
+                  <tr key={id}>
+                    <th scope="row" className="px-4 py-3 font-medium">{getVehicle(id)?.label}</th>
+                    <td className="px-4 py-3 text-right font-semibold tabular-nums">{formatINR(rates[id].outstation.perKm)}/km</td>
+                    <td className="px-4 py-3 text-right font-semibold tabular-nums">{formatINR(rates[id].airport.perKm)}/km</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-sm text-ink-muted">Placeholder rates. Package price confirmed on WhatsApp.</p>
+          <p className="mt-3 text-sm text-ink-muted">Placeholder rates. Exact fare confirmed on WhatsApp.</p>
         </div>
       </Container>
     </section>

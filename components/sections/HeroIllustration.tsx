@@ -36,10 +36,10 @@ export function HeroIllustration({ className = "" }: { className?: string }) {
       <g clipPath="url(#hero-frame)">
         <rect width="600" height="520" fill="url(#hero-sky)" />
         {/* sun */}
-        <circle className="hero-sun" cx="420" cy="196" r="92" fill="#FBE6A6" opacity="0.7" />
+        <circle data-hero-sun cx="420" cy="196" r="92" fill="#FBE6A6" opacity="0.7" />
         <circle cx="420" cy="196" r="58" fill="#FFF6DA" />
         {/* birds */}
-        <path className="hero-birds" d="M150 120q8-8 16 0q8-8 16 0M196 98q6-6 12 0q6-6 12 0" fill="none" stroke="#3A3E47" strokeWidth="2.5" strokeLinecap="round" />
+        <path data-hero-birds d="M150 120q8-8 16 0q8-8 16 0M196 98q6-6 12 0q6-6 12 0" fill="none" stroke="#3A3E47" strokeWidth="2.5" strokeLinecap="round" />
         {/* far tree line (kikar / shisham silhouettes) */}
         <path
           d="M0 252c20-14 36-10 50-4 10-16 34-18 46-4 12-10 30-8 40 4 18-12 40-10 52 2h60c10-12 30-14 42-2 14-14 38-12 48 2h30c12-14 34-12 44 0 14-10 34-10 46 2 16-14 40-12 52 0 14-8 30-8 44 0 12-12 32-10 46 0V262H0Z"
@@ -61,7 +61,7 @@ export function HeroIllustration({ className = "" }: { className?: string }) {
         ))}
         {/* taxi driving away towards the horizon (rear view) */}
         <g transform="translate(306 286)">
-          <g className="hero-taxi">
+          <g data-hero-taxi>
           <rect x="-24" y="-8" width="48" height="26" rx="7" fill="#FFFDF7" />
           <rect x="-18" y="-20" width="36" height="16" rx="6" fill="#FFFDF7" />
           <rect x="-15" y="-17" width="30" height="10" rx="3" fill="#2F3B48" />
@@ -71,11 +71,17 @@ export function HeroIllustration({ className = "" }: { className?: string }) {
           <rect x="-7" y="10" width="14" height="5" rx="1" fill="#F4B400" />
           <rect x="-22" y="17" width="8" height="6" rx="2" fill="#17191E" />
           <rect x="14" y="17" width="8" height="6" rx="2" fill="#17191E" />
+          {/* speed lines streaming behind the cab (animated by GSAP, invisible at rest) */}
+          <g data-hero-speed stroke="#FFFDF7" strokeWidth="2" strokeLinecap="round" opacity="1">
+            <line x1="-18" y1="28" x2="-18" y2="38" opacity="0" />
+            <line x1="0" y1="30" x2="0" y2="42" opacity="0" />
+            <line x1="18" y1="28" x2="18" y2="38" opacity="0" />
+          </g>
           </g>
         </g>
         {/* milestone in the foreground */}
         <g transform="translate(470 318)">
-          <g className="hero-milestone">
+          <g data-hero-milestone>
           <ellipse cx="50" cy="196" rx="70" ry="10" fill="#17191E" opacity="0.18" />
           <path d="M0 196V58A50 50 0 0 1 100 58V196Z" fill="#FFFDF7" stroke="#17191E" strokeWidth="3" />
           <path d="M5 70V58a45 45 0 0 1 90 0v12Z" fill="#F4B400" />

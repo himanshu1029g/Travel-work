@@ -41,14 +41,12 @@ export function QuickBooking({ placeSuggestions }: { placeSuggestions: string[] 
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
   };
 
-  const toOptional = trip === "local";
-
   function onSubmit(ev: FormEvent) {
     ev.preventDefault();
     const e: Errors = {};
     if (v.name.trim() && !isValidPersonName(v.name)) e.name = "Use letters only for your name.";
     if (!v.from.trim()) e.from = "Where should we pick you up?";
-    if (!toOptional && !v.to.trim()) e.to = "Where are you going?";
+    if (!v.to.trim()) e.to = "Where are you going?";
     if (!v.date) e.date = "Choose a date.";
     else if (!isValidISODate(v.date)) e.date = "Choose a valid date.";
     else if (today && v.date < today) e.date = "The date cannot be in the past.";
@@ -90,7 +88,7 @@ export function QuickBooking({ placeSuggestions }: { placeSuggestions: string[] 
             onChange={(value) => set("from", value)}
           />
         </Field>
-        <Field id={ids("to")} label={trip === "airport" ? "To (airport or address)" : "To"} optional={toOptional} error={errors.to}>
+        <Field id={ids("to")} label={trip === "airport" ? "To (airport or address)" : "To"} error={errors.to}>
           <PlaceAutocomplete
             id={ids("to")}
             value={v.to}

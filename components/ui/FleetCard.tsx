@@ -18,8 +18,8 @@ export function FleetCard({
   const H = headingLevel;
   const seats = vehicle.seatOptions ? vehicle.seatOptions.join(" / ") : String(vehicle.seats);
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-paper-2 bg-milestone shadow-[var(--shadow-stone)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
-      <div className="relative bg-gradient-to-b from-sarson-soft to-milestone px-4 pt-6">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-paper-2 bg-milestone shadow-[var(--shadow-stone)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+      <div className="relative overflow-hidden bg-gradient-to-b from-sarson-soft to-milestone px-4 pb-2 pt-6">
         <span className="absolute left-4 top-4 rounded-full bg-asphalt px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-paper">
           {vehicle.category}
         </span>
@@ -31,8 +31,10 @@ export function FleetCard({
           height={150}
           loading="lazy"
           decoding="async"
-          className="mx-auto aspect-[32/15] w-full max-w-xs object-contain"
+          className="relative mx-auto aspect-[32/15] w-full max-w-xs object-contain transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:translate-x-2"
         />
+        {/* road under the car */}
+        <div aria-hidden="true" className="lane-dashes absolute inset-x-0 bottom-1 h-1 opacity-40 transition-opacity duration-300 group-hover:opacity-80" />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <H className="text-2xl font-extrabold">{vehicle.name}</H>

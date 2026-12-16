@@ -168,9 +168,6 @@
       flex: 0 0 84%;
       scroll-snap-align: start;
     }
-    .rail > .reveal {
-      animation: none;
-    }
   }
 
   /* Hide number spinners on numeric inputs */
@@ -185,31 +182,28 @@
 }
 
 /* ------------------------------------------------------------------
-   Motion. CSS scroll-driven reveal: zero JS, and content is never
-   hidden in browsers that do not support it.
+   Motion (GSAP, see components/motion). An inline script in the root layout
+   adds html.motion-ok before first paint; GSAP then adds .gsap-ready. If GSAP
+   never starts (3 s), the script removes .motion-ok so nothing stays hidden.
+   Reduced motion: none of these pre-hide rules apply.
 ------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+  html.motion-ok .reveal,
+  html.motion-ok [data-hero="eyebrow"],
+  html.motion-ok [data-hero="fade"],
+  html.motion-ok [data-hero="chip"],
+  html.motion-ok [data-hero="art"],
+  html.motion-ok [data-hero="badge"],
+  html.motion-ok [data-hero-taxi],
+  html.motion-ok [data-hero-milestone] {
+    opacity: 0;
   }
-  .hero-enter > * {
-    animation: var(--animate-rise);
+  html.motion-ok .hero-word {
+    transform: translateY(110%);
   }
-  .hero-enter > *:nth-child(2) {
-    animation-delay: 60ms;
-  }
-  .hero-enter > *:nth-child(3) {
-    animation-delay: 120ms;
-  }
-  .hero-enter > *:nth-child(4) {
-    animation-delay: 180ms;
-  }
-  .hero-enter > *:nth-child(5) {
-    animation-delay: 240ms;
+  html.motion-ok [data-hero="underline"] {
+    transform: scaleX(0);
+    transform-origin: left center;
   }
 }
 
@@ -245,50 +239,6 @@
     animation-play-state: paused;
   }
 
-  /* Hero copy: staggered rise. The H1 only slides (no opacity) so LCP is not delayed. */
-  .hero-stagger > * {
-    animation: rise 0.6s var(--ease-out-soft) both;
-  }
-  /* The H1 is the LCP element: keep it static, animate its underline instead */
-  .hero-stagger > h1 {
-    animation: none;
-  }
-  .hero-underline {
-    transform-origin: left center;
-    animation: draw-line 0.7s 0.35s var(--ease-out-soft) both;
-  }
-  .hero-stagger > *:nth-child(2) { animation-delay: 40ms; }
-  .hero-stagger > *:nth-child(3) { animation-delay: 120ms; }
-  .hero-stagger > *:nth-child(4) { animation-delay: 200ms; }
-  .hero-stagger > *:nth-child(5) { animation-delay: 280ms; }
-  .chip-pop > * {
-    animation: pop 0.45s var(--ease-out-soft) both;
-  }
-  .chip-pop > *:nth-child(1) { animation-delay: 360ms; }
-  .chip-pop > *:nth-child(2) { animation-delay: 420ms; }
-  .chip-pop > *:nth-child(3) { animation-delay: 480ms; }
-  .chip-pop > *:nth-child(4) { animation-delay: 540ms; }
-
-  /* Hero illustration life */
-  .hero-taxi {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: drive-away 7s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-  .hero-sun {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: glow 6s ease-in-out infinite;
-  }
-  .hero-birds {
-    animation: birds 14s ease-in-out infinite;
-  }
-  .hero-milestone {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: plant 0.7s 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-  }
-
   /* WhatsApp floating button: soft pulse ring */
   .pulse-ring::after {
     content: "";
@@ -309,61 +259,6 @@
 @keyframes ticker {
   to {
     transform: translateX(-50%);
-  }
-}
-@keyframes draw-line {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes drive-away {
-  0% {
-    opacity: 0;
-    transform: translateY(150px) scale(1.9);
-  }
-  12% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-26px) scale(0.25);
-  }
-}
-@keyframes glow {
-  50% {
-    transform: scale(1.08);
-    opacity: 0.85;
-  }
-}
-@keyframes birds {
-  50% {
-    transform: translate(28px, -10px);
-  }
-}
-@keyframes plant {
-  from {
-    opacity: 0;
-    transform: translateY(-40px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 @keyframes pulse {

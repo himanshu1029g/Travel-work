@@ -9,9 +9,9 @@ import { Stats } from "@/components/sections/Stats";
 import { CTA } from "@/components/sections/CTA";
 
 export const metadata = pageMetadata({
-  title: "About Us: A Local Ludhiana Taxi Service",
+  title: "About Us: A Ludhiana Outstation & Airport Taxi Service",
   description:
-    "Sakshi Taxi Service is a family-run Ludhiana cab service built on punctuality, clean cars, honest fares and local road knowledge. Meet our standards.",
+    "Sakshi Taxi Service is a family-run Ludhiana cab service built on punctuality, clean cars, honest fares and highway know-how. Meet our standards.",
   path: "/about/",
 });
 
@@ -39,7 +39,7 @@ export default function AboutPage() {
             WhatsApp, a real person from Ludhiana answers, and the fare you agree on is the fare you pay.
           </p>
           <p className="font-semibold text-asphalt">
-            Simple. Local. <span lang="pa">ਭਰੋਸੇਯੋਗ</span> (reliable).
+            Simple. Honest. <span lang="pa">ਭਰੋਸੇਯੋਗ</span> (reliable).
           </p>
           <p className="text-sm">[Placeholder story. Replace with the owner&rsquo;s own words.]</p>
         </div>

@@ -17,7 +17,8 @@ export function Reviews() {
         <ul className="rail mt-10 gap-5 sm:columns-2 lg:columns-3" aria-label="Reviews, swipe for more">
           {reviews.map((r) => (
             <li key={r.name} className="reveal break-inside-avoid sm:mb-5">
-              <figure className="rounded-2xl border border-paper-2 bg-milestone p-6 shadow-[var(--shadow-stone)]">
+              <figure className="relative overflow-hidden rounded-2xl border border-paper-2 bg-milestone p-6 shadow-[var(--shadow-stone)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+                <span aria-hidden="true" className="signage pointer-events-none absolute -right-1 -top-6 text-[7rem] leading-none text-sarson/25">“</span>
                 <div className="flex gap-0.5" role="img" aria-label={`${r.rating} out of 5 stars`}>
                   {Array.from({ length: 5 }, (_, i) => (
                     <Star

@@ -9,12 +9,11 @@ export function waLink(text: string = DEFAULT_WA_TEXT) {
 
 export const telLink = `tel:${site.phone.tel}`;
 
-export type TripType = "one-way" | "airport" | "local" | "round-trip";
+export type TripType = "one-way" | "airport" | "round-trip";
 
 export const tripTypes: { value: TripType; label: string }[] = [
   { value: "one-way", label: "One way" },
   { value: "airport", label: "Airport" },
-  { value: "local", label: "Local" },
   { value: "round-trip", label: "Round trip" },
 ];
 

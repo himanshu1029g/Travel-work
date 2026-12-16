@@ -8,7 +8,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How is the fare decided?",
-    a: "The fare is a base fare plus a per-kilometre rate that depends on the car you choose and the type of trip (local, outstation or airport). Tolls, parking and state permits are extra. We always confirm the final fare on WhatsApp before the trip, so there are no surprises.",
+    a: "The fare is a base fare plus a per-kilometre rate that depends on the car you choose and the type of trip (outstation or airport). Tolls, parking and state permits are extra. We always confirm the final fare on WhatsApp before the trip, so there are no surprises.",
   },
   {
     q: "Do you offer one-way outstation taxis?",
@@ -41,10 +41,6 @@ export const faqs: Faq[] = [
   {
     q: "Who pays for tolls and parking?",
     a: "Tolls, parking, state entry taxes and permits are paid on the way and are not included in the estimated fare. We tell you the expected amount for your route when we confirm the booking.",
-  },
-  {
-    q: "What is included in the 8 hour / 80 km rental package?",
-    a: "The car and driver are with you for up to 8 hours and 80 km within the city and nearby areas, ideal for shopping, weddings or meetings. Extra kilometres and extra hours are charged at the rates shown on the fare page.",
   },
   {
     q: "Can I book a car for a long trip of several days?",

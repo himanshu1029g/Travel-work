@@ -5,6 +5,7 @@ import { SITE_URL, site } from "@/data/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
+import { ScrollMotion } from "@/components/motion/ScrollMotion";
 
 // Display: Anek Gurmukhi (condensed signage feel). Same family, loaded as two instances:
 // Latin glyphs are preloaded (every heading uses them); Gurmukhi glyphs are only used by the
@@ -56,10 +57,15 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Runs before first paint: lets CSS pre-hide elements that GSAP will reveal (no flash).
+// Safety net: if GSAP has not started within 3 s, show everything again.
+const motionBootstrap = `(function(d){d.classList.add("motion-ok");setTimeout(function(){if(!d.classList.contains("gsap-ready"))d.classList.remove("motion-ok")},3000)})(document.documentElement)`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${anek.variable} ${anekPa.variable} ${figtree.variable} antialiased`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${anek.variable} ${anekPa.variable} ${figtree.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+        <script dangerouslySetInnerHTML={{ __html: motionBootstrap }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-sarson focus:px-4 focus:py-3 focus:font-bold focus:text-asphalt"
@@ -72,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <FloatingActions />
+        <ScrollMotion />
       </body>
     </html>
   );

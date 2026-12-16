@@ -11,7 +11,7 @@ import { BookingForm } from "@/components/booking/BookingForm";
 export const metadata = pageMetadata({
   title: "Book a Cab in Ludhiana on WhatsApp",
   description:
-    "Book a taxi in Ludhiana in under a minute. Fill pickup, drop, date and car, then send it on WhatsApp. Local, outstation, airport and round trips, 24x7.",
+    "Book a taxi in Ludhiana in under a minute. Fill pickup, drop, date and car, then send it on WhatsApp. One-way, round-trip outstation and airport cabs, 24x7.",
   path: "/book/",
 });
 
@@ -27,7 +27,7 @@ export default function BookPage() {
       <JsonLd
         data={serviceJsonLd({
           name: "Taxi booking in Ludhiana",
-          description: "Book local, outstation and airport taxis in Ludhiana on WhatsApp.",
+          description: "Book outstation and airport taxis from Ludhiana on WhatsApp.",
           path: "/book/",
           areaServed: [...site.areaServed],
         })}

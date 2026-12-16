@@ -13,9 +13,9 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 import { CTA } from "@/components/sections/CTA";
 
 export const metadata = pageMetadata({
-  title: "Taxi Services in Ludhiana: Local, Outstation, Airport",
+  title: "Taxi Services from Ludhiana: Outstation & Airport",
   description:
-    "Local cabs, one-way outstation taxis, airport transfers, 8 hr/80 km rentals, corporate, wedding cabs and Tempo Traveller on rent in Ludhiana. Book on WhatsApp.",
+    "One-way and round-trip outstation taxis, airport transfers, corporate and wedding travel, and Tempo Traveller on rent from Ludhiana. Book on WhatsApp.",
   path: "/services/",
 });
 

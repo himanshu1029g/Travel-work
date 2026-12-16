@@ -52,7 +52,7 @@ export function Header() {
       {/* Main bar */}
       <header className="sticky top-0 z-50 border-b border-paper-2 bg-paper/95 backdrop-blur-sm supports-[backdrop-filter]:bg-paper/85">
         <Container className="flex h-[4.5rem] items-center justify-between gap-3">
-          <Logo />
+          <Logo preload />
           <nav aria-label="Main" className="hidden lg:block">
             <NavLinks />
           </nav>

@@ -1,4 +1,4 @@
-// Generates the original SVG logo files and fleet illustrations into /public/images.
+// Generates the original SVG fleet illustrations into /public/images.
 // Run: node scripts/generate-svgs.mjs   (re-run only if you change the shapes below)
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -23,33 +23,8 @@ const C = {
   hub: "#B9BDC6",
 };
 
-/* ---------------- Logo ---------------- */
-// Milestone stone: rounded top, sarson cap with a road-curve "S", two inscription lines.
-const mark = (body = C.asphalt, cap = C.sarson, lines = C.paper) => `
-  <path d="M4 54V24a20 20 0 0 1 40 0v30z" fill="${body}"/>
-  <path d="M8 32V24a16 16 0 0 1 32 0v8z" fill="${cap}"/>
-  <path d="M15.5 31.5C15.5 22 32.5 25 32.5 13.5" fill="none" stroke="${body}" stroke-width="5.2" stroke-linecap="round"/>
-  <path d="M15.5 31.5C15.5 22 32.5 25 32.5 13.5" fill="none" stroke="${cap}" stroke-width="1.1" stroke-dasharray="2.2 2.2"/>
-  <rect x="12" y="38" width="24" height="3" rx="1.5" fill="${lines}"/>
-  <rect x="16" y="45" width="16" height="3" rx="1.5" fill="${lines}"/>`;
-
-out(
-  "images/logo/mark.svg",
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" role="img" aria-label="Sakshi Taxi Service">${mark()}</svg>`,
-);
-
-const wordmark = (text, sub) => `
-  <text x="58" y="33" font-family="'Anek Gurmukhi','Arial Narrow',Arial,sans-serif" font-stretch="condensed" font-weight="800" font-size="31" letter-spacing="0.5" fill="${text}">SAKSHI</text>
-  <text x="59" y="48" font-family="'Figtree',Arial,sans-serif" font-weight="700" font-size="9.6" letter-spacing="2.2" fill="${sub}">TAXI SERVICE · LUDHIANA</text>`;
-
-out(
-  "images/logo/logo.svg",
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" role="img" aria-label="Sakshi Taxi Service">${mark()}${wordmark(C.asphalt, "#555A63")}</svg>`,
-);
-out(
-  "images/logo/logo-dark.svg",
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" role="img" aria-label="Sakshi Taxi Service">${mark(C.paper, C.sarson, C.asphalt)}${wordmark(C.paper, "#B9BDC6")}</svg>`,
-);
+/* Logo files live in public/images/logo (sakshi-logo-*.svg, sakshi-mark.svg) and are
+   maintained by hand; they are no longer generated here. */
 
 /* ---------------- Fleet ---------------- */
 const vehicles = {

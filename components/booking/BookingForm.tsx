@@ -107,8 +107,6 @@ export function BookingForm({ placeSuggestions }: { placeSuggestions: string[] }
     setSent(false);
   };
 
-  const dropOptional = v.tripType === "local";
-
   function validate(values: Values): Errors {
     const e: Errors = {};
     if (!values.name.trim()) e.name = "Please enter your name.";
@@ -116,7 +114,7 @@ export function BookingForm({ placeSuggestions }: { placeSuggestions: string[] }
     if (!values.phone.trim()) e.phone = "Please enter your mobile number.";
     else if (!normaliseIndianMobile(values.phone)) e.phone = "Enter a valid 10-digit Indian mobile number, e.g. 98765 43210.";
     if (!values.pickup.trim()) e.pickup = "Please enter the pickup location.";
-    if (!dropOptional && !values.drop.trim()) e.drop = "Please enter the drop location.";
+    if (!values.drop.trim()) e.drop = "Please enter the drop location.";
     if (!values.date) e.date = "Please choose a travel date.";
     else if (!isValidISODate(values.date)) e.date = "Please choose a valid travel date.";
     else if (today && values.date < today) e.date = "The date cannot be in the past.";
@@ -196,7 +194,7 @@ export function BookingForm({ placeSuggestions }: { placeSuggestions: string[] }
             onChange={(value) => set("pickup", value)}
           />
         </Field>
-        <Field id="drop" label="Drop location" optional={dropOptional} error={errors.drop}>
+        <Field id="drop" label="Drop location" error={errors.drop}>
           <PlaceAutocomplete
             id="drop"
             value={v.drop}

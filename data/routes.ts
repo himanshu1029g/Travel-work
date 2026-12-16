@@ -45,7 +45,7 @@ const routeList: RouteInput[] = [
     h1: "Ludhiana to Chandigarh Taxi",
     metaTitle: "Ludhiana to Chandigarh Taxi | One Way & Round Trip Cab",
     metaDescription:
-      "Book a Ludhiana to Chandigarh taxi with a polite local driver. Clean AC sedan, Ertiga or Innova, one way or round trip. Fare estimate and booking on WhatsApp.",
+      "Book a Ludhiana to Chandigarh taxi with a polite, experienced driver. Clean AC sedan, Ertiga or Innova, one way or round trip. Fare estimate and booking on WhatsApp.",
     intro:
       "Chandigarh is the trip we drive most often. Some passengers are heading to PGI for an appointment, some to the Secretariat, some just to spend a Sunday at Sukhna Lake. We pick you up from your door in Ludhiana and drop you right at the gate in Chandigarh, Mohali or Panchkula.",
     roadNotes:
@@ -153,7 +153,7 @@ const routeList: RouteInput[] = [
     h1: "Ludhiana to Jalandhar Taxi",
     metaTitle: "Ludhiana to Jalandhar Taxi | Quick One Way Cab",
     metaDescription:
-      "Quick Ludhiana to Jalandhar taxi for business, LPU or family visits. Hatchback, sedan or MUV with a local driver. Book in seconds on WhatsApp.",
+      "Quick Ludhiana to Jalandhar taxi for business, LPU or family visits. Hatchback, sedan or MUV with an experienced driver. Book in seconds on WhatsApp.",
     intro:
       "Jalandhar is close enough for a quick meeting and back. We drive traders heading to the sports goods market, students going to LPU in Phagwara, and families visiting relatives in the cantonment area.",
     roadNotes:
@@ -513,7 +513,7 @@ const routeList: RouteInput[] = [
     h1: "Delhi to Ludhiana Taxi",
     metaTitle: "Delhi to Ludhiana Taxi | One Way Cab to Ludhiana",
     metaDescription:
-      "Book a Delhi to Ludhiana taxi for a comfortable drive home. Pickup from any Delhi NCR address or IGI Airport. Local Ludhiana drivers, fares on WhatsApp.",
+      "Book a Delhi to Ludhiana taxi for a comfortable drive home. Pickup from any Delhi NCR address or IGI Airport. Experienced Ludhiana drivers, fares on WhatsApp.",
     intro:
       "Coming back to Ludhiana from Delhi after a wedding, a visa interview or a long flight? We send a Ludhiana driver to pick you up anywhere in Delhi NCR, so the ride home feels like it has already started.",
     roadNotes:
@@ -621,7 +621,7 @@ const routeList: RouteInput[] = [
     h1: "Jalandhar to Amritsar Taxi",
     metaTitle: "Jalandhar to Amritsar Taxi | Quick Golden Temple Cab",
     metaDescription:
-      "Quick Jalandhar to Amritsar taxi for Darbar Sahib darshan, Wagah border or family visits. Clean cabs and local drivers. Book in seconds on WhatsApp.",
+      "Quick Jalandhar to Amritsar taxi for Darbar Sahib darshan, Wagah border or family visits. Clean cabs and experienced drivers. Book in seconds on WhatsApp.",
     intro:
       "Jalandhar to Amritsar is short enough for an evening darshan and back the same night. We also do this run for families heading to weddings and for passengers connecting to Amritsar airport.",
     roadNotes:

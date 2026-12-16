@@ -1,6 +1,6 @@
 // Builds favicon.ico, apple-touch-icon.png, PWA icons and og-image.png from SVG.
 // Run: node scripts/generate-images.mjs   (needs the `sharp` package, installed with Next.js)
-import { writeFileSync, copyFileSync } from "node:fs";
+import { writeFileSync, copyFileSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -8,35 +8,34 @@ import sharp from "sharp";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pub = (p) => join(root, "public", p);
 
-// Same geometry as scripts/generate-svgs.mjs, with explicit colours per use.
-const mark = (body, cap, lines) => `
-  <path d="M4 54V24a20 20 0 0 1 40 0v30z" fill="${body}"/>
-  <path d="M8 32V24a16 16 0 0 1 32 0v8z" fill="${cap}"/>
-  <path d="M15.5 31.5C15.5 22 32.5 25 32.5 13.5" fill="none" stroke="${body}" stroke-width="5.2" stroke-linecap="round"/>
-  <path d="M15.5 31.5C15.5 22 32.5 25 32.5 13.5" fill="none" stroke="${cap}" stroke-width="1.1" stroke-dasharray="2.2 2.2"/>
-  <rect x="12" y="38" width="24" height="3" rx="1.5" fill="${lines}"/>
-  <rect x="16" y="45" width="16" height="3" rx="1.5" fill="${lines}"/>`;
-const lightMark = mark("#F6F0E2", "#F4B400", "#17191E");
+// New brand mark (yellow speed-"S" circle) and wordmark, maintained in public/images/logo.
+const markSvg = readFileSync(pub("images/logo/sakshi-mark.svg"), "utf8");
+// Inner content of the mark (drawn in a 120x120 box starting at 10,10)
+const markInner = markSvg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+const logoDarkInner = readFileSync(pub("images/logo/sakshi-logo-dark.svg"), "utf8")
+  .replace(/^<svg[^>]*>/, "")
+  .replace(/<\/svg>\s*$/, "");
 
-// Square icon: mark centred on an asphalt tile with the stone in paper colours
-const square = (size, pad = 0.16, bg = "#17191E") => {
+// Square icon: the circle mark centred on an asphalt rounded tile
+const square = (size, pad = 0.1, bg = "#17191E") => {
+  const inner = 64 * (1 - pad * 2);
+  const k = inner / 120;
+  const off = (64 - inner) / 2;
   const tile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">
   <rect width="64" height="64" rx="${bg === "none" ? 0 : 14}" fill="${bg}"/>
-  <g transform="translate(${32 - 24 * (1 - pad * 2) * 1.14} ${32 - 28 * (1 - pad * 2) * 1.14}) scale(${(1 - pad * 2) * 1.14})">
-    ${lightMark}
-  </g>
+  <g transform="translate(${off} ${off}) scale(${k}) translate(-10 -10)">${markInner}</g>
 </svg>`;
   return Buffer.from(tile);
 };
 
 // Favicon SVG (served as /icon.svg): the mark itself, transparent background
-copyFileSync(pub("images/logo/mark.svg"), pub("icon.svg"));
+copyFileSync(pub("images/logo/sakshi-mark.svg"), pub("icon.svg"));
 
 const png = (svg, size) => sharp(svg, { density: 384 }).resize(size, size).png().toBuffer();
 
-const icon16 = await png(square(16, 0.08), 16);
-const icon32 = await png(square(32, 0.1), 32);
-const icon48 = await png(square(48, 0.12), 48);
+const icon16 = await png(square(16, 0.02, "none"), 16);
+const icon32 = await png(square(32, 0.02, "none"), 32);
+const icon48 = await png(square(48, 0.03, "none"), 48);
 
 // Minimal ICO container with embedded PNGs
 function ico(images) {
@@ -71,9 +70,9 @@ writeFileSync(
 );
 console.log("wrote favicon.ico");
 
-writeFileSync(pub("apple-touch-icon.png"), await png(square(180, 0.14), 180));
-writeFileSync(pub("icon-192.png"), await png(square(192, 0.16), 192));
-writeFileSync(pub("icon-512.png"), await png(square(512, 0.16), 512));
+writeFileSync(pub("apple-touch-icon.png"), await png(square(180, 0.12), 180));
+writeFileSync(pub("icon-192.png"), await png(square(192, 0.14), 192));
+writeFileSync(pub("icon-512.png"), await png(square(512, 0.14), 512));
 console.log("wrote apple-touch-icon.png, icon-192.png, icon-512.png");
 
 // Open Graph image 1200×630
@@ -88,11 +87,9 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width
     </radialGradient>
   </defs>
   ${dashes}
-  <g transform="translate(80 70) scale(2)">${lightMark}</g>
-  <text x="76" y="300" font-family="Arial, sans-serif" font-weight="800" font-size="112" fill="#F6F0E2">SAKSHI</text>
-  <text x="80" y="372" font-family="Arial, sans-serif" font-weight="800" font-size="60" letter-spacing="6" fill="#F6F0E2">TAXI SERVICE</text>
-  <text x="82" y="446" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#F4B400">Ludhiana · Local · Outstation · Airport</text>
-  <text x="82" y="500" font-family="Arial, sans-serif" font-weight="400" font-size="28" fill="#B9BDC6">Clean AC cabs · Polite local drivers · 24x7 on WhatsApp</text>
+  <g transform="translate(74 92) scale(1.55) translate(-10 -10)">${logoDarkInner}</g>
+  <text x="82" y="400" font-family="Arial, sans-serif" font-weight="700" font-size="36" fill="#F4B400">Ludhiana · Outstation · Airport transfers</text>
+  <text x="82" y="456" font-family="Arial, sans-serif" font-weight="400" font-size="28" fill="#B9BDC6">One-way &amp; round trips · Clean AC cabs · 24x7 on WhatsApp</text>
   <g transform="translate(940 150)">
     <path d="M0 340V100A100 100 0 0 1 200 100V340Z" fill="#FFFDF7"/>
     <path d="M10 120V100a90 90 0 0 1 180 0v20Z" fill="#F4B400"/>

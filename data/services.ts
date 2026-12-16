@@ -20,21 +20,10 @@ export type Service = {
   /** Pre-filled WhatsApp text for "Book on WhatsApp" */
   waText: string;
   /** Booking form trip type to preselect */
-  tripType: "one-way" | "airport" | "local" | "round-trip";
+  tripType: "one-way" | "airport" | "round-trip";
 };
 
 export const services: Service[] = [
-  {
-    id: "local",
-    title: "Local city rides",
-    kicker: "Shehar vich kithe vi",
-    short: "Station, bus stand, hospital, market or a relative's house, anywhere in Ludhiana.",
-    long: "From Ghumar Mandi to Ferozepur Road, our drivers know every chowk and shortcut in Ludhiana. Book a quick drop or keep the car for a few hours.",
-    points: ["Railway station and bus stand drops", "Hospital visits (DMC, CMC, SPS, Fortis)", "Point-to-point or hourly"],
-    icon: "city",
-    waText: "Hello Sakshi Taxi Service, I want to book a local cab in Ludhiana.",
-    tripType: "local",
-  },
   {
     id: "outstation",
     title: "Outstation trips",
@@ -58,37 +47,26 @@ export const services: Service[] = [
     tripType: "airport",
   },
   {
-    id: "rental",
-    title: "Rental packages",
-    kicker: "8 ghante, 80 km",
-    short: "Keep a car and driver for 8 hours / 80 km for shopping, meetings or functions.",
-    long: "One fixed package for a full day of errands. Extra kilometres are charged at a simple per-km rate shown on our fare page.",
-    points: ["8 hr / 80 km included", "Sedan to Urbania", "Clear extra-km rates"],
-    icon: "clock",
-    waText: "Hello Sakshi Taxi Service, I want to book an 8 hour / 80 km rental package.",
-    tripType: "local",
-  },
-  {
     id: "corporate",
     title: "Corporate bookings",
     kicker: "Business, bina tension",
-    short: "Client pickups, staff travel and monthly billing for Ludhiana businesses.",
-    long: "Reliable cars for your guests and staff, with one point of contact on WhatsApp. Monthly billing available for regular accounts.",
-    points: ["Client and guest pickups", "Factory and office visits", "Monthly billing on request"],
+    short: "Airport pickups for clients and intercity travel for staff of Ludhiana businesses.",
+    long: "Reliable cars for your guests and staff travelling to and from Ludhiana, with one point of contact on WhatsApp. Monthly billing available for regular accounts.",
+    points: ["Client pickups from the airport", "Intercity office and plant visits", "Monthly billing on request"],
     icon: "briefcase",
-    waText: "Hello Sakshi Taxi Service, I want to discuss corporate cab bookings.",
-    tripType: "local",
+    waText: "Hello Sakshi Taxi Service, I want to discuss corporate outstation / airport cab bookings.",
+    tripType: "one-way",
   },
   {
     id: "wedding",
     title: "Wedding & event cabs",
     kicker: "Viah-shaadi di ronak",
-    short: "Cars for the baraat, guest pickups from the station and airport, and family runs.",
-    long: "From the milni to the doli, we keep your guests moving. Multiple cars or Tempo Travellers, coordinated on one WhatsApp group.",
-    points: ["Multiple cars for guests", "Station and airport pickups", "Decorated car on request"],
+    short: "Outstation baraat travel and airport pickups for wedding guests coming from afar.",
+    long: "Destination wedding in another city or relatives flying in from abroad? We move the baraat and your guests between cities and airports, with multiple cars or Tempo Travellers coordinated on one WhatsApp group.",
+    points: ["Outstation baraat and family travel", "Airport pickups for guests", "Multiple cars or Tempo Travellers"],
     icon: "rings",
-    waText: "Hello Sakshi Taxi Service, I want to book cabs for a wedding / event.",
-    tripType: "local",
+    waText: "Hello Sakshi Taxi Service, I want to book outstation / airport cabs for a wedding or event.",
+    tripType: "round-trip",
   },
   {
     id: "group",

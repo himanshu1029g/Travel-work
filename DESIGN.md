@@ -81,16 +81,20 @@ danger on milestone 6.4:1, asphalt on whatsapp green 8.9:1, `#B9BDC6` (muted on 
 
 ## Motion rules
 
-- CSS first. Scroll reveal uses CSS scroll-driven animations (`animation-timeline: view()`) inside
-  `@supports`, so it costs zero JS and content is never hidden where unsupported.
+- GSAP + ScrollTrigger (`components/motion/`, via `useGSAP`) for the signature motion: hero headline
+  word-by-word reveal, logo badge roll-in, taxi + speed lines, scroll reveals (`.reveal`, batched and
+  staggered), stat counters, parallax (`data-parallax`), lane dashes that roll with scroll
+  (`data-lane-scrub`) and the `RoadStrip` where the logo mark drives along the road.
+  An inline script sets `html.motion-ok` before first paint so CSS can pre-hide what GSAP reveals;
+  if GSAP has not started within 3 s the class is removed, so nothing stays hidden.
 - Framer Motion (`LazyMotion` + `domAnimation`) only for: mobile menu drawer, fare-estimator result swap.
-- Stat counters: tiny IntersectionObserver + rAF component.
+- Stat counters: GSAP tween triggered by ScrollTrigger, writes to the text node (no re-renders).
 - Only `transform` and `opacity`. 150–400 ms. Ease-out `cubic-bezier(.2,.8,.2,1)` for entrances.
 - `prefers-reduced-motion: reduce` → all reveal/counter/drawer motion is disabled or instant.
 - Signature moments (all CSS, transform/opacity only, stopped under reduced motion):
-  - Hero: staggered copy entrance (the H1 itself is not animated, so LCP is never delayed),
-    underline that draws in, trust chips that pop, and in the illustration a taxi driving the
-    highway, a slow sun pulse, drifting birds and a settling milestone.
+  - Hero (GSAP): headline words slide up out of masks, underline draws in, trust chips pop, the
+    logo badge rolls in, and in the illustration a taxi with speed lines drives the highway, a slow
+    sun pulse, drifting birds and a settling milestone; the art has light scroll parallax.
   - City ticker: a marquee of green route signs (duplicate row is `aria-hidden`, pauses on hover).
   - "How it works": lane dashes that move along the road line.
   - Floating WhatsApp button: soft pulse ring (desktop).
@@ -99,14 +103,15 @@ danger on milestone 6.4:1, asphalt on whatsapp green 8.9:1, `#B9BDC6` (muted on 
 
 ## Logo concept
 
-`/public/images/logo/` — original SVG.
+`/public/images/logo/` — supplied brand logo.
 
-- **Mark**: a milestone stone in asphalt with a sarson cap; inside the cap a road-curve "S"
-  (the S of Sakshi drawn as a road with a dashed centre line). Reads at 16px as a favicon.
-- **Wordmark**: "SAKSHI" in condensed heavy caps, "TAXI SERVICE · LUDHIANA" in small tracked caps.
-- Variants: `logo.svg` (for light backgrounds), `logo-dark.svg` (for dark backgrounds),
-  `mark.svg` (icon only). Favicon `public/icon.svg`, `apple-touch-icon.png`, `favicon.ico`, PWA icons and `og-image.png` are
-  derived from the mark by `npm run generate:assets`.
+- **Mark**: a yellow gradient circle with a black italic "S" and three speed lines.
+- **Wordmark**: lowercase "sakshi" with an orange map pin over the i, and a yellow "TAXI SERVICE" pill.
+- Variants: `sakshi-logo-light.svg` (asphalt wordmark, for light backgrounds / header),
+  `sakshi-logo-dark.svg` (original cream wordmark, for dark backgrounds / footer), `sakshi-mark.svg`
+  (circle only), plus the original PNGs `sakshi-logo-dark-transparent.png` and `sakshi-logo-dark-bg.png`.
+  Favicon `public/icon.svg`, `apple-touch-icon.png`, `favicon.ico`, PWA icons and `og-image.png` are
+  derived from the mark/logo by `node scripts/generate-images.mjs`.
 
 ## Layout notes
 

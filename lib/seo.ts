@@ -53,7 +53,7 @@ export function localBusinessJsonLd() {
     telephone: site.phone.tel,
     email: site.email,
     image: absoluteUrl("/og-image.png"),
-    logo: absoluteUrl("/images/logo/logo.svg"),
+    logo: absoluteUrl("/images/logo/sakshi-logo-light.svg"),
     priceRange: site.priceRange,
     address: {
       "@type": "PostalAddress",

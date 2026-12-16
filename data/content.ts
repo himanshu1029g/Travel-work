@@ -9,7 +9,7 @@ export const stats = [
 ];
 
 export const trustChips = [
-  { icon: "badge", label: "Experienced local drivers" },
+  { icon: "badge", label: "Experienced highway drivers" },
   { icon: "sparkles", label: "Clean AC cabs" },
   { icon: "clock", label: "Open 24x7" },
   { icon: "receipt", label: "Clear, fair fares" },
@@ -38,7 +38,7 @@ export const whyUs = [
   },
   {
     icon: "map",
-    title: "Local road sense",
+    title: "Highway road sense",
     text: "We know the shortcuts out of Ludhiana and the best time to cross every toll plaza.",
   },
   {
@@ -69,8 +69,8 @@ export const values = [
     text: "Published rates, tolls listed separately and the final quote in writing on WhatsApp.",
   },
   {
-    title: "Local knowledge",
-    text: "We are from Ludhiana. We know the roads, the dhabas and the quickest way to the airport.",
+    title: "Rooted in Ludhiana",
+    text: "We are from Ludhiana. We know the highways, the dhabas and the quickest way to every airport.",
   },
 ];
 

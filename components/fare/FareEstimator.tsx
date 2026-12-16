@@ -19,7 +19,6 @@ const CUSTOM = "custom";
 const tripOptions: { value: FareTripType; label: string }[] = [
   { value: "outstation", label: "Outstation" },
   { value: "airport", label: "Airport" },
-  { value: "local", label: "Local" },
 ];
 
 function Segmented<T extends string>({
@@ -67,7 +66,7 @@ export function FareEstimator() {
   const uid = useId().replace(/:/g, "");
   const [tripType, setTripType] = useState<FareTripType>("outstation");
   const [routeSlug, setRouteSlug] = useState<string>("ludhiana-to-chandigarh");
-  const [customKm, setCustomKm] = useState("25");
+  const [customKm, setCustomKm] = useState("100");
   const [vehicle, setVehicle] = useState<VehicleId>("sedan");
   const [journey, setJourney] = useState<"one-way" | "round-trip">("one-way");
   const reduce = useReducedMotion();
@@ -80,7 +79,7 @@ export function FareEstimator() {
     if (r) {
       setTripType(r.fareType);
       setRouteSlug(r.slug);
-    } else if (p.trip === "local" || p.trip === "airport" || p.trip === "outstation") {
+    } else if (p.trip === "airport" || p.trip === "outstation") {
       setTripType(p.trip);
     }
     if (p.vehicle && (estimatorVehicles as string[]).includes(p.vehicle)) setVehicle(p.vehicle as VehicleId);
@@ -98,7 +97,7 @@ export function FareEstimator() {
 
   // keep the route valid for the chosen trip type
   const effectiveSlug =
-    tripType === "local" ? CUSTOM : routeSlug === CUSTOM || routeOptions.some((r) => r.slug === routeSlug) ? routeSlug : routeOptions[0]?.slug ?? CUSTOM;
+    routeSlug === CUSTOM || routeOptions.some((r) => r.slug === routeSlug) ? routeSlug : routeOptions[0]?.slug ?? CUSTOM;
 
   const route = routes.find((r) => r.slug === effectiveSlug);
   const parsedKm = /^\d+$/.test(customKm) ? Number(customKm) : 0;
@@ -127,7 +126,7 @@ export function FareEstimator() {
   }
 
   const bookHref = `/book/?${new URLSearchParams({
-    trip: tripType === "airport" ? "airport" : tripType === "local" ? "local" : roundTrip ? "round-trip" : "one-way",
+    trip: tripType === "airport" ? "airport" : roundTrip ? "round-trip" : "one-way",
     vehicle,
     ...(route ? { from: route.from, to: route.to } : {}),
     notes: `Website estimate ${formatINR(est.total)} (${est.billedKm} km)`,
@@ -140,30 +139,28 @@ export function FareEstimator() {
         <div className="space-y-5 rounded-3xl border border-paper-2 bg-milestone p-5 shadow-[var(--shadow-stone)] sm:p-7">
           <Segmented legend="Trip type" name={`${uid}-trip`} options={tripOptions} value={tripType} onChange={setTripType} />
 
-          {tripType !== "local" && (
-            <Field id={`${uid}-route`} label="Route">
-              <Dropdown
-                id={`${uid}-route`}
-                value={effectiveSlug}
-                options={[
-                  ...routeOptions.map((r) => ({
-                    value: r.slug,
-                    label: `${r.from} → ${r.to} (${r.distanceKm} km)`,
-                  })),
-                  { value: CUSTOM, label: "Other route: enter km myself" },
-                ]}
-                placeholder="Choose a route"
-                onChange={setRouteSlug}
-              />
-            </Field>
-          )}
+          <Field id={`${uid}-route`} label="Route">
+            <Dropdown
+              id={`${uid}-route`}
+              value={effectiveSlug}
+              options={[
+                ...routeOptions.map((r) => ({
+                  value: r.slug,
+                  label: `${r.from} → ${r.to} (${r.distanceKm} km)`,
+                })),
+                { value: CUSTOM, label: "Other route: enter km myself" },
+              ]}
+              placeholder="Choose a route"
+              onChange={setRouteSlug}
+            />
+          </Field>
 
           {!route && (
             <Field
               id={`${uid}-km`}
               label="Distance (km, one way)"
               error={kmError}
-              hint={tripType === "local" ? "Rough distance of your ride inside the city." : "Check Google Maps for the road distance."}
+              hint="Check Google Maps for the road distance."
             >
               <input
                 id={`${uid}-km`}

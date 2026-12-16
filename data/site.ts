@@ -13,7 +13,7 @@ export const site = {
   // Punjabi tagline used in the hero / footer (Gurmukhi): "Our ride, your trust"
   taglinePa: "ਸਾਡੀ ਸਵਾਰੀ, ਤੁਹਾਡਾ ਭਰੋਸਾ",
   description:
-    "Local, outstation and airport taxi service in Ludhiana, Punjab. Clean AC cabs, polite local drivers, clear fares and 24x7 booking on WhatsApp.",
+    "Outstation and airport taxi service from Ludhiana, Punjab. One-way and round trips in clean AC cabs with experienced drivers, clear fares and 24x7 booking on WhatsApp.",
 
   phone: {
     /** digits only, with country code — used for wa.me and tel: links */

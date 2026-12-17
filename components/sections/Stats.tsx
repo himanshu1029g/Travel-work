@@ -1,25 +1,43 @@
-import { stats } from "@/data/content";
+import { stats as homeStats, type Stat } from "@/data/content";
+import { site } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { Counter } from "@/components/ui/Counter";
 
-/** Stats strip as a row of milestones. Numbers are PLACEHOLDERS in /data/content.ts. */
-export function Stats() {
+/**
+ * Dark "milestone" band of counters. Used inside How it works on the home page and
+ * wrapped by <Stats> on other pages. Numbers come from /content/home.json (or `items`).
+ */
+export function StatsBand({ items = homeStats, className = "" }: { items?: Stat[]; className?: string }) {
   return (
-    <section aria-label="Sakshi Taxi Service in numbers" className="py-16 sm:py-20">
+    <div
+      className={`on-dark relative overflow-hidden rounded-3xl bg-asphalt text-paper shadow-[0_24px_48px_-28px_rgb(23_25_30/0.7)] ${className}`}
+    >
+      <div aria-hidden="true" data-lane-scrub className="lane-dashes absolute inset-x-0 top-0 opacity-90" />
+      <ul aria-label={`${site.name} in numbers`} className="grid grid-cols-2 lg:grid-cols-4">
+        {items.map((s, i) => (
+          <li
+            key={s.label}
+            className={`reveal flex flex-col justify-center px-5 py-5 sm:px-7 sm:py-6 ${
+              i % 2 === 1 ? "border-l border-asphalt-2" : ""
+            } ${i >= 2 ? "border-t border-asphalt-2 lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
+          >
+            <p className="signage text-4xl font-extrabold leading-none text-sarson sm:text-5xl">
+              <Counter value={s.value} suffix={s.suffix} plain={s.plain} />
+            </p>
+            <p className="mt-2 text-sm font-medium text-on-dark-muted sm:text-[0.95rem]">{s.label}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Stand-alone stats section (About page). */
+export function Stats({ items = homeStats }: { items?: Stat[] }) {
+  return (
+    <section className="py-12 sm:py-16">
       <Container>
-        <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-          {stats.map((s) => (
-            <li key={s.label} className="milestone reveal border border-paper-2 text-center [border-radius:4.5rem_4.5rem_12px_12px]">
-              <div className="h-9 bg-sarson sm:h-10" aria-hidden="true" />
-              <div className="px-3 pb-6 pt-5">
-                <p className="signage text-4xl font-extrabold leading-none text-asphalt sm:text-5xl">
-                  <Counter value={s.value} suffix={s.suffix} />
-                </p>
-                <p className="mt-2 text-sm font-semibold text-ink-muted sm:text-base">{s.label}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <StatsBand items={items} />
       </Container>
     </section>
   );

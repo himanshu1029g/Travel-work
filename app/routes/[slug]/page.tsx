@@ -4,10 +4,12 @@ import { ArrowRight, Clock, Lightbulb, MapPinned, Route as RouteIcon, Users } fr
 import { estimatorVehicles, fareDisclaimer } from "@/data/fares";
 import { getVehicle } from "@/data/fleet";
 import { getRoute, routes } from "@/data/routes";
-import { estimateFare } from "@/lib/fare";
+import { estimateFare, lowestRouteFare, routeFare } from "@/lib/fare";
 import { formatINR } from "@/lib/format";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { waLink } from "@/lib/whatsapp";
+import { site } from "@/data/site";
+import { PhotoOrPlaceholder } from "@/components/ui/ImagePlaceholder";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -34,10 +36,11 @@ export default async function RoutePage({ params }: PageProps<"/routes/[slug]">)
   const r = getRoute(slug);
   if (!r) notFound();
 
+  const fromFare = lowestRouteFare(r) ?? estimateFare(estimatorVehicles[0], r.distanceKm).total;
   const related = r.related.map((s) => getRoute(s)).filter((x) => x !== undefined);
   const bookTrip = r.fareType === "airport" ? "airport" : "one-way";
   const bookHref = `/book/?${new URLSearchParams({ trip: bookTrip, from: r.from, to: r.to }).toString()}`;
-  const waText = `Hello Sakshi Taxi Service, I want to book a cab from ${r.from} to ${r.to}.`;
+  const waText = `Hello ${site.name}, I want to book a cab from ${r.from} to ${r.to}.`;
 
   return (
     <>
@@ -70,9 +73,9 @@ export default async function RoutePage({ params }: PageProps<"/routes/[slug]">)
             <dd className="mt-1 text-lg font-bold leading-tight text-paper">{r.time}</dd>
           </div>
           <div className="col-span-2 rounded-2xl bg-asphalt-2 p-4 sm:col-span-1">
-            <dt className="text-sm text-on-dark-muted">Sedan, one way from</dt>
+            <dt className="text-sm text-on-dark-muted">One way from</dt>
             <dd className="signage mt-1 text-3xl font-extrabold text-sarson">
-              {formatINR(estimateFare("sedan", r.fareType, r.distanceKm).total)}
+              {formatINR(fromFare)}
             </dd>
           </div>
         </dl>
@@ -93,34 +96,45 @@ export default async function RoutePage({ params }: PageProps<"/routes/[slug]">)
               {r.from} to {r.to} taxi fare
             </h2>
             <p className="mt-2 text-ink-muted">
-              Indicative fares for {r.distanceKm} km one way ({r.distanceKm * 2} km round trip), using our{" "}
-              {r.fareType === "airport" ? "airport" : "outstation"} rates.
+              One-way fares for about {r.distanceKm} km. For a round trip or a car without a fixed fare, use the fare
+              estimator or ask us on WhatsApp.
             </p>
             <div className="mt-6 overflow-x-auto rounded-2xl border border-paper-2">
-              <table className="w-full min-w-[34rem] text-left text-sm">
+              <table className="w-full min-w-[30rem] text-left text-sm">
                 <caption className="sr-only">
-                  Estimated {r.from} to {r.to} fare by vehicle
+                  {r.from} to {r.to} one-way fare by vehicle
                 </caption>
                 <thead className="bg-asphalt text-paper">
                   <tr>
                     <th scope="col" className="px-4 py-3 font-semibold">Vehicle</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Rate</th>
                     <th scope="col" className="px-4 py-3 text-right font-semibold">One way</th>
-                    <th scope="col" className="px-4 py-3 text-right font-semibold">Round trip</th>
                     <th scope="col" className="px-4 py-3"><span className="sr-only">Book</span></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-2 bg-milestone">
                   {estimatorVehicles.map((id) => {
                     const v = getVehicle(id);
-                    const one = estimateFare(id, r.fareType, r.distanceKm);
-                    const round = estimateFare(id, r.fareType, r.distanceKm, true);
+                    const fixed = routeFare(r, id);
+                    const one = estimateFare(id, r.distanceKm, { routeFare: fixed });
                     return (
                       <tr key={id}>
                         <th scope="row" className="px-4 py-3 font-semibold">{v?.label}</th>
                         <td className="px-4 py-3 text-ink-muted">{formatINR(one.perKm)}/km</td>
-                        <td className="px-4 py-3 text-right font-bold tabular-nums">{formatINR(one.total)}</td>
-                        <td className="px-4 py-3 text-right tabular-nums text-ink-muted">{formatINR(round.total)}</td>
+                        <td className="px-4 py-3 text-right tabular-nums">
+                          {fixed !== undefined ? (
+                            <span className="font-bold">{formatINR(fixed)}</span>
+                          ) : (
+                            <a
+                              href={waLink(`Hello ${site.name}, please share the fare for a ${v?.name} from ${r.from} to ${r.to}.`)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold text-sign underline underline-offset-4 hover:no-underline"
+                            >
+                              Ask for quote
+                            </a>
+                          )}
+                        </td>
                         <td className="px-2 py-1.5 text-right">
                           <Link
                             href={`/book/?${new URLSearchParams({ trip: bookTrip, from: r.from, to: r.to, vehicle: id }).toString()}`}
@@ -186,6 +200,13 @@ export default async function RoutePage({ params }: PageProps<"/routes/[slug]">)
         </div>
 
         <aside aria-labelledby="related" className="lg:sticky lg:top-28 lg:self-start">
+          <PhotoOrPlaceholder
+            src={r.image}
+            alt={r.imageAlt || `${r.to}, the destination of this trip`}
+            label={`Photo of ${r.to} coming soon`}
+            icon="place"
+            className="mb-6"
+          />
           <div className="on-dark rounded-3xl bg-asphalt p-6 text-paper">
             <h2 className="text-2xl font-extrabold">Book this route</h2>
             <p className="mt-1 text-on-dark-muted">

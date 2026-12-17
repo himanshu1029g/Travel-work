@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Search, X } from "lucide-react";
 import { inputClass } from "@/components/booking/fields";
 import { waLink } from "@/lib/whatsapp";
+import { site } from "@/data/site";
 
 /**
  * Progressive enhancement: the full route list is server-rendered (good for SEO).
@@ -60,7 +61,7 @@ export function RouteFilter({ total }: { total: number }) {
           <>
             No route matches “{q}”. We still go there!{" "}
             <a
-              href={waLink(`Hello Sakshi Taxi Service, I want a cab for: ${q}`)}
+              href={waLink(`Hello ${site.name}, I want a cab for: ${q}`)}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-sign underline underline-offset-4"

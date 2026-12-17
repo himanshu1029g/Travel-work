@@ -3,71 +3,65 @@
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
-import { ArrowRight, Info } from "lucide-react";
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  Check,
+  ClipboardList,
+  Info,
+  MapPin,
+  MoveRight,
+  Plane,
+  Plus,
+  Route as RouteIcon,
+  ShieldCheck,
+} from "lucide-react";
 import { estimatorVehicles, fareDisclaimer, type FareTripType } from "@/data/fares";
 import { getVehicle, type VehicleId } from "@/data/fleet";
-import { routes } from "@/data/routes";
+import type { RouteInfo } from "@/data/routes";
+import { site } from "@/data/site";
 import { estimateFare } from "@/lib/fare";
 import { formatINR } from "@/lib/format";
 import { openWhatsApp } from "@/lib/whatsapp";
 import { buttonClass } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { Dropdown, Field, inputClass, readPrefill } from "@/components/booking/fields";
+import { PillToggle, type PillOption } from "./PillToggle";
+import { VehiclePicker, shortVehicleName } from "./VehiclePicker";
 
 const CUSTOM = "custom";
 
-const tripOptions: { value: FareTripType; label: string }[] = [
-  { value: "outstation", label: "Outstation" },
-  { value: "airport", label: "Airport" },
+const tripOptions: PillOption<FareTripType>[] = [
+  { value: "outstation", label: "Outstation", Icon: RouteIcon },
+  { value: "airport", label: "Airport", Icon: Plane },
 ];
 
-function Segmented<T extends string>({
-  legend,
-  name,
-  options,
-  value,
-  onChange,
-}: {
-  legend: string;
-  name: string;
-  options: { value: T; label: string }[];
-  value: T;
-  onChange: (v: T) => void;
-}) {
-  return (
-    <fieldset>
-      <legend className="mb-1.5 text-sm font-semibold">{legend}</legend>
-      <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-2xl bg-paper-2 p-1">
-        {options.map((o) => (
-          <div key={o.value}>
-            <input
-              type="radio"
-              id={`${name}-${o.value}`}
-              name={name}
-              value={o.value}
-              checked={value === o.value}
-              onChange={() => onChange(o.value)}
-              className="peer sr-only"
-            />
-            <label
-              htmlFor={`${name}-${o.value}`}
-              className="flex min-h-11 cursor-pointer items-center justify-center rounded-xl px-2 text-sm font-semibold transition-colors duration-150 hover:bg-milestone peer-checked:bg-sarson peer-checked:shadow-sm peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign"
-            >
-              {o.label}
-            </label>
-          </div>
-        ))}
-      </div>
-    </fieldset>
-  );
+const journeyOptions: PillOption<"one-way" | "round-trip">[] = [
+  { value: "one-way", label: "One way", Icon: MoveRight },
+  { value: "round-trip", label: "Round trip", Icon: ArrowLeftRight },
+];
+
+/** Only the route fields the estimator needs, so the full route copy is not sent to the browser. */
+export type EstimatorRoute = Pick<RouteInfo, "slug" | "from" | "to" | "distanceKm" | "fareType" | "fares">;
+
+/** Up to `n` other vehicles closest to the chosen one in the estimator order (for the comparison list). */
+function neighbours(selected: VehicleId, n: number) {
+  const at = estimatorVehicles.indexOf(selected);
+  return estimatorVehicles
+    .map((id, i) => ({ id, d: Math.abs(i - at), i }))
+    .filter((x) => x.id !== selected)
+    .sort((a, b) => a.d - b.d || a.i - b.i)
+    .slice(0, n)
+    .sort((a, b) => a.i - b.i)
+    .map((x) => x.id);
 }
 
-export function FareEstimator() {
+export function FareEstimator({ routes, defaultRoute }: { routes: EstimatorRoute[]; defaultRoute: string }) {
   const uid = useId().replace(/:/g, "");
   const [tripType, setTripType] = useState<FareTripType>("outstation");
-  const [routeSlug, setRouteSlug] = useState<string>("ludhiana-to-chandigarh");
+  const [routeSlug, setRouteSlug] = useState<string>(defaultRoute);
   const [customKm, setCustomKm] = useState("100");
-  const [vehicle, setVehicle] = useState<VehicleId>("sedan");
+  const [vehicle, setVehicle] = useState<VehicleId>(estimatorVehicles.includes("sedan") ? "sedan" : estimatorVehicles[0]);
   const [journey, setJourney] = useState<"one-way" | "round-trip">("one-way");
   const reduce = useReducedMotion();
 
@@ -88,11 +82,11 @@ export function FareEstimator() {
       setCustomKm(String(Math.round(Number(p.km))));
     }
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, []);
+  }, [routes]);
 
   const routeOptions = useMemo(
     () => routes.filter((r) => (tripType === "airport" ? r.fareType === "airport" : r.fareType === "outstation")),
-    [tripType],
+    [tripType, routes],
   );
 
   // keep the route valid for the chosen trip type
@@ -104,16 +98,21 @@ export function FareEstimator() {
   const validCustomKm = Number.isInteger(parsedKm) && parsedKm > 0 && parsedKm <= 2000;
   const kmNumber = route ? route.distanceKm : validCustomKm ? parsedKm : 0;
   const roundTrip = journey === "round-trip";
-  const est = estimateFare(vehicle, tripType, kmNumber, roundTrip);
+  const est = estimateFare(vehicle, kmNumber, { roundTrip, routeFare: route?.fares[vehicle] });
   const v = getVehicle(vehicle);
   const kmError = !route && !validCustomKm ? "Enter a whole number between 1 and 2,000 km." : undefined;
 
   const routeLabel = route ? `${route.from} to ${route.to}` : `Custom trip (${kmNumber} km one way)`;
 
+  const compare = neighbours(vehicle, 3).map((id) => ({
+    id,
+    total: estimateFare(id, kmNumber, { roundTrip, routeFare: route?.fares[id] }).total,
+  }));
+
   function sendQuote() {
     if (kmError) return;
     const msg = [
-      "Hello Sakshi Taxi Service, please share the exact fare for this trip.",
+      `Hello ${site.name}, I would like to book this trip. Please confirm the exact fare.`,
       "",
       `Trip type: ${tripOptions.find((t) => t.value === tripType)?.label}`,
       `Route: ${routeLabel}`,
@@ -134,26 +133,49 @@ export function FareEstimator() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
-        {/* Inputs */}
-        <div className="space-y-5 rounded-3xl border border-paper-2 bg-milestone p-5 shadow-[var(--shadow-stone)] sm:p-7">
-          <Segmented legend="Trip type" name={`${uid}-trip`} options={tripOptions} value={tripType} onChange={setTripType} />
-
-          <Field id={`${uid}-route`} label="Route">
-            <Dropdown
-              id={`${uid}-route`}
-              value={effectiveSlug}
-              options={[
-                ...routeOptions.map((r) => ({
-                  value: r.slug,
-                  label: `${r.from} → ${r.to} (${r.distanceKm} km)`,
-                })),
-                { value: CUSTOM, label: "Other route: enter km myself" },
-              ]}
-              placeholder="Choose a route"
-              onChange={setRouteSlug}
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_25rem]">
+        {/* ---------------- Inputs ---------------- */}
+        <div className="rounded-3xl border border-paper-2 bg-milestone p-5 shadow-[var(--shadow-lift)] sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sign">Step 1 · Your trip</p>
+              <h2 className="mt-0.5 text-2xl font-extrabold leading-tight">Plan the ride</h2>
+            </div>
+            <PillToggle
+              legend="Trip type"
+              name={`${uid}-trip`}
+              options={tripOptions}
+              value={tripType}
+              onChange={setTripType}
+              className="sm:w-72"
             />
-          </Field>
+          </div>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,15rem)]">
+            <Field id={`${uid}-route`} label="Route">
+              <Dropdown
+                id={`${uid}-route`}
+                value={effectiveSlug}
+                options={[
+                  ...routeOptions.map((r) => ({
+                    value: r.slug,
+                    label: `${r.from} → ${r.to} (${r.distanceKm} km)`,
+                  })),
+                  { value: CUSTOM, label: "Other route: enter km myself" },
+                ]}
+                placeholder="Choose a route"
+                onChange={setRouteSlug}
+              />
+            </Field>
+            <PillToggle
+              legend="Journey"
+              showLegend
+              name={`${uid}-journey`}
+              options={journeyOptions}
+              value={journey}
+              onChange={setJourney}
+            />
+          </div>
 
           {!route && (
             <Field
@@ -161,106 +183,185 @@ export function FareEstimator() {
               label="Distance (km, one way)"
               error={kmError}
               hint="Check Google Maps for the road distance."
+              className="mt-4 sm:max-w-xs"
             >
-              <input
-                id={`${uid}-km`}
-                type="text"
-                inputMode="numeric"
-                className={inputClass}
-                aria-invalid={kmError ? true : undefined}
-                aria-describedby={kmError ? `${uid}-km-error` : `${uid}-km-hint`}
-                value={customKm}
-                onChange={(e) => setCustomKm(e.target.value.replace(/\D/g, "").slice(0, 5))}
-              />
+              <div className="relative">
+                <input
+                  id={`${uid}-km`}
+                  type="text"
+                  inputMode="numeric"
+                  className={`${inputClass} pr-12`}
+                  aria-invalid={kmError ? true : undefined}
+                  aria-describedby={kmError ? `${uid}-km-error` : `${uid}-km-hint`}
+                  value={customKm}
+                  onChange={(e) => setCustomKm(e.target.value.replace(/\D/g, "").slice(0, 5))}
+                />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-sm font-semibold text-ink-muted">
+                  km
+                </span>
+              </div>
             </Field>
           )}
 
-          <Field id={`${uid}-vehicle`} label="Vehicle">
-            <Dropdown
-              id={`${uid}-vehicle`}
+          <div className="mt-5">
+            <VehiclePicker
+              name={`${uid}-vehicle`}
+              vehicles={estimatorVehicles}
               value={vehicle}
-              options={estimatorVehicles.map((id) => ({ value: id, label: getVehicle(id)?.label ?? id }))}
-              placeholder="Choose a vehicle"
-              onChange={(value) => setVehicle(value as VehicleId)}
+              onChange={setVehicle}
+              fixedFareFor={(id) => route?.fares[id] !== undefined}
             />
-          </Field>
-
-          <Segmented
-            legend="Journey"
-            name={`${uid}-journey`}
-            options={[
-              { value: "one-way", label: "One way" },
-              { value: "round-trip", label: "Round trip" },
-            ]}
-            value={journey}
-            onChange={setJourney}
-          />
-          {roundTrip && (
-            <p className="flex items-start gap-2 text-sm text-ink-muted">
-              <Info className="mt-0.5 size-4 shrink-0 text-sign" aria-hidden="true" />
-              Round trips are estimated at 2 × the one-way distance.
-            </p>
-          )}
-        </div>
-
-        {/* Result */}
-        <section
-          aria-labelledby={`${uid}-result`}
-          className="on-dark relative overflow-hidden rounded-3xl bg-asphalt p-6 text-paper sm:p-8"
-        >
-          <div aria-hidden="true" className="lane-dashes absolute inset-x-0 bottom-0 opacity-70" />
-          <h2 id={`${uid}-result`} className="text-sm font-bold uppercase tracking-[0.16em] text-sarson [font-family:var(--font-sans)] [font-stretch:100%]">
-            Your estimate
-          </h2>
-          <p className="mt-1 text-on-dark-muted">
-            {routeLabel} · {v?.name} · {roundTrip ? "Round trip" : "One way"}
-          </p>
-
-          <div className="mt-5 h-[4.5rem] overflow-hidden" aria-live="polite" aria-atomic="true">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <m.p
-                key={kmError ? "err" : est.total}
-                initial={reduce ? false : { y: 24, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={reduce ? undefined : { y: -24, opacity: 0 }}
-                transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
-                className="signage text-6xl font-extrabold leading-none text-paper tabular-nums sm:text-7xl"
-              >
-                {kmError ? "—" : formatINR(est.total)}
-              </m.p>
-            </AnimatePresence>
           </div>
 
-          <dl className="mt-6 space-y-2.5 border-t border-asphalt-2 pt-5 text-sm">
-            <div className="flex justify-between gap-4">
-              <dt className="text-on-dark-muted">Base fare</dt>
-              <dd className="font-semibold tabular-nums">{formatINR(est.base)}</dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-on-dark-muted">
-                {est.billedKm} km × {formatINR(est.perKm)}/km
-              </dt>
-              <dd className="font-semibold tabular-nums">{formatINR(est.distanceCharge)}</dd>
-            </div>
-            <div className="flex justify-between gap-4 border-t border-asphalt-2 pt-2.5 text-base">
-              <dt className="font-bold">Estimated total</dt>
-              <dd className="font-bold tabular-nums text-sarson">{formatINR(est.total)}</dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-on-dark-muted">Waiting charge (info)</dt>
-              <dd className="tabular-nums text-on-dark-muted">{formatINR(est.waitPerMin)}/min</dd>
-            </div>
-          </dl>
+          <div className="mt-5 flex flex-col gap-2 border-t border-paper-2 pt-4 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            {roundTrip ? (
+              <p className="flex items-start gap-2">
+                <Info className="mt-0.5 size-4 shrink-0 text-sign" aria-hidden="true" />
+                Round trips are estimated at 2 × the one-way distance.
+              </p>
+            ) : (
+              <p className="flex items-start gap-2">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-sign" aria-hidden="true" />
+                {route?.fares[vehicle] !== undefined
+                  ? "Fixed one-way fare on this route, no return charge."
+                  : "Billed on road km at the car's per-km rate."}
+              </p>
+            )}
+            <p className="flex items-center gap-2">
+              <ShieldCheck className="size-4 shrink-0 text-sign" aria-hidden="true" />
+              No sign-up. Nothing is stored.
+            </p>
+          </div>
+        </div>
 
-          <p className="mt-5 rounded-xl bg-asphalt-2 px-4 py-3 text-sm text-on-dark-muted">{fareDisclaimer}</p>
+        {/* ---------------- Live result ---------------- */}
+        <section
+          aria-labelledby={`${uid}-result`}
+          className="on-dark relative overflow-hidden rounded-3xl bg-asphalt p-5 text-paper shadow-[0_30px_60px_-34px_rgb(23_25_30/0.8)] sm:p-6 lg:sticky lg:top-24"
+        >
+          <div aria-hidden="true" className="lane-dashes absolute inset-x-0 top-0 opacity-60" />
+          <div className="relative">
+            <div className="flex items-center justify-between gap-3">
+              <h2
+                id={`${uid}-result`}
+                className="text-xs font-bold uppercase tracking-[0.18em] text-sarson [font-family:var(--font-sans)] [font-stretch:100%]"
+              >
+                Your estimate
+              </h2>
+              <span className="rounded-full border border-asphalt-3 px-2.5 py-0.5 text-xs font-semibold text-on-dark-muted">
+                {est.basis === "route" ? "Fixed route fare" : est.basis === "minimum" ? "Minimum fare" : "Per-km fare"}
+              </span>
+            </div>
+            <p className="mt-2 truncate text-sm text-on-dark-muted">
+              {routeLabel} · {shortVehicleName(vehicle)} · {roundTrip ? "Round trip" : "One way"}
+            </p>
 
-          <div className="mt-6 flex flex-col gap-3 pb-4 sm:flex-row">
-            <button type="button" onClick={sendQuote} disabled={!!kmError} className={buttonClass("whatsapp", "md", "flex-1")}>
-              <WhatsAppIcon className="size-5" /> Get exact quote on WhatsApp
-            </button>
-            <Link href={bookHref} className={buttonClass("outline-light", "md")}>
-              Book this ride <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+            <div className="mt-3 h-16 overflow-hidden" aria-live="polite" aria-atomic="true">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <m.p
+                  key={kmError ? "err" : est.total}
+                  initial={reduce ? false : { y: 24, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={reduce ? undefined : { y: -24, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+                  className="signage text-6xl font-extrabold leading-none text-paper tabular-nums"
+                >
+                  {kmError ? "—" : formatINR(est.total)}
+                </m.p>
+              </AnimatePresence>
+            </div>
+
+            {/* ticket perforation */}
+            <div aria-hidden="true" className="relative -mx-5 my-4 sm:-mx-6">
+              <span className="absolute -left-2.5 top-1/2 size-5 -translate-y-1/2 rounded-full bg-paper" />
+              <span className="absolute -right-2.5 top-1/2 size-5 -translate-y-1/2 rounded-full bg-paper" />
+              <div className="mx-5 border-t-2 border-dashed border-asphalt-3" />
+            </div>
+
+            <dl className="space-y-2 text-sm">
+              {est.basis === "route" ? (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-on-dark-muted">Fixed one-way fare for this route</dt>
+                  <dd className="font-semibold tabular-nums">{formatINR(est.total)}</dd>
+                </div>
+              ) : (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-on-dark-muted">
+                    {est.billedKm} km × {formatINR(est.perKm)}/km
+                  </dt>
+                  <dd className="font-semibold tabular-nums">{formatINR(est.distanceCharge)}</dd>
+                </div>
+              )}
+              {est.minFare !== null && (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-on-dark-muted">Minimum fare{est.basis === "minimum" ? " (applied)" : ""}</dt>
+                  <dd className="tabular-nums text-on-dark-muted">{formatINR(est.minFare)}</dd>
+                </div>
+              )}
+              <div className="flex justify-between gap-4">
+                <dt className="flex items-center gap-1.5 text-on-dark-muted">
+                  <Check className="size-3.5 text-whatsapp" aria-hidden="true" /> Fuel + driver allowance
+                </dt>
+                <dd className="font-semibold text-paper">Included</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="flex items-center gap-1.5 text-on-dark-muted">
+                  <Plus className="size-3.5" aria-hidden="true" /> Tolls, parking, permits
+                </dt>
+                <dd className="text-on-dark-muted">At actuals</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-on-dark-muted">Waiting charge (info)</dt>
+                <dd className="tabular-nums text-on-dark-muted">{formatINR(est.waitPerMin)}/min</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 border-t border-asphalt-2 pt-2.5 text-base">
+                <dt className="font-bold">Estimated total</dt>
+                <dd className="font-bold tabular-nums text-sarson">{kmError ? "—" : formatINR(est.total)}</dd>
+              </div>
+            </dl>
+
+            {/* Vehicle comparison */}
+            <div className="mt-4 rounded-2xl bg-asphalt-2/70 p-3">
+              <p className="px-1 text-xs font-bold uppercase tracking-[0.14em] text-on-dark-muted">Compare cars for this trip</p>
+              <ul className="mt-1.5">
+                {compare.map((c) => (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      onClick={() => setVehicle(c.id)}
+                      className="group flex min-h-9 w-full items-center justify-between gap-3 rounded-lg px-1 text-left text-sm transition-colors duration-150 hover:bg-asphalt-3/60"
+                      aria-label={`Switch to ${shortVehicleName(c.id)}, ${kmError ? "no estimate" : formatINR(c.total)}`}
+                    >
+                      <span className="flex items-center gap-2 text-paper">
+                        {shortVehicleName(c.id)}
+                        <ArrowRight
+                          className="size-3.5 text-sarson opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <span className="font-semibold tabular-nums text-on-dark-muted group-hover:text-paper">
+                        {kmError ? "—" : formatINR(c.total)}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <button
+                type="button"
+                onClick={sendQuote}
+                disabled={!!kmError}
+                className={buttonClass("whatsapp", "md", "w-full whitespace-nowrap shadow-[0_8px_20px_-8px_rgb(37_211_102/0.7)]")}
+              >
+                <WhatsAppIcon className="size-5" /> Book at this fare
+              </button>
+              <Link href={bookHref} className={buttonClass("outline-light", "md", "whitespace-nowrap")}>
+                <ClipboardList className="size-4" aria-hidden="true" /> Booking form
+              </Link>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-on-dark-muted">{fareDisclaimer}</p>
           </div>
         </section>
       </div>

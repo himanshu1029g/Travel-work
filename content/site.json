@@ -1,0 +1,75 @@
+{
+  "siteUrl": "https://www.example.com",
+  "name": "Sakshi Taxi Service",
+  "shortName": "Sakshi Taxi",
+  "tagline": "Ludhiana's trusted taxi, day and night",
+  "taglinePa": "ਸਾਡੀ ਸਵਾਰੀ, ਤੁਹਾਡਾ ਭਰੋਸਾ",
+  "description": "Outstation and airport taxi service from Ludhiana, Punjab, since 2001. One-way and round trips in clean AC cabs with experienced drivers, clear fares and 24x7 booking on WhatsApp.",
+  "foundedYear": 2001,
+  "founder": { "name": "Ranjit Singh", "role": "Founder" },
+  "phone": {
+    "international": "918559018327",
+    "tel": "+918559018327",
+    "display": "+91 85590 18327"
+  },
+  "email": "testing@example.com",
+  "address": {
+    "street": "Street no 2, Bajra Colony, Rahon Road, Basti Jodhewal",
+    "city": "Ludhiana",
+    "region": "Punjab",
+    "postalCode": "141007",
+    "country": "IN",
+    "countryName": "India"
+  },
+  "hours": {
+    "display": "Open 24 hours, 7 days a week",
+    "short": "24x7"
+  },
+  "geo": { "latitude": 30.9254, "longitude": 75.8807 },
+  "priceRange": "₹₹",
+  "areaServed": [
+    "Ludhiana",
+    "Chandigarh",
+    "Mohali",
+    "Zirakpur",
+    "Jalandhar",
+    "Amritsar",
+    "Patiala",
+    "Bathinda",
+    "Delhi",
+    "Jammu",
+    "Katra",
+    "Dharamshala",
+    "Shimla",
+    "Manali",
+    "Haridwar",
+    "Dehradun"
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/",
+    "instagram": "https://www.instagram.com/"
+  },
+  "placeSuggestions": {
+    "stateCodes": ["PB", "CH", "HR", "HP", "DL", "JK", "UK", "RJ"],
+    "popular": [
+      "Ludhiana",
+      "Ludhiana Railway Station",
+      "Chandigarh",
+      "Chandigarh Airport",
+      "Mohali",
+      "Zirakpur",
+      "Jalandhar",
+      "Amritsar",
+      "Amritsar Airport",
+      "Patiala",
+      "Bathinda",
+      "Delhi",
+      "Delhi Airport (IGI)",
+      "Jammu",
+      "Katra",
+      "Dharamshala",
+      "Shimla",
+      "Manali"
+    ]
+  }
+}

@@ -1,73 +1,43 @@
 /**
- * ONE place for business details. Change a value here and it updates everywhere
- * (header, footer, contact page, JSON-LD, WhatsApp links, sitemap, canonical URLs).
+ * Business details are edited in /content/site.json (see /content/README.md).
+ * This file only loads and checks that JSON, and holds the site navigation.
  */
+import json from "@/content/site.json";
+import { check, checkText, isNum, isObj, isPositive, isText, isTextList } from "@/lib/validate";
 
-// PLACEHOLDER: replace with the real domain once it is bought (no trailing slash).
-export const SITE_URL = "https://www.example.com";
+const FILE = "site.json";
+const raw: unknown = json;
 
-export const site = {
-  name: "Sakshi Taxi Service",
-  shortName: "Sakshi Taxi",
-  tagline: "Ludhiana's trusted taxi, day and night",
-  // Punjabi tagline used in the hero / footer (Gurmukhi): "Our ride, your trust"
-  taglinePa: "ਸਾਡੀ ਸਵਾਰੀ, ਤੁਹਾਡਾ ਭਰੋਸਾ",
-  description:
-    "Outstation and airport taxi service from Ludhiana, Punjab. One-way and round trips in clean AC cabs with experienced drivers, clear fares and 24x7 booking on WhatsApp.",
+check(isObj(raw), FILE, "file", "must be a JSON object");
+checkText(raw, ["siteUrl", "name", "shortName", "tagline", "taglinePa", "description", "email", "priceRange"], FILE, "site");
+check(!String(raw.siteUrl).endsWith("/"), FILE, "siteUrl", "must not end with a slash");
+check(isPositive(raw.foundedYear) && Number.isInteger(raw.foundedYear), FILE, "foundedYear", "must be a year like 2001");
+check(isObj(raw.founder), FILE, "founder", 'must look like { "name": "...", "role": "..." }');
+checkText(raw.founder, ["name", "role"], FILE, "founder");
+check(isObj(raw.phone), FILE, "phone", "is missing");
+checkText(raw.phone, ["international", "tel", "display"], FILE, "phone");
+check(/^\d{10,15}$/.test(String(raw.phone.international)), FILE, "phone.international", "digits only, with country code (e.g. 918559018327)");
+check(isObj(raw.address), FILE, "address", "is missing");
+checkText(raw.address, ["street", "city", "region", "postalCode", "country", "countryName"], FILE, "address");
+check(isObj(raw.hours), FILE, "hours", "is missing");
+checkText(raw.hours, ["display", "short"], FILE, "hours");
+check(isObj(raw.geo) && isNum(raw.geo.latitude) && isNum(raw.geo.longitude), FILE, "geo", "needs latitude and longitude numbers");
+check(isTextList(raw.areaServed), FILE, "areaServed", "must be a list of place names");
+check(isObj(raw.social), FILE, "social", 'must look like { "facebook": "", "instagram": "" }');
+check(isObj(raw.placeSuggestions), FILE, "placeSuggestions", "is missing");
+check(isTextList(raw.placeSuggestions.stateCodes), FILE, "placeSuggestions.stateCodes", "must be a list of state codes");
+check(isTextList(raw.placeSuggestions.popular), FILE, "placeSuggestions.popular", "must be a list of place names");
+check(isText(raw.social.facebook) || raw.social.facebook === "", FILE, "social.facebook", 'must be a link or ""');
+check(isText(raw.social.instagram) || raw.social.instagram === "", FILE, "social.instagram", 'must be a link or ""');
 
-  phone: {
-    /** digits only, with country code — used for wa.me and tel: links */
-    international: "918559018327",
-    /** tel: link value */
-    tel: "+918559018327",
-    /** how the number is shown on screen */
-    display: "+91 85590 18327",
-  },
+export type SiteInfo = Omit<typeof json, "social"> & { social: { facebook: string; instagram: string } };
 
-  // PLACEHOLDER: client will replace with the real email address.
-  email: "testing@example.com",
+export const site = json as SiteInfo;
 
-  // NOTE: same as the reference site's address — client to confirm (see README "Open items").
-  address: {
-    street: "Street no 2, Bajra Colony, Rahon Road, Basti Jodhewal",
-    city: "Ludhiana",
-    region: "Punjab",
-    postalCode: "141007",
-    country: "IN",
-    countryName: "India",
-  },
+export const SITE_URL = site.siteUrl;
 
-  hours: {
-    display: "Open 24 hours, 7 days a week",
-    short: "24x7",
-  },
-
-  // PLACEHOLDER: approximate map position for Basti Jodhewal, Ludhiana. Replace with exact pin.
-  geo: { latitude: 30.9254, longitude: 75.8807 },
-
-  priceRange: "₹₹",
-
-  areaServed: [
-    "Ludhiana",
-    "Chandigarh",
-    "Mohali",
-    "Zirakpur",
-    "Jalandhar",
-    "Amritsar",
-    "Patiala",
-    "Delhi",
-    "Jammu",
-    "Dharamshala",
-    "Shimla",
-    "Manali",
-  ],
-
-  // PLACEHOLDER: set to "" to hide a social link everywhere.
-  social: {
-    facebook: "https://www.facebook.com/",
-    instagram: "https://www.instagram.com/",
-  },
-} as const;
+/** Full years in business, worked out at build time from foundedYear. */
+export const yearsInBusiness = new Date().getFullYear() - site.foundedYear;
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
 

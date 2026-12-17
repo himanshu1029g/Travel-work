@@ -1,6 +1,6 @@
 import { site } from "@/data/site";
 
-export const DEFAULT_WA_TEXT = "Hello Sakshi Taxi Service, I want to book a cab.";
+export const DEFAULT_WA_TEXT = `Hello ${site.name}, I want to book a cab.`;
 
 /** wa.me link with optional pre-filled text. */
 export function waLink(text: string = DEFAULT_WA_TEXT) {
@@ -57,7 +57,7 @@ export function prettyTime(hhmm?: string) {
 /** The booking message template from the brief. */
 export function buildBookingMessage(d: BookingDetails) {
   return [
-    "Hello Sakshi Taxi Service, I want to book a cab.",
+    DEFAULT_WA_TEXT,
     "",
     `Name: ${orDash(d.name)}`,
     `Phone: ${orDash(d.phone)}`,

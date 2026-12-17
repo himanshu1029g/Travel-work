@@ -1,0 +1,52 @@
+{
+  "stats": [
+    { "value": "years", "suffix": "+", "label": "Years on the road" },
+    { "value": "routes", "suffix": "", "label": "Routes with fixed fares" },
+    { "value": "vehicles", "suffix": "", "label": "Types of vehicles" },
+    { "value": 24, "suffix": "x7", "label": "Phone & WhatsApp support" }
+  ],
+  "trustChips": [
+    { "icon": "badge", "label": "Serving since 2001" },
+    { "icon": "sparkles", "label": "Clean AC cabs" },
+    { "icon": "clock", "label": "Open 24x7" },
+    { "icon": "receipt", "label": "Clear, fair fares" }
+  ],
+  "whyUs": [
+    {
+      "icon": "phone",
+      "title": "A real person, 24x7",
+      "text": "Call or WhatsApp at 3 am and someone from Ludhiana answers. No call centres, no bots."
+    },
+    {
+      "icon": "sparkles",
+      "title": "Clean, cared-for cars",
+      "text": "Cars are cleaned before every trip, with working AC and fresh seat covers."
+    },
+    {
+      "icon": "shield",
+      "title": "Safe, steady driving",
+      "text": "Drivers with years on Punjab highways and hill roads. Share the driver's name and car number with your family."
+    },
+    {
+      "icon": "receipt",
+      "title": "Fares you can check",
+      "text": "One-way fares for every route and per-km rates for every car, published on this site. Tolls and parking are always listed separately."
+    },
+    {
+      "icon": "map",
+      "title": "Highway road sense",
+      "text": "Over two decades on these roads. We know the shortcuts out of Ludhiana and the best time to cross every toll plaza."
+    },
+    {
+      "icon": "zap",
+      "title": "Booked in a minute",
+      "text": "Fill a short form, tap Send on WhatsApp, and get your confirmation with driver details."
+    }
+  ],
+  "howItWorks": [
+    { "title": "Share your plan", "text": "Pickup, drop, date and time in our short form." },
+    { "title": "Pick your car", "text": "Hatchback to Urbania, based on people and bags." },
+    { "title": "Get confirmed", "text": "We reply on WhatsApp with the fare and driver details." },
+    { "title": "Enjoy the ride", "text": "Your driver arrives on time. Sit back, we handle the road." }
+  ]
+}

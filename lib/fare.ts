@@ -1,38 +1,57 @@
-import { rates, type FareTripType } from "@/data/fares";
+import { rates } from "@/data/fares";
 import type { VehicleId } from "@/data/fleet";
+import type { RouteInfo } from "@/data/routes";
+
+export type FareBasis = "route" | "km" | "minimum";
 
 export type FareEstimate = {
-  base: number;
   perKm: number;
+  minFare: number | null;
   waitPerMin: number;
   /** km actually billed (2× for round trip) */
   billedKm: number;
   distanceCharge: number;
   total: number;
+  /** where the total came from: fixed route fare, km × rate, or the minimum fare */
+  basis: FareBasis;
 };
 
-/** fare = base + (km × per-km). Round trip bills 2× the one-way distance. */
+/**
+ * One way: the route's fixed fare if given, else km × per-km (never below the minimum fare).
+ * Round trip: 2 × km × per-km (never below the minimum, and never below the one-way fixed fare).
+ */
 export function estimateFare(
   vehicle: VehicleId,
-  tripType: FareTripType,
   oneWayKm: number,
-  roundTrip = false,
+  opts: { roundTrip?: boolean; routeFare?: number } = {},
 ): FareEstimate {
-  const rate = rates[vehicle][tripType];
+  const rate = rates[vehicle];
   const km = Math.max(0, Math.round(oneWayKm));
-  const billedKm = roundTrip ? km * 2 : km;
+  const billedKm = opts.roundTrip ? km * 2 : km;
   const distanceCharge = billedKm * rate.perKm;
-  return {
-    base: rate.base,
-    perKm: rate.perKm,
-    waitPerMin: rate.waitPerMin,
-    billedKm,
-    distanceCharge,
-    total: rate.base + distanceCharge,
-  };
+  let total = distanceCharge;
+  let basis: FareBasis = "km";
+  if (rate.minFare !== null && km > 0 && total < rate.minFare) {
+    total = rate.minFare;
+    basis = "minimum";
+  }
+  if (opts.routeFare !== undefined && (!opts.roundTrip || opts.routeFare > total)) {
+    total = opts.routeFare;
+    basis = "route";
+  }
+  return { perKm: rate.perKm, minFare: rate.minFare, waitPerMin: rate.waitPerMin, billedKm, distanceCharge, total, basis };
 }
 
-/** Lowest per-km rate for a vehicle across trip types ("from ₹X/km"). */
+/** Fixed one-way fare for a car on a route, if the route lists one. */
+export const routeFare = (route: Pick<RouteInfo, "fares">, vehicle: VehicleId) => route.fares[vehicle];
+
+/** Cheapest fixed one-way fare on a route, if any. */
+export function lowestRouteFare(route: Pick<RouteInfo, "fares">) {
+  const list = Object.values(route.fares).filter((n): n is number => typeof n === "number");
+  return list.length ? Math.min(...list) : undefined;
+}
+
+/** Per-km rate for a vehicle ("from ₹X/km"). */
 export function fromPerKm(vehicle: VehicleId) {
-  return Math.min(...Object.values(rates[vehicle]).map((r) => r.perKm));
+  return rates[vehicle].perKm;
 }

@@ -177,7 +177,7 @@ export function Dropdown({
         onKeyDown={onKeyDown}
         className={`${inputClass} flex items-center justify-between gap-3 text-left`}
       >
-        <span className={selected ? "" : "text-ink-muted"}>{selected?.label ?? placeholder}</span>
+        <span className={`min-w-0 truncate ${selected ? "" : "text-ink-muted"}`}>{selected?.label ?? placeholder}</span>
         <ChevronDown className={`size-4 shrink-0 text-ink-muted transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       <div

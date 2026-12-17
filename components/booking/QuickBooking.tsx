@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
-import { ChevronDown } from "lucide-react";
+import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Minus, Plus, ShieldCheck } from "lucide-react";
 import { fleet } from "@/data/fleet";
 import { buildBookingMessage, openWhatsApp, type TripType } from "@/lib/whatsapp";
 import { buttonClass } from "@/components/ui/Button";
@@ -26,7 +26,14 @@ type Values = { from: string; to: string; date: string; vehicle: string; name: s
 type Errors = Partial<Record<keyof Values, string>>;
 
 /** Compact booking widget for the home page. */
-export function QuickBooking({ placeSuggestions }: { placeSuggestions: string[] }) {
+export function QuickBooking({
+  placeSuggestions,
+  header,
+}: {
+  placeSuggestions: string[];
+  /** Optional title block shown on the left of the trip-type pills. */
+  header?: ReactNode;
+}) {
   const uid = useId().replace(/:/g, "");
   const ids = (k: string) => `qb-${uid}-${k}`;
   const [trip, setTrip] = useState<TripType>("one-way");
@@ -75,10 +82,13 @@ export function QuickBooking({ placeSuggestions }: { placeSuggestions: string[] 
   const aria = (k: keyof Values) => ({ ...fieldAria(ids(k), errors[k]), name: k });
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate aria-label="Quick booking" className="space-y-4">
-      <TripTypeTabs name={ids("trip")} value={trip} onChange={setTrip} />
+    <form ref={formRef} onSubmit={onSubmit} noValidate aria-label="Quick booking" className="space-y-5">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        {header}
+        <TripTypeTabs name={ids("trip")} value={trip} onChange={setTrip} variant="pill" />
+      </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_0.8fr_1fr_auto] lg:items-start">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-start lg:gap-3">
         <Field id={ids("from")} label="From" error={errors.from}>
           <PlaceAutocomplete
             id={ids("from")}
@@ -116,69 +126,82 @@ export function QuickBooking({ placeSuggestions }: { placeSuggestions: string[] 
               ...fleet.map((f) => ({ value: f.label, label: f.label })),
               { value: "Not sure, please suggest", label: "Not sure, suggest one" },
             ]}
-            placeholder="Choose"
+            placeholder="Choose a car"
             error={errors.vehicle}
             onChange={(value) => set("vehicle", value)}
           />
         </Field>
-        <div className="sm:col-span-2 lg:col-span-1 lg:pt-7">
-          <button type="submit" className={buttonClass("whatsapp", "md", "w-full whitespace-nowrap")}>
+        <div className="sm:col-span-2 lg:col-span-1">
+          {/* Spacer matches the field label height so the button lines up with the inputs. */}
+          <span aria-hidden="true" className="mb-1.5 hidden h-5 lg:block" />
+          <button
+            type="submit"
+            className={buttonClass(
+              "whatsapp",
+              "md",
+              "w-full whitespace-nowrap shadow-[0_8px_20px_-8px_rgb(37_211_102/0.7)] hover:-translate-y-px lg:px-6",
+            )}
+          >
             <WhatsAppIcon className="size-5" /> Get quote
           </button>
         </div>
       </div>
 
-      <div>
+      <div id={ids("more")} hidden={!more} className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+        <Field id={ids("name")} label="Your name" optional>
+          <input
+            {...aria("name")}
+            type="text"
+            autoComplete="name"
+            maxLength={80}
+            className={inputClass}
+            value={v.name}
+            onChange={(e) => set("name", sanitizePersonName(e.target.value))}
+          />
+        </Field>
+        <Field
+          id={ids("time")}
+          label="Pickup time"
+          optional
+          error={errors.time}
+          hint="Use 24-hour time, such as 08:30, or choose a suggestion."
+        >
+          <TimePicker
+            id={ids("time")}
+            value={v.time}
+            error={errors.time}
+            hint="hint"
+            onChange={(value) => set("time", value)}
+          />
+        </Field>
+        <Field id={ids("notes")} label="Notes" optional>
+          <input
+            {...aria("notes")}
+            type="text"
+            placeholder="Flight no., luggage, stops"
+            className={inputClass}
+            value={v.notes}
+            onChange={(e) => set("notes", e.target.value)}
+          />
+        </Field>
+      </div>
+
+      <div className="flex flex-col gap-1 border-t border-paper-2 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <button
           type="button"
           onClick={() => setMore((m) => !m)}
           aria-expanded={more}
           aria-controls={ids("more")}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-sm font-semibold text-sign underline-offset-4 hover:underline"
+          className="-ml-1 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-1 text-sm font-semibold text-sign underline-offset-4 hover:underline sm:self-auto"
         >
-          {more ? "Hide extra details" : "Add details (name, time, notes)"}
-          <ChevronDown className={`size-4 transition-transform duration-200 ${more ? "rotate-180" : ""}`} aria-hidden="true" />
+          {more ? <Minus className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
+          {more ? "Hide extra details" : "Add name, pickup time or notes"}
         </button>
-        <div id={ids("more")} hidden={!more} className="mt-3 grid gap-4 sm:grid-cols-3">
-          <Field id={ids("name")} label="Your name" optional>
-            <input
-              {...aria("name")}
-              type="text"
-              autoComplete="name"
-              maxLength={80}
-              className={inputClass}
-              value={v.name}
-              onChange={(e) => set("name", sanitizePersonName(e.target.value))}
-            />
-          </Field>
-          <Field
-            id={ids("time")}
-            label="Pickup time"
-            optional
-            error={errors.time}
-            hint="Use 24-hour time, such as 08:30, or choose a suggestion."
-          >
-            <TimePicker
-              id={ids("time")}
-              value={v.time}
-              error={errors.time}
-              hint="hint"
-              onChange={(value) => set("time", value)}
-            />
-          </Field>
-          <Field id={ids("notes")} label="Notes" optional>
-            <input
-              {...aria("notes")}
-              type="text"
-              placeholder="Flight no., luggage, stops"
-              className={inputClass}
-              value={v.notes}
-              onChange={(e) => set("notes", e.target.value)}
-            />
-          </Field>
-        </div>
+        <p className="flex items-center gap-2 text-sm text-ink-muted">
+          <ShieldCheck className="size-4 shrink-0 text-sign" aria-hidden="true" />
+          WhatsApp opens with your message ready. Just tap Send.
+        </p>
       </div>
-      <p className="text-sm text-ink-muted">WhatsApp will open with your message ready. Just tap Send.</p>
     </form>
   );
 }

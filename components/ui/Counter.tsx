@@ -10,7 +10,8 @@ const fmt = new Intl.NumberFormat("en-IN");
  * Server HTML already contains the final number (SEO / no-JS). The count-up writes
  * straight to the text node (no React re-render per frame) and is skipped for reduced motion.
  */
-export function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
+export function Counter({ value, suffix = "", plain = false }: { value: number; suffix?: string; /** no thousands comma, e.g. a year */ plain?: boolean }) {
+  const show = (n: number) => (plain ? String(n) : fmt.format(n));
   const ref = useRef<HTMLSpanElement>(null);
 
   useGSAP(
@@ -24,7 +25,7 @@ export function Counter({ value, suffix = "" }: { value: number; suffix?: string
         const text = el.firstChild;
         if (!(text instanceof Text)) return;
         const render = () => {
-          text.nodeValue = `${fmt.format(Math.round(state.n))}${suffix}`;
+          text.nodeValue = `${show(Math.round(state.n))}${suffix}`;
         };
         render();
         gsap.to(state, {
@@ -35,17 +36,17 @@ export function Counter({ value, suffix = "" }: { value: number; suffix?: string
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
         });
         return () => {
-          text.nodeValue = `${fmt.format(value)}${suffix}`;
+          text.nodeValue = `${show(value)}${suffix}`;
         };
       });
       return () => mm.revert();
     },
-    { dependencies: [value, suffix] },
+    { dependencies: [value, suffix, plain] },
   );
 
   return (
     <span ref={ref} className="tabular-nums">
-      {`${fmt.format(value)}${suffix}`}
+      {`${show(value)}${suffix}`}
     </span>
   );
 }

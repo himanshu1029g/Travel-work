@@ -1,16 +1,15 @@
 /**
- * PLACEHOLDER fleet content. Replace descriptions / images with the real cars.
- * To use a real photo: drop it in /public/images/fleet/ and change `image` (any .jpg/.webp/.svg works).
+ * Vehicles are edited in /content/fleet.json (see /content/README.md).
+ * To use a real photo: drop it in /public/images/fleet/ and set `image` to its path.
+ * Leave `image` as "" to show a "Photo coming soon" placeholder.
  */
+import json from "@/content/fleet.json";
+import { check, checkText, isObj, isPositive, isString, isText } from "@/lib/validate";
 
-export type VehicleId =
-  | "hatchback"
-  | "sedan"
-  | "ertiga"
-  | "kia-carens"
-  | "innova-crysta"
-  | "tempo-traveller"
-  | "urbania";
+const FILE = "fleet.json";
+
+/** A vehicle id from fleet.json, e.g. "sedan" or "innova-crysta". */
+export type VehicleId = string;
 
 export type Vehicle = {
   id: VehicleId;
@@ -23,108 +22,43 @@ export type Vehicle = {
   /** Available seat sizes, if the vehicle comes in more than one size */
   seatOptions?: number[];
   luggage: string;
+  ac: boolean;
+  fuel?: string;
   bestFor: string;
   description: string;
+  /** Path under /public, or "" for the placeholder */
   image: string;
   imageAlt: string;
 };
 
-// PLACEHOLDER
-export const fleet: Vehicle[] = [
-  {
-    id: "hatchback",
-    name: "Hatchback",
-    label: "Hatchback (4 seats)",
-    category: "Economy",
-    seats: 4,
-    luggage: "2 small bags",
-    bestFor: "Short intercity hops like Jalandhar or Chandigarh, solo or couple trips",
-    description:
-      "Swift, WagonR or similar. Light on your pocket for shorter one-way trips with light luggage.",
-    image: "/images/fleet/hatchback.svg",
-    imageAlt: "Illustration of a compact hatchback taxi",
-  },
-  {
-    id: "sedan",
-    name: "Sedan",
-    label: "Sedan (4 seats)",
-    category: "Comfort",
-    seats: 4,
-    luggage: "2 large + 1 small bag",
-    bestFor: "Airport transfers, Chandigarh and Delhi trips, business travel",
-    description:
-      "Dzire, Etios or similar. A proper boot for suitcases and a smooth ride on the highway.",
-    image: "/images/fleet/sedan.svg",
-    imageAlt: "Illustration of a sedan taxi",
-  },
-  {
-    id: "ertiga",
-    name: "Maruti Ertiga",
-    label: "Ertiga (6 seats)",
-    category: "Family MUV",
-    seats: 6,
-    luggage: "3 medium bags",
-    bestFor: "Families of 5 to 6, weddings, gurdwara visits",
-    description:
-      "Three rows with AC vents for the back seats. The usual pick for a family day trip.",
-    image: "/images/fleet/ertiga.svg",
-    imageAlt: "Illustration of a Maruti Ertiga multi-utility vehicle",
-  },
-  {
-    id: "kia-carens",
-    name: "Kia Carens",
-    label: "Kia Carens (6 seats)",
-    category: "Premium MUV",
-    seats: 6,
-    luggage: "3 medium bags",
-    bestFor: "Long family drives that need a little more comfort",
-    description:
-      "Newer MUV with captain-style middle seats and a quiet cabin for longer highway hours.",
-    image: "/images/fleet/kia-carens.svg",
-    imageAlt: "Illustration of a Kia Carens multi-utility vehicle",
-  },
-  {
-    id: "innova-crysta",
-    name: "Toyota Innova Crysta",
-    label: "Innova Crysta (7 seats)",
-    category: "Premium SUV",
-    seats: 7,
-    luggage: "4 large bags",
-    bestFor: "Hill trips, VIP guests, Delhi airport runs with lots of luggage",
-    description:
-      "The highway favourite of Punjab. Roomy, strong on hills and comfortable for a full day on the road.",
-    image: "/images/fleet/innova-crysta.svg",
-    imageAlt: "Illustration of a Toyota Innova Crysta",
-  },
-  {
-    id: "tempo-traveller",
-    name: "Tempo Traveller",
-    label: "Tempo Traveller (12 seats)",
-    category: "Group travel",
-    seats: 12,
-    seatOptions: [12, 17, 25],
-    luggage: "Roof carrier + rear space",
-    bestFor: "Group tours, baraat and wedding guests, pilgrimages",
-    description:
-      "Push-back seats and plenty of space for the whole group. Comes in 12, 17 and 25 seat sizes.",
-    image: "/images/fleet/tempo-traveller.svg",
-    imageAlt: "Illustration of a Tempo Traveller van",
-  },
-  {
-    id: "urbania",
-    name: "Force Urbania",
-    label: "Urbania (12 seats)",
-    category: "Luxury group",
-    seats: 12,
-    seatOptions: [12, 17],
-    luggage: "Large rear luggage bay",
-    bestFor: "Corporate groups, premium family tours, long multi-day trips",
-    description:
-      "The newer, quieter, more premium van with individual AC vents. Available in 12 and 17 seat sizes.",
-    image: "/images/fleet/urbania.svg",
-    imageAlt: "Illustration of a Force Urbania van",
-  },
-];
+const raw: unknown = json;
+check(isObj(raw) && Array.isArray(raw.vehicles), FILE, "file", 'must look like { "vehicles": [ ... ] }');
+check(isText(raw.note), FILE, "note", "must be non-empty text");
 
-export const getVehicle = (id: string | null | undefined) =>
-  fleet.find((v) => v.id === id);
+const seen = new Set<string>();
+raw.vehicles.forEach((v: unknown, i: number) => {
+  const at = `vehicles[${i}]`;
+  check(isObj(v), FILE, at, "must be an object");
+  checkText(v, ["id", "name", "label", "category", "luggage", "bestFor", "description", "imageAlt"], FILE, at);
+  check(/^[a-z0-9-]+$/.test(String(v.id)), FILE, `${at}.id`, "use lowercase letters, numbers and dashes only");
+  check(!seen.has(String(v.id)), FILE, `${at}.id`, `"${v.id}" is used twice`);
+  seen.add(String(v.id));
+  check(isPositive(v.seats), FILE, `${at}.seats`, "must be a number above 0");
+  check(
+    v.seatOptions === undefined || (Array.isArray(v.seatOptions) && v.seatOptions.every(isPositive)),
+    FILE,
+    `${at}.seatOptions`,
+    "must be a list of seat numbers, e.g. [12, 16, 20]",
+  );
+  check(typeof v.ac === "boolean", FILE, `${at}.ac`, "must be true or false");
+  check(v.fuel === undefined || isText(v.fuel), FILE, `${at}.fuel`, "must be text");
+  check(isString(v.image), FILE, `${at}.image`, 'must be a path like "/images/fleet/sedan.jpg" or ""');
+});
+
+export const fleet = json.vehicles as Vehicle[];
+
+export const fleetNote = json.note;
+
+export const vehicleIds = new Set(fleet.map((v) => v.id));
+
+export const getVehicle = (id: string | null | undefined) => fleet.find((v) => v.id === id);

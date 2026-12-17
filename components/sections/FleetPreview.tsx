@@ -1,36 +1,46 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { fleet } from "@/data/fleet";
+import { rates } from "@/data/fares";
+import { formatINR } from "@/lib/format";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FleetCard } from "@/components/ui/FleetCard";
+import { ScreenHeading, screenClass } from "./ScreenHeading";
+import { FleetShowcase, type ShowcaseCar } from "./FleetShowcase";
 
-const preview = ["sedan", "ertiga", "innova-crysta", "tempo-traveller"];
+/** Plain, serialisable car data for the client showcase (keeps the data modules on the server). */
+const cars: ShowcaseCar[] = fleet.map((v) => {
+  const rate = rates[v.id];
+  return {
+    id: v.id,
+    name: v.name,
+    category: v.category,
+    seats: v.seatOptions ? v.seatOptions.join(" / ") : String(v.seats),
+    luggage: v.luggage,
+    ac: v.ac,
+    fuel: v.fuel,
+    bestFor: v.bestFor,
+    image: v.image,
+    imageAlt: v.imageAlt,
+    perKm: formatINR(rate.perKm),
+    minFare: rate.minFare === null ? null : formatINR(rate.minFare),
+  };
+});
 
+/**
+ * Home "screen" 03: a vehicle picker. Tabs on the left (a swipe row on phones), a large
+ * "stage" card on the right with the selected car, its specs and per-km rate.
+ */
 export function FleetPreview() {
   return (
-    <section aria-labelledby="fleet-title" className="py-16 sm:py-24">
-      <Container>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading
-            id="fleet-title"
-            eyebrow="Our fleet"
-            title="The right car for every group"
-            intro="Two people with a briefcase or twenty-five with suitcases, pick by seats and luggage."
-          />
-          <Link href="/fleet/" className="inline-flex min-h-11 items-center gap-1.5 font-bold text-sign underline-offset-4 hover:underline">
-            See all {fleet.length} vehicles <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
-        <ul className="rail mt-10 gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-4" aria-label="Vehicles, swipe for more">
-          {fleet
-            .filter((f) => preview.includes(f.id))
-            .map((f) => (
-              <li key={f.id} className="reveal">
-                <FleetCard vehicle={f} />
-              </li>
-            ))}
-        </ul>
+    <section aria-labelledby="fleet-title" className="relative bg-paper">
+      <Container className={screenClass}>
+        <ScreenHeading
+          index="03"
+          label="Our fleet"
+          id="fleet-title"
+          title="The right car for every group"
+          intro="Two people with a briefcase or twenty with suitcases: pick by seats and luggage."
+          link={{ href: "/fleet/", label: `See all ${fleet.length} vehicles` }}
+        />
+        <FleetShowcase cars={cars} initialId="sedan" />
       </Container>
     </section>
   );

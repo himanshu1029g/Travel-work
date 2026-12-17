@@ -1,91 +1,250 @@
-import { CheckCircle2 } from "lucide-react";
-import { driverStandards, values } from "@/data/content";
+import { Check, Headphones, IndianRupee, Quote, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
+import { aboutPage as about } from "@/data/content";
+import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { HeroIllustration } from "@/components/sections/HeroIllustration";
-import { Stats } from "@/components/sections/Stats";
+import { PhotoOrPlaceholder } from "@/components/ui/ImagePlaceholder";
+import { Counter } from "@/components/ui/Counter";
+import { ScreenHeading, screenClass } from "@/components/sections/ScreenHeading";
 import { CTA } from "@/components/sections/CTA";
+import { EstStone } from "@/components/about/EstStone";
 
 export const metadata = pageMetadata({
-  title: "About Us: A Ludhiana Outstation & Airport Taxi Service",
-  description:
-    "Sakshi Taxi Service is a family-run Ludhiana cab service built on punctuality, clean cars, honest fares and highway know-how. Meet our standards.",
+  title: about.meta.title,
+  description: about.meta.description,
   path: "/about/",
 });
 
+/** Icons for the four values, in the order they appear in /content/about.json (falls back to a check). */
+const valueIcons: LucideIcon[] = [ShieldCheck, Sparkles, IndianRupee, Headphones];
+
 export default function AboutPage() {
+  const firstYear = about.timeline[0]?.year ?? String(site.foundedYear);
   return (
     <>
       <PageHeader
         crumbs={[{ name: "About", path: "/about/" }]}
-        eyebrow="About us"
-        title="A Ludhiana taxi service, run like a family business"
-        intro="Because that is what we are. Our name is on every car we send, so we treat every ride like we are driving our own family."
+        eyebrow={about.header.eyebrow}
+        title={about.header.title}
+        intro={about.header.intro}
+        watermark={site.taglinePa}
+        watermarkLang="pa"
+        aside={<EstStone />}
+        asideDesktopOnly
       />
 
-      {/* PLACEHOLDER story copy — replace with the owner's real story */}
-      <Container className="grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
-        <div className="space-y-4 text-lg text-ink-muted">
-          <h2 className="text-3xl font-extrabold text-asphalt sm:text-4xl">Our story</h2>
-          <p>
-            Sakshi Taxi Service started with one car and one promise: be at the door on time. Ludhiana families needed
-            someone dependable for the early-morning airport run, the hospital visit in Chandigarh, the wedding guests
-            arriving at the station. We became that someone.
-          </p>
-          <p>
-            Today we run a fleet from hatchbacks to 25-seat Tempo Travellers, but the way we work has not changed. You call or
-            WhatsApp, a real person from Ludhiana answers, and the fare you agree on is the fare you pay.
-          </p>
-          <p className="font-semibold text-asphalt">
-            Simple. Honest. <span lang="pa">ਭਰੋਸੇਯੋਗ</span> (reliable).
-          </p>
-          <p className="text-sm">[Placeholder story. Replace with the owner&rsquo;s own words.]</p>
-        </div>
-        <HeroIllustration className="mx-auto h-auto w-full max-w-lg" />
-      </Container>
+      {/* 01 Story: copy on the left, photo + numbers on the right */}
+      <section aria-labelledby="story-title" className="relative bg-paper">
+        <Container className={screenClass}>
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+            <div>
+              <ScreenHeading
+                index="01"
+                label={about.story.title}
+                id="story-title"
+                layout="stack"
+                title={`A Ludhiana family business since ${site.foundedYear}`}
+              />
+              <div className="mt-6 space-y-4 text-[1.02rem] leading-relaxed text-ink-muted">
+                {about.story.paragraphs.map((p, i) => (
+                  <p key={p} className={`reveal ${i === 0 ? "text-[1.1rem] text-asphalt" : ""}`}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
 
-      <section aria-labelledby="values-title" className="border-y border-paper-2 bg-milestone py-14 sm:py-20">
-        <Container>
-          <SectionHeading id="values-title" eyebrow="What we stand for" title="Four promises on every trip" />
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v, i) => (
-              <li key={v.title} className="reveal rounded-2xl border border-paper-2 bg-paper/50 p-6">
-                <p className="signage text-5xl font-extrabold text-sarson-deep" aria-hidden="true">
-                  0{i + 1}
-                </p>
-                <h3 className="mt-3 text-2xl font-extrabold">{v.title}</h3>
-                <p className="mt-2 text-ink-muted">{v.text}</p>
-              </li>
-            ))}
-          </ul>
+            <div className="reveal relative">
+              <PhotoOrPlaceholder
+                src={about.story.image.src}
+                alt={about.story.image.alt}
+                label={about.story.image.label}
+                icon="office"
+                aspect="5 / 4"
+                width={800}
+                height={640}
+                className="rounded-3xl"
+              />
+              <ul
+                aria-label={`${site.name} in numbers`}
+                className="relative mx-3 -mt-14 grid grid-cols-2 overflow-hidden rounded-2xl border border-paper-2 bg-milestone shadow-[var(--shadow-lift)] sm:mx-6 sm:grid-cols-4"
+              >
+                {about.stats.map((s, i) => (
+                  <li
+                    key={s.label}
+                    className={`px-4 py-4 ${i % 2 === 1 ? "border-l border-paper-2" : ""} ${
+                      i >= 2 ? "border-t border-paper-2 sm:border-t-0" : ""
+                    } ${i === 2 ? "sm:border-l" : ""}`}
+                  >
+                    <p className="signage text-3xl font-extrabold leading-none text-asphalt">
+                      <Counter value={s.value} suffix={s.suffix} plain={s.plain} />
+                    </p>
+                    <p className="mt-1.5 text-xs font-medium leading-snug text-ink-muted">{s.label}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </Container>
       </section>
 
-      <Stats />
-
-      <section aria-labelledby="drivers-title" className="on-dark bg-asphalt py-14 text-paper sm:py-20">
-        <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading
-            id="drivers-title"
+      {/* 02 Journey: a road with four milestones */}
+      <section aria-labelledby="journey-title" className="on-dark relative overflow-hidden bg-asphalt text-paper">
+        <div aria-hidden="true" className="lane-dashes absolute inset-x-0 top-0" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 -left-32 size-[32rem] rounded-full bg-[radial-gradient(circle,rgb(244_180_0/0.10),transparent_65%)]"
+        />
+        <Container className={`relative ${screenClass}`}>
+          <ScreenHeading
+            index="02"
+            label="Our journey"
+            id="journey-title"
             tone="dark"
-            eyebrow="Driver standards"
-            title="Who will be behind the wheel"
+            title={`From ${firstYear} to today`}
+            intro="The cars got newer and the bookings moved to WhatsApp. The way we work did not change."
+          />
+
+          <div className="relative mt-10 lg:mt-12">
+            {/* the road the milestones stand on (desktop) */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[1.1rem] hidden h-3 rounded-full bg-asphalt-2 lg:block">
+              <span data-lane-scrub className="lane-dashes absolute inset-x-4 top-1/2 h-1 -translate-y-1/2 bg-[length:52px_4px] opacity-70" />
+            </div>
+            <ol className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+              {about.timeline.map((t, i) => (
+                <li key={t.title} className="reveal relative">
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 mx-0 flex h-12 w-10 flex-col overflow-hidden rounded-b-md rounded-t-full bg-milestone shadow-[0_8px_18px_-8px_rgb(0_0_0/0.6)]"
+                  >
+                    <span className="h-4 bg-sarson" />
+                    <span className="signage grid flex-1 place-items-center text-sm font-extrabold text-asphalt">{i + 1}</span>
+                  </span>
+                  <div className="mt-4 h-[calc(100%-4rem)] rounded-3xl border border-asphalt-2 bg-[#1d2026] p-6 transition-colors duration-300 hover:border-sarson/40">
+                    <p className="signage text-sm font-bold tracking-[0.12em] text-sarson">
+                      <span className="sr-only">Step {i + 1}: </span>
+                      {t.year}
+                    </p>
+                    <h3 className="mt-2 text-[1.4rem] font-extrabold text-paper">{t.title}</h3>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-on-dark-muted">{t.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Container>
+      </section>
+
+      {/* 03 Founder note */}
+      <section aria-labelledby="founder-title" className="relative border-b border-paper-2 bg-milestone">
+        <Container className={screenClass}>
+          <div className="grid items-center gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+            <div className="reveal relative mx-auto w-full max-w-[20rem]">
+              <span aria-hidden="true" className="absolute -left-3 -top-3 h-full w-full rounded-3xl bg-sarson-soft" />
+              <PhotoOrPlaceholder
+                src={about.founder.image.src}
+                alt={about.founder.image.alt}
+                label={about.founder.image.label}
+                icon="person"
+                aspect="4 / 5"
+                width={640}
+                height={800}
+                className="relative rounded-3xl"
+              />
+              <p className="absolute -bottom-4 right-4 rounded-full bg-asphalt px-4 py-2 text-sm font-bold text-paper shadow-[var(--shadow-lift)]">
+                Since {site.foundedYear}
+              </p>
+            </div>
+
+            <figure>
+              <ScreenHeading
+                index="03"
+                label={about.founder.eyebrow}
+                id="founder-title"
+                layout="stack"
+                title="Treat every passenger like family"
+              />
+              <blockquote className="reveal relative mt-6 space-y-4 text-[1.05rem] leading-relaxed text-ink-muted sm:text-lg">
+                <Quote aria-hidden="true" className="absolute -left-1 -top-2 size-10 -translate-x-full text-sarson max-lg:hidden" />
+                {about.founder.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </blockquote>
+              <figcaption className="reveal mt-6 flex items-center gap-4">
+                <span aria-hidden="true" className="h-0.5 w-10 rounded-full bg-sarson" />
+                <span>
+                  <span className="block text-2xl font-extrabold text-asphalt [font-family:var(--font-display)] [font-stretch:82%]">
+                    {about.founder.name}
+                  </span>
+                  <span className="text-sm text-ink-muted">{about.founder.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </Container>
+      </section>
+
+      {/* 04 Values + driver standards */}
+      <section aria-labelledby="values-title" className="on-dark relative overflow-hidden bg-asphalt text-paper">
+        <div aria-hidden="true" className="lane-dashes absolute inset-x-0 top-0" />
+        <Container className={`relative ${screenClass}`}>
+          <ScreenHeading
+            index="04"
+            label="What we stand for"
+            id="values-title"
+            tone="dark"
+            title="Four promises, and the drivers who keep them"
             intro="We only send drivers we would trust with our own parents."
           />
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {driverStandards.map((d) => (
-              <li key={d} className="flex gap-3 rounded-2xl bg-asphalt-2 p-5">
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-sarson" aria-hidden="true" />
-                <span>{d}</span>
-              </li>
-            ))}
-          </ul>
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-[1.3fr_0.7fr] lg:gap-6">
+            <ul
+              aria-label="Our promises"
+              className="grid gap-4 sm:grid-cols-2 sm:gap-px sm:overflow-hidden sm:rounded-3xl sm:border sm:border-asphalt-2 sm:bg-asphalt-2"
+            >
+              {about.values.map((v, i) => {
+                const Icon = valueIcons[i] ?? Check;
+                return (
+                  <li
+                    key={v.title}
+                    className="reveal group relative rounded-3xl border border-asphalt-2 bg-asphalt p-6 transition-colors duration-300 hover:bg-[#1d2026] sm:rounded-none sm:border-0"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="grid size-11 place-items-center rounded-2xl bg-sarson text-asphalt transition-transform duration-300 group-hover:-rotate-6">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <span aria-hidden="true" className="signage text-2xl font-bold text-asphalt-3 transition-colors duration-300 group-hover:text-sarson">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-[1.35rem] font-extrabold text-paper">{v.title}</h3>
+                    <p className="mt-1.5 text-[0.95rem] leading-relaxed text-on-dark-muted">{v.text}</p>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="reveal relative overflow-hidden rounded-3xl bg-sarson p-6 text-asphalt sm:p-7">
+              <span aria-hidden="true" className="absolute -right-10 -top-10 size-40 rounded-full bg-[#ffc21a]" />
+              <p className="relative text-xs font-bold uppercase tracking-[0.2em]">Driver standards</p>
+              <h3 className="relative mt-1.5 text-[1.7rem] font-extrabold">Who will be behind the wheel</h3>
+              <ul className="relative mt-4 space-y-2.5">
+                {about.driverStandards.map((d) => (
+                  <li key={d} className="flex gap-3 text-[0.92rem] font-medium leading-snug">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-asphalt text-sarson">
+                      <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+                    </span>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </Container>
       </section>
 
-      <CTA />
+      <CTA title={about.cta.title} text={about.cta.text} />
     </>
   );
 }

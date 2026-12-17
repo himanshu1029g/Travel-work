@@ -8,11 +8,9 @@ import { FleetPreview } from "@/components/sections/FleetPreview";
 import { FareTeaser } from "@/components/sections/FareTeaser";
 import { PopularRoutes } from "@/components/sections/PopularRoutes";
 import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Stats } from "@/components/sections/Stats";
 import { Reviews } from "@/components/sections/Reviews";
 import { FaqPreview } from "@/components/sections/FaqPreview";
 import { CTA } from "@/components/sections/CTA";
-import { RoadStrip } from "@/components/motion/RoadStrip";
 
 export const metadata = pageMetadata({
   title: "Taxi Service in Ludhiana | Sakshi Taxi Service, 24x7",
@@ -32,10 +30,8 @@ export default function HomePage() {
       <WhyUs />
       <FleetPreview />
       <FareTeaser />
-      <RoadStrip label="Next stop: your destination" />
       <PopularRoutes />
       <HowItWorks />
-      <Stats />
       <Reviews />
       <FaqPreview />
       <CTA />

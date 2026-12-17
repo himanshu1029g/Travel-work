@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "title": "About Us: Ludhiana Taxi Service Since 2001",
+    "description": "Sakshi Taxi Service was started in 2001 by Ranjit Singh in Jamalpur, Ludhiana. 25+ years of one-way taxis, outstation cabs, airport transfers and Tempo Travellers across North India."
+  },
+  "header": {
+    "eyebrow": "About us",
+    "title": "From one small office in Jamalpur to the roads of North India",
+    "intro": "Sakshi Taxi Service began in 2001 with a simple idea from our founder, Ranjit Singh: send a good car, on time, with a driver you can trust. More than 25 years later, that is still how we work."
+  },
+  "story": {
+    "title": "Our story",
+    "paragraphs": [
+      "In 2001, Ranjit Singh opened a small taxi office in Jamalpur, Ludhiana. In those early days the work was close to home: neighbours who needed a ride to the station, a family visit in the next town, an early start to the airport.",
+      "Word spread the way it does in Punjab, from one family to the next. Customers began asking for longer trips, so the office grew into a full travel service for one-way taxis, outstation cabs, airport transfers, Tempo Travellers and wedding cars across Punjab, Chandigarh, Delhi, Himachal, Jammu & Kashmir and Uttarakhand.",
+      "The cars are newer now and bookings come in on WhatsApp, but the promise from that first office has not changed: a safe journey, a clean car, a clear fare and someone who picks up the phone, day or night."
+    ],
+    "image": { "src": "", "alt": "The Sakshi Taxi Service office in Ludhiana", "label": "Office photo coming soon" }
+  },
+  "timeline": [
+    {
+      "year": "2001",
+      "title": "A small office in Jamalpur",
+      "text": "Ranjit Singh starts Sakshi Taxi Service from a small taxi office in Jamalpur, Ludhiana."
+    },
+    {
+      "year": "The years that followed",
+      "title": "From local office to outstation service",
+      "text": "Families keep coming back and asking for longer trips. The service grows to cover outstation cabs, airport transfers and wedding cars."
+    },
+    {
+      "year": "Growing fleet",
+      "title": "Cars for every group",
+      "text": "Sedans, MUVs, Innovas and Tempo Travellers join the fleet so we can carry everyone from a single passenger to a full baraat."
+    },
+    {
+      "year": "Today",
+      "title": "25+ years across North India",
+      "text": "One-way taxis, outstation cabs, airport transfers and group travel across North India, with 24/7 support on phone and WhatsApp."
+    }
+  ],
+  "founder": {
+    "eyebrow": "A note from our founder",
+    "name": "Ranjit Singh",
+    "role": "Founder, Sakshi Taxi Service",
+    "paragraphs": [
+      "When I started this work in 2001, I had one rule: treat every passenger like family. If a mother is travelling alone at night, or an elder is going for a hospital visit, I want them to feel as safe as they would with their own son at the wheel.",
+      "That rule still guides us. We keep our cars clean and well maintained, we tell you the fare before the trip, and someone from our team is always reachable. Thank you for trusting us with your journeys."
+    ],
+    "image": { "src": "", "alt": "Ranjit Singh, founder of Sakshi Taxi Service", "label": "Founder photo coming soon" }
+  },
+  "values": [
+    {
+      "title": "Safety first",
+      "text": "Experienced, verified drivers who know Punjab's highways and hill roads, with rest breaks planned on long trips."
+    },
+    {
+      "title": "Well-kept cars",
+      "text": "Regular servicing, working AC and a clean cabin before every trip. You will notice the difference."
+    },
+    {
+      "title": "Clear pricing",
+      "text": "Fares published on this site, tolls and parking listed separately, and the final quote in writing on WhatsApp."
+    },
+    {
+      "title": "24/7 support",
+      "text": "Call or WhatsApp at any hour. A real person from our team answers and stays in touch until you arrive."
+    }
+  ],
+  "stats": [
+    { "value": "founded", "suffix": "", "label": "Founded in Ludhiana" },
+    { "value": "years", "suffix": "+", "label": "Years of experience" },
+    { "value": "routes", "suffix": "", "label": "Routes with fixed fares" },
+    { "value": 24, "suffix": "x7", "label": "Phone & WhatsApp support" }
+  ],
+  "driverStandards": [
+    "Valid commercial driving licence and verified ID on file",
+    "Several years of experience on Punjab highways (hill trips go to hill-experienced drivers)",
+    "No smoking or alcohol, ever, on duty",
+    "Polite, neatly dressed and helpful with luggage",
+    "Phone on a holder; calls only when stopped or hands-free",
+    "Rest breaks planned on long trips so the driver stays fresh"
+  ],
+  "cta": {
+    "title": "Travel with a team that has done it for 25+ years",
+    "text": "Tell us where you are going. We will suggest the right car and send the fare on WhatsApp."
+  }
+}

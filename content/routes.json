@@ -1,0 +1,3076 @@
+{
+  "hubs": [
+    "Ludhiana",
+    "Chandigarh",
+    "Delhi",
+    "Amritsar",
+    "Jalandhar"
+  ],
+  "popular": [
+    "ludhiana-to-chandigarh",
+    "ludhiana-to-delhi",
+    "ludhiana-to-amritsar",
+    "ludhiana-to-jalandhar",
+    "ludhiana-to-chandigarh-airport",
+    "ludhiana-to-delhi-airport",
+    "ludhiana-to-shimla",
+    "ludhiana-to-dharamshala"
+  ],
+  "routes": [
+    {
+      "slug": "ludhiana-to-chandigarh",
+      "from": "Ludhiana",
+      "to": "Chandigarh",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 100,
+      "time": "about 1 hr 45 min",
+      "summary": "Daily office runs, PGI visits and Sector 17 shopping trips.",
+      "h1": "Ludhiana to Chandigarh Taxi",
+      "metaTitle": "Ludhiana to Chandigarh Taxi | One Way & Round Trip Cab",
+      "metaDescription": "Book a Ludhiana to Chandigarh taxi with a polite, experienced driver. Clean AC sedan, Ertiga or Innova, one way or round trip. Fare estimate and booking on WhatsApp.",
+      "intro": "Chandigarh is the trip we drive most often. Some passengers are heading to PGI for an appointment, some to the Secretariat, some just to spend a Sunday at Sukhna Lake. We pick you up from your door in Ludhiana and drop you right at the gate in Chandigarh, Mohali or Panchkula.",
+      "roadNotes": "Most drivers take the Samrala–Kharar road, a smooth four-lane stretch for most of the way. Morning traffic near Kharar flyover and the Mohali entry can add 20 to 30 minutes, so leave early if you have an appointment.",
+      "suits": "Patients and families going to PGI or Fortis, office goers, students heading back to Panjab University, and anyone who needs to be in Chandigarh and back the same day.",
+      "tips": [
+        "For a PGI appointment, start from Ludhiana by 6:30 am to beat the OPD queue.",
+        "A round trip with waiting is usually cheaper than two separate one-way bookings.",
+        "Tell us the sector number and we will plan the fastest entry into the city."
+      ],
+      "faqs": [
+        {
+          "q": "Can the driver wait while I finish my work in Chandigarh?",
+          "a": "Yes. Book it as a round trip and mention roughly how long you need. Waiting time is charged per minute after a short free window, and we tell you the rate before the trip."
+        },
+        {
+          "q": "Do you drop in Mohali and Panchkula too?",
+          "a": "Yes, the same booking covers drops anywhere in the tricity. A far-end drop in Panchkula may add a few kilometres to the fare."
+        }
+      ],
+      "related": [
+        "ludhiana-to-chandigarh-airport",
+        "ludhiana-to-zirakpur",
+        "ludhiana-to-shimla",
+        "ludhiana-to-patiala"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 1700,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 3500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-delhi",
+      "from": "Ludhiana",
+      "to": "Delhi",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 310,
+      "time": "about 5 hr 15 min",
+      "summary": "Straight down the GT Road to any address in Delhi NCR.",
+      "h1": "Ludhiana to Delhi Cab Service",
+      "metaTitle": "Ludhiana to Delhi Cab | One Way Taxi from Ludhiana",
+      "metaDescription": "Comfortable Ludhiana to Delhi cab on the GT Road. Sedan, Ertiga, Innova Crysta and Tempo Traveller with experienced highway drivers. Get a quote on WhatsApp.",
+      "intro": "A Ludhiana to Delhi drive is a long one, so the car and the driver matter. Our highway drivers do this run every week. They know the good dhabas, the toll lanes that move faster and the best time to cross Panipat.",
+      "roadNotes": "The route is the GT Road (NH 44) through Khanna, Rajpura, Ambala, Karnal and Panipat. It is a wide highway, but expect slow traffic around Murthal and the Delhi border at Singhu during peak hours.",
+      "suits": "Families visiting relatives in Delhi, business trips, embassy and visa appointments, and anyone carrying more luggage than a train allows.",
+      "tips": [
+        "Leave Ludhiana before 5 am to reach central Delhi before office traffic.",
+        "Toll charges on this route are extra and paid on the way, we share the expected amount when you book.",
+        "For a visa appointment, keep your documents in the cabin, not in the boot."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Delhi available?",
+          "a": "Yes. One-way trips are our most common booking for Delhi. You only pay for your side of the journey."
+        },
+        {
+          "q": "Do you stop for a meal break on the way?",
+          "a": "Yes, the driver will stop wherever you like. Most families choose a dhaba near Karnal or Murthal."
+        }
+      ],
+      "related": [
+        "ludhiana-to-delhi-airport",
+        "delhi-to-ludhiana",
+        "delhi-to-chandigarh",
+        "ludhiana-to-chandigarh"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 4000,
+        "ertiga": 5000,
+        "kia-carens": 5500,
+        "innova-crysta": 6000,
+        "innova-hycross": 7000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-amritsar",
+      "from": "Ludhiana",
+      "to": "Amritsar",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 140,
+      "time": "about 2 hr 30 min",
+      "summary": "Darbar Sahib darshan, Wagah border and a day of Amritsari food.",
+      "h1": "Ludhiana to Amritsar Taxi",
+      "metaTitle": "Ludhiana to Amritsar Taxi | Golden Temple & Wagah Cab",
+      "metaDescription": "Book a Ludhiana to Amritsar taxi for Darbar Sahib, Wagah border or a family visit. One way or same-day round trip. Clean AC cabs, fares on WhatsApp.",
+      "intro": "Many of our passengers go to Amritsar for the early morning darshan at Sri Harmandir Sahib and come back the same evening. Others plan a full day with Jallianwala Bagh, the Wagah border ceremony and lunch in the old city. We plan the timings around what you want to see.",
+      "roadNotes": "The drive follows NH 44 through Phillaur, Phagwara, Jalandhar and Beas. It is a good four-lane road the whole way. The last stretch into the walled city is slow, so drivers usually park near the heritage street and you walk in.",
+      "suits": "Pilgrims and families, NRI visitors who want a comfortable day trip, and groups who want to see the Wagah retreat ceremony without rushing.",
+      "tips": [
+        "For Wagah, reach the border by 3:30 pm in winter and 4:30 pm in summer.",
+        "A same-day round trip with Darbar Sahib and Wagah fits comfortably in 12 to 14 hours.",
+        "Carry a head covering for the Golden Temple; the driver can suggest parking close to the entrance."
+      ],
+      "faqs": [
+        {
+          "q": "Can we cover the Golden Temple and Wagah border in one day?",
+          "a": "Yes. Leave Ludhiana around 6 am, spend the morning in the old city, and head to Wagah after lunch. You will be back in Ludhiana by late night."
+        },
+        {
+          "q": "Is the Amritsar airport drop a different booking?",
+          "a": "It is a separate route with its own fare because the airport is outside the city. See our Ludhiana to Amritsar Airport page."
+        }
+      ],
+      "related": [
+        "ludhiana-to-amritsar-airport",
+        "ludhiana-to-jalandhar",
+        "jalandhar-to-amritsar",
+        "amritsar-to-chandigarh"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 2200,
+        "ertiga": 3000,
+        "kia-carens": 3500,
+        "innova-crysta": 4000,
+        "innova-hycross": 4000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-jalandhar",
+      "from": "Ludhiana",
+      "to": "Jalandhar",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 60,
+      "time": "about 1 hr 15 min",
+      "summary": "A short hop for business, LPU, the cantonment or the railway station.",
+      "h1": "Ludhiana to Jalandhar Taxi",
+      "metaTitle": "Ludhiana to Jalandhar Taxi | Quick One Way Cab",
+      "metaDescription": "Quick Ludhiana to Jalandhar taxi for business, LPU or family visits. Hatchback, sedan or MUV with an experienced driver. Book in seconds on WhatsApp.",
+      "intro": "Jalandhar is close enough for a quick meeting and back. We drive traders heading to the sports goods market, students going to LPU in Phagwara, and families visiting relatives in the cantonment area.",
+      "roadNotes": "It is a straight run on NH 44 across the Sutlej bridge at Phillaur. Traffic usually moves well, though Phagwara crossing can slow down in the evening.",
+      "suits": "Business visitors, LPU students and parents, and anyone who wants a quick door-to-door ride instead of changing buses.",
+      "tips": [
+        "A hatchback is enough for one or two people and keeps the fare low on this short route.",
+        "For LPU, tell us the gate number so the driver drops you at the right side of campus.",
+        "Evening return trips are quicker after 8 pm."
+      ],
+      "faqs": [
+        {
+          "q": "Is there a minimum fare for such a short trip?",
+          "a": "The fare is the base fare plus kilometres, so short trips stay affordable. Use the fare estimator to see the indicative amount."
+        },
+        {
+          "q": "Can you pick me up from Jalandhar for the return?",
+          "a": "Yes, book a round trip or a separate pickup. Just tell us the time and address."
+        }
+      ],
+      "related": [
+        "ludhiana-to-amritsar",
+        "jalandhar-to-amritsar",
+        "ludhiana-to-dharamshala",
+        "ludhiana-to-jammu"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 1800,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-jammu",
+      "from": "Ludhiana",
+      "to": "Jammu",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 290,
+      "time": "about 5 hr",
+      "summary": "Jammu city, Katra base camp onward on request.",
+      "h1": "Ludhiana to Jammu Taxi",
+      "metaTitle": "Ludhiana to Jammu Taxi | Cab for Jammu & Katra Yatra",
+      "metaDescription": "Book a Ludhiana to Jammu taxi for family visits or the Vaishno Devi yatra via Katra. Comfortable MUVs and Tempo Travellers. Get your quote on WhatsApp.",
+      "intro": "Most of our Jammu trips are families starting the Mata Vaishno Devi yatra. We drive you to Jammu, or straight on to Katra, so you can rest in the car rather than changing trains and buses.",
+      "roadNotes": "The road goes up NH 44 via Jalandhar, Mukerian and Pathankot, then crosses into Jammu and Kashmir at Lakhanpur. Expect a short stop at the state entry check post.",
+      "suits": "Yatra groups and families, Army families visiting Jammu cantonment, and anyone who prefers a direct road trip over a night train.",
+      "tips": [
+        "If you are going on to Katra, mention it while booking, it adds roughly 50 km.",
+        "An Ertiga or Innova Crysta is the comfortable pick for a family of five with bags.",
+        "Carry ID for every passenger for the check post at Lakhanpur."
+      ],
+      "faqs": [
+        {
+          "q": "Will you take us to Katra directly?",
+          "a": "Yes. Tell us while booking and we will quote Ludhiana to Katra as one trip."
+        },
+        {
+          "q": "Are J&K state permit charges included?",
+          "a": "Permit and toll charges are extra and shown separately in your quote so there are no surprises."
+        }
+      ],
+      "related": [
+        "ludhiana-to-dharamshala",
+        "ludhiana-to-jalandhar",
+        "ludhiana-to-amritsar",
+        "ludhiana-to-manali"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 4500,
+        "ertiga": 6000,
+        "kia-carens": 6500,
+        "innova-crysta": 7500,
+        "innova-hycross": 8500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-zirakpur",
+      "from": "Ludhiana",
+      "to": "Zirakpur",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 115,
+      "time": "about 2 hr",
+      "summary": "Drops at Zirakpur, Dhakoli, Peer Muchalla and the airport road.",
+      "h1": "Ludhiana to Zirakpur Cab",
+      "metaTitle": "Ludhiana to Zirakpur Cab | Door to Door Taxi",
+      "metaDescription": "Ludhiana to Zirakpur cab for home visits, shopping or onward travel. Polite drivers, clean AC cars and clear fares. Book on WhatsApp in under a minute.",
+      "intro": "Zirakpur has grown into its own city of apartment towers, and many Ludhiana families now have relatives living there. We drop you right at your society gate in Zirakpur, Dhakoli, Peer Muchalla or Bhabat.",
+      "roadNotes": "Drivers usually go via Rajpura and the Zirakpur–Patiala road, or via Kharar depending on traffic. The Zirakpur flyover junction is busy in the evening, so plan a little extra time.",
+      "suits": "Family visits, house shifting days when you need an MUV with space, and travellers heading on to Panchkula or Kalka.",
+      "tips": [
+        "Share your society name and tower number, Zirakpur addresses can be confusing.",
+        "Going on to Shimla afterwards? Ask about a combined trip.",
+        "An Ertiga fits extra bags on house-visit days."
+      ],
+      "faqs": [
+        {
+          "q": "Is Zirakpur charged the same as Chandigarh?",
+          "a": "The distance is similar, so fares are close. The exact figure depends on your drop point; check the fare table below."
+        },
+        {
+          "q": "Can I book a late-night return from Zirakpur?",
+          "a": "Yes, we run 24x7. Night charges may apply after 10 pm."
+        }
+      ],
+      "related": [
+        "ludhiana-to-chandigarh",
+        "ludhiana-to-chandigarh-airport",
+        "ludhiana-to-patiala",
+        "ludhiana-to-shimla"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 2000,
+        "ertiga": 2800,
+        "kia-carens": 3500,
+        "innova-crysta": 4000,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-dharamshala",
+      "from": "Ludhiana",
+      "to": "Dharamshala",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 200,
+      "time": "about 5 hr 15 min",
+      "summary": "McLeod Ganj, Bhagsu and the cricket stadium, with hill-trained drivers.",
+      "h1": "Ludhiana to Dharamshala Taxi",
+      "metaTitle": "Ludhiana to Dharamshala Taxi | McLeod Ganj Hill Cab",
+      "metaDescription": "Hill trip from Ludhiana to Dharamshala and McLeod Ganj with drivers experienced on mountain roads. Innova, Ertiga and Tempo Traveller. Quote on WhatsApp.",
+      "intro": "Dharamshala is the easiest hill escape from Ludhiana, close enough for a long weekend. We send drivers who are used to mountain roads, so you can watch the Dhauladhar range instead of worrying about the bends.",
+      "roadNotes": "The common route is via Phagwara, Hoshiarpur and Gagret into Himachal, then up through Kangra. The last 40 km are hill roads with sharp turns; the climb to McLeod Ganj is steep and narrow.",
+      "suits": "Families and friends on a weekend break, cricket fans for a match at the HPCA stadium, and visitors to Norbulingka and the Dalai Lama temple.",
+      "tips": [
+        "An Innova Crysta handles the climb to McLeod Ganj most comfortably with a full car.",
+        "Himachal entry tax is collected at the border and is extra.",
+        "Carry a light jacket even in summer, evenings get cool."
+      ],
+      "faqs": [
+        {
+          "q": "Can the driver stay with us for the whole trip?",
+          "a": "Yes. For multi-day trips the driver stays with you and we add a small daily driver allowance, which we tell you upfront."
+        },
+        {
+          "q": "Is a hatchback okay for Dharamshala?",
+          "a": "For two people with light bags it works, but for hills we recommend a sedan or bigger for comfort and power."
+        }
+      ],
+      "related": [
+        "ludhiana-to-manali",
+        "ludhiana-to-shimla",
+        "ludhiana-to-jammu",
+        "ludhiana-to-jalandhar"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 4500,
+        "ertiga": 5500,
+        "kia-carens": 6500,
+        "innova-crysta": 7500,
+        "innova-hycross": 8500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-patiala",
+      "from": "Ludhiana",
+      "to": "Patiala",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 95,
+      "time": "about 1 hr 45 min",
+      "summary": "Punjabi University, Rajindra Hospital and old-city shopping.",
+      "h1": "Ludhiana to Patiala Taxi",
+      "metaTitle": "Ludhiana to Patiala Taxi | Affordable One Way Cab",
+      "metaDescription": "Book a Ludhiana to Patiala taxi for university, hospital or family visits. Clean AC cars and fair fares. One way or round trip, booked on WhatsApp.",
+      "intro": "From Punjabi University admissions to a check-up at Rajindra Hospital or a day shopping for Patiala salwar and juttis in Adalat Bazaar, there is always a reason to head to the royal city. We get you there and back without the bus-stand hassle.",
+      "roadNotes": "Drivers either take the Malerkotla–Nabha road or go via Khanna and Amloh, depending on the time of day. Both are two-to-four lane roads through farmland, smooth in daytime.",
+      "suits": "Students and parents, hospital visits, wedding shopping trips and family functions in Patiala.",
+      "tips": [
+        "Adalat Bazaar parking fills up by noon, go early for shopping.",
+        "For hospital visits, a round trip with waiting saves you a return search.",
+        "Tell us if you want to stop at Gurdwara Dukhniwaran Sahib."
+      ],
+      "faqs": [
+        {
+          "q": "Can you pick up from Patiala for the return?",
+          "a": "Yes, just add the return pickup time in your booking or message us when you are ready."
+        },
+        {
+          "q": "Do you have cars for a wedding party going to Patiala?",
+          "a": "Yes, we can arrange several cars or a Tempo Traveller for wedding guests. See our services page."
+        }
+      ],
+      "related": [
+        "ludhiana-to-chandigarh",
+        "ludhiana-to-zirakpur",
+        "ludhiana-to-delhi",
+        "delhi-to-chandigarh"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 1800,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-chandigarh-airport",
+      "from": "Ludhiana",
+      "to": "Chandigarh Airport",
+      "fareType": "airport",
+      "hub": "Ludhiana",
+      "distanceKm": 95,
+      "time": "about 1 hr 45 min",
+      "summary": "On-time drops and flight-tracked pickups at Chandigarh International Airport.",
+      "h1": "Ludhiana to Chandigarh Airport Taxi",
+      "metaTitle": "Ludhiana to Chandigarh Airport Taxi | On-Time Airport Cab",
+      "metaDescription": "Never miss a flight. Ludhiana to Chandigarh Airport taxi with early-morning pickups and return pickups on landing. Sedan to Innova. Book on WhatsApp.",
+      "intro": "Flights from Chandigarh airport leave early, and nobody wants to worry about the cab at 3 am. Give us your flight time and we work backwards to the right pickup time, with buffer for the security queue.",
+      "roadNotes": "The airport is on the Mohali side, reached via Kharar and the Airport Road. The road is good, but the last stretch has traffic signals and a long approach to the terminal.",
+      "suits": "Domestic and international flyers from Ludhiana, families seeing off NRIs, and business travellers on early flights.",
+      "tips": [
+        "Book a pickup at least 4 hours before a domestic flight and 5 hours before an international one.",
+        "Share your flight number for return pickups so the driver can adjust if it is delayed.",
+        "Parking and terminal entry fees, if any, are extra."
+      ],
+      "faqs": [
+        {
+          "q": "What if my return flight is delayed?",
+          "a": "Share your flight number and the driver tracks it. Reasonable delays are fine; very long waits may add a waiting charge."
+        },
+        {
+          "q": "Will the driver help with luggage?",
+          "a": "Yes, our drivers help load and unload your bags at both ends."
+        }
+      ],
+      "related": [
+        "ludhiana-to-chandigarh",
+        "ludhiana-to-amritsar-airport",
+        "ludhiana-to-delhi-airport",
+        "ludhiana-to-zirakpur"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 1800,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-amritsar-airport",
+      "from": "Ludhiana",
+      "to": "Amritsar Airport",
+      "fareType": "airport",
+      "hub": "Ludhiana",
+      "distanceKm": 150,
+      "time": "about 2 hr 45 min",
+      "summary": "Sri Guru Ram Dass Jee International Airport, popular for NRI flights.",
+      "h1": "Ludhiana to Amritsar Airport Taxi",
+      "metaTitle": "Ludhiana to Amritsar Airport Taxi | NRI Airport Pickup",
+      "metaDescription": "Ludhiana to Amritsar Airport cab for international and domestic flights. Big boots for NRI luggage, pickups on landing and 24x7 support on WhatsApp.",
+      "intro": "Amritsar airport is the gateway for many NRI families from the Doaba and Malwa regions. Whether you are flying out to Canada or welcoming someone home, we bring a car with enough boot space for the big suitcases.",
+      "roadNotes": "The drive goes up NH 44 to Amritsar and then around the city to Raja Sansi, where the airport is. It is a good road; the city bypass saves time compared with going through Amritsar.",
+      "suits": "NRI families, international flyers to Canada, the UK, Dubai and beyond, and relatives coming to receive them.",
+      "tips": [
+        "International passengers often carry four or more large bags, choose an Innova Crysta or Ertiga with a roof carrier.",
+        "Plan to reach the airport 3.5 hours before an international departure.",
+        "For arrivals, the driver waits at the arrivals pickup area with a name card on request."
+      ],
+      "faqs": [
+        {
+          "q": "Can you pick up our relatives arriving from abroad?",
+          "a": "Yes. Share the flight number and arrival time. The driver waits at the arrivals area and calls them when they are out."
+        },
+        {
+          "q": "Do you have cars that fit six big suitcases?",
+          "a": "An Innova Crysta with a roof carrier or a Tempo Traveller is best for that much luggage. Tell us the bag count when booking."
+        }
+      ],
+      "related": [
+        "ludhiana-to-amritsar",
+        "ludhiana-to-chandigarh-airport",
+        "ludhiana-to-delhi-airport",
+        "jalandhar-to-amritsar"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 2500,
+        "ertiga": 3000,
+        "kia-carens": 3500,
+        "innova-crysta": 4000,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-delhi-airport",
+      "from": "Ludhiana",
+      "to": "Delhi Airport (IGI)",
+      "fareType": "airport",
+      "hub": "Ludhiana",
+      "distanceKm": 320,
+      "time": "about 5 hr 30 min",
+      "summary": "All IGI terminals, with timing planned around your flight.",
+      "h1": "Ludhiana to Delhi Airport (IGI) Taxi",
+      "metaTitle": "Ludhiana to Delhi Airport Taxi | IGI Terminal 1, 2, 3 Cab",
+      "metaDescription": "Ludhiana to Delhi Airport (IGI) taxi for all terminals. Experienced highway drivers, roomy cars for international luggage. Fare estimate and booking on WhatsApp.",
+      "intro": "The drive to Delhi airport is the longest airport run we do, and it has to run on time. We plan the departure from Ludhiana around your flight, the GT Road traffic and the terminal you are flying from.",
+      "roadNotes": "The route follows the GT Road (NH 44) to Delhi, then the Urban Extension Road or the Outer Ring Road to the airport depending on the terminal. Traffic at the Delhi border is the main variable.",
+      "suits": "International flyers, families travelling with lots of luggage, and anyone whose flight is not available from Chandigarh or Amritsar.",
+      "tips": [
+        "Keep a 7.5 to 8 hour window between pickup and an international departure.",
+        "Tell us your terminal: T1 and T3 have different approach roads.",
+        "Tolls on this route are extra; the total is shared with your quote."
+      ],
+      "faqs": [
+        {
+          "q": "Which terminal do you drop at?",
+          "a": "Any terminal at IGI: T1, T2 or T3. Just mention it in your booking."
+        },
+        {
+          "q": "Can you pick me up from Delhi airport to Ludhiana?",
+          "a": "Yes, we do return pickups from IGI. Share your flight number and the driver will be waiting."
+        }
+      ],
+      "related": [
+        "ludhiana-to-delhi",
+        "delhi-to-ludhiana",
+        "ludhiana-to-amritsar-airport",
+        "ludhiana-to-chandigarh-airport"
+      ],
+      "priority": "required",
+      "fares": {
+        "sedan": 4000,
+        "ertiga": 5000,
+        "kia-carens": 5500,
+        "innova-crysta": 6500,
+        "innova-hycross": 7500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-shimla",
+      "from": "Ludhiana",
+      "to": "Shimla",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 210,
+      "time": "about 5 hr 30 min",
+      "summary": "The Mall Road, Kufri and the toy-train hills, by road.",
+      "h1": "Ludhiana to Shimla Taxi",
+      "metaTitle": "Ludhiana to Shimla Taxi | Hill Station Cab from Ludhiana",
+      "metaDescription": "Plan a Ludhiana to Shimla taxi for a family holiday. Drivers used to hill roads, comfortable Innova and Ertiga, Tempo Traveller for groups. Quote on WhatsApp.",
+      "intro": "Shimla is the classic family holiday from Punjab. We take you up the hills in a car that suits the climb, with a driver who knows where to stop for chai and the view at Dharampur.",
+      "roadNotes": "Most trips go via Chandigarh and Kalka, then climb the four-lane highway towards Shimla. The last stretch into the city has heavy traffic on weekends, and Mall Road itself is closed to cars.",
+      "suits": "Family holidays, honeymoon couples, school and college groups, and weekend trips to Kufri and Chail.",
+      "tips": [
+        "Start early on weekends to avoid the Parwanoo and Shoghi jams.",
+        "Himachal entry tax and parking are extra.",
+        "In winter, ask us about snow conditions before planning a Kufri visit."
+      ],
+      "faqs": [
+        {
+          "q": "Can we keep the car for local sightseeing in Shimla?",
+          "a": "Yes. Book a multi-day trip and the same car and driver stay with you for Kufri, Chail or Narkanda."
+        },
+        {
+          "q": "Which car is best for Shimla?",
+          "a": "For a family, an Ertiga or Innova Crysta. For a group of 10 or more, a Tempo Traveller."
+        }
+      ],
+      "related": [
+        "ludhiana-to-manali",
+        "ludhiana-to-dharamshala",
+        "ludhiana-to-chandigarh",
+        "ludhiana-to-zirakpur"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 4500,
+        "ertiga": 5500,
+        "kia-carens": 6500,
+        "innova-crysta": 7500,
+        "innova-hycross": 9000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-manali",
+      "from": "Ludhiana",
+      "to": "Manali",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 390,
+      "time": "about 10 hr",
+      "summary": "A full-day mountain drive to Kullu, Manali and Solang.",
+      "h1": "Ludhiana to Manali Taxi",
+      "metaTitle": "Ludhiana to Manali Taxi | Kullu Manali Trip by Cab",
+      "metaDescription": "Ludhiana to Manali taxi for family and group holidays. Mountain-experienced drivers, Innova Crysta and Tempo Traveller options. Get a full trip quote on WhatsApp.",
+      "intro": "Manali is a full day on the road, so we treat it like a proper journey: a comfortable car, an experienced hill driver, and breaks where you want them. Many families keep the car for the whole holiday to visit Solang Valley and Kullu.",
+      "roadNotes": "The route goes via Ropar, Kiratpur, Bilaspur, Mandi and Kullu along the Beas river. The new tunnels near Mandi have cut the time, but landslides in the monsoon can still cause delays.",
+      "suits": "Summer holidays, snow trips in winter, friends' groups and honeymooners.",
+      "tips": [
+        "Leave Ludhiana by 5 am to reach Manali before dark.",
+        "During monsoon (July to September), check road conditions with us before you start.",
+        "Rohtang and Atal Tunnel trips need separate local permits."
+      ],
+      "faqs": [
+        {
+          "q": "Can we do Ludhiana to Manali in one day?",
+          "a": "Yes, it is a long but doable single-day drive if you start early. For small children or elderly travellers we suggest a night halt at Mandi."
+        },
+        {
+          "q": "Do you arrange round trips with sightseeing?",
+          "a": "Yes. Tell us the number of days and places, and we will send a full trip quote including driver allowance."
+        }
+      ],
+      "related": [
+        "ludhiana-to-shimla",
+        "ludhiana-to-dharamshala",
+        "ludhiana-to-jammu",
+        "ludhiana-to-chandigarh"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 5500,
+        "ertiga": 7000,
+        "kia-carens": 7500,
+        "innova-crysta": 8000,
+        "innova-hycross": 9500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "delhi-to-ludhiana",
+      "from": "Delhi",
+      "to": "Ludhiana",
+      "fareType": "outstation",
+      "hub": "Delhi",
+      "distanceKm": 310,
+      "time": "about 5 hr 15 min",
+      "summary": "Coming home from Delhi or the airport, door to door.",
+      "h1": "Delhi to Ludhiana Taxi",
+      "metaTitle": "Delhi to Ludhiana Taxi | One Way Cab to Ludhiana",
+      "metaDescription": "Book a Delhi to Ludhiana taxi for a comfortable drive home. Pickup from any Delhi NCR address or IGI Airport. Experienced Ludhiana drivers, fares on WhatsApp.",
+      "intro": "Coming back to Ludhiana from Delhi after a wedding, a visa interview or a long flight? We send a Ludhiana driver to pick you up anywhere in Delhi NCR, so the ride home feels like it has already started.",
+      "roadNotes": "Pickups in South or West Delhi take the Outer Ring Road to the Singhu border, then the GT Road north through Panipat, Karnal and Ambala to Ludhiana.",
+      "suits": "Ludhiana families returning from Delhi, passengers landing at IGI, and business travellers wrapping up meetings in Gurugram or Noida.",
+      "tips": [
+        "Afternoon departures from Delhi avoid the morning rush at the border.",
+        "From IGI, share the flight number so the pickup time adjusts to delays.",
+        "Gurugram and Noida pickups may add a few kilometres."
+      ],
+      "faqs": [
+        {
+          "q": "Can you pick up from Gurugram or Noida?",
+          "a": "Yes. Pickups anywhere in Delhi NCR are fine; the quote adjusts to the extra distance."
+        },
+        {
+          "q": "Is this cheaper as a one-way booking?",
+          "a": "Yes, we offer one-way fares on this route, so you do not pay for the car's empty return."
+        }
+      ],
+      "related": [
+        "ludhiana-to-delhi",
+        "ludhiana-to-delhi-airport",
+        "delhi-to-chandigarh",
+        "ludhiana-to-chandigarh"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 4000,
+        "ertiga": 5000,
+        "kia-carens": 5500,
+        "innova-crysta": 6000,
+        "innova-hycross": 7000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "delhi-to-chandigarh",
+      "from": "Delhi",
+      "to": "Chandigarh",
+      "fareType": "outstation",
+      "hub": "Delhi",
+      "distanceKm": 290,
+      "time": "about 5 hr",
+      "summary": "A comfortable intercity ride to the tricity.",
+      "h1": "Delhi to Chandigarh Cab",
+      "metaTitle": "Delhi to Chandigarh Cab | One Way & Round Trip Taxi",
+      "metaDescription": "Delhi to Chandigarh cab with experienced highway drivers. Drops in Chandigarh, Mohali, Panchkula and Zirakpur. Sedan to Tempo Traveller. Book on WhatsApp.",
+      "intro": "We run regular trips between Delhi and Chandigarh for families, students and professionals. Whether it is a drop in Sector 35 or a society in Mohali, the car comes to your door at both ends.",
+      "roadNotes": "The drive follows the GT Road to Ambala, then turns towards Zirakpur and the Chandigarh entry. The Zirakpur junction is the main bottleneck, especially on Friday evenings.",
+      "suits": "Professionals shifting between the two cities, students heading back to Chandigarh colleges, and families visiting relatives.",
+      "tips": [
+        "Leave Delhi before 7 am to clear the border and Panipat smoothly.",
+        "Mohali and Panchkula drops are covered in the same booking.",
+        "For groups, a Tempo Traveller is often cheaper per head than two cars."
+      ],
+      "faqs": [
+        {
+          "q": "Do you also go from Chandigarh to Delhi?",
+          "a": "Yes, both directions are available. Just set the pickup and drop accordingly in the booking form."
+        },
+        {
+          "q": "Is the fare different for Panchkula?",
+          "a": "Slightly, as Panchkula is a little further from the Zirakpur entry. We confirm the exact fare on WhatsApp."
+        }
+      ],
+      "related": [
+        "delhi-to-ludhiana",
+        "ludhiana-to-chandigarh",
+        "amritsar-to-chandigarh",
+        "ludhiana-to-delhi"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3500,
+        "ertiga": 4350,
+        "kia-carens": 4650,
+        "innova-crysta": 5550,
+        "innova-hycross": 6400
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "amritsar-to-chandigarh",
+      "from": "Amritsar",
+      "to": "Chandigarh",
+      "fareType": "outstation",
+      "hub": "Amritsar",
+      "distanceKm": 230,
+      "time": "about 4 hr",
+      "summary": "Across Punjab from the holy city to the tricity.",
+      "h1": "Amritsar to Chandigarh Taxi",
+      "metaTitle": "Amritsar to Chandigarh Taxi | Cross-Punjab Cab Service",
+      "metaDescription": "Amritsar to Chandigarh taxi through Jalandhar and Ludhiana. Clean AC cabs, polite drivers and clear fares. Book your one-way or round-trip cab on WhatsApp.",
+      "intro": "This route crosses most of Punjab, passing right by Ludhiana, which is why we drive it often. Pilgrims returning from Darbar Sahib, students and families all use it to reach the tricity without changing buses.",
+      "roadNotes": "The drive runs on NH 44 through Beas, Jalandhar and Phagwara to Ludhiana, then on the Samrala–Kharar road into Chandigarh. A comfortable halfway break is usually taken near Ludhiana.",
+      "suits": "Pilgrims, students at Panjab University or Chitkara, and families travelling between the two cities.",
+      "tips": [
+        "Ask for a short stop in Ludhiana if you want to pick someone up on the way.",
+        "Morning departures from Amritsar reach Chandigarh before the evening rush.",
+        "Mention your sector or society for an exact quote."
+      ],
+      "faqs": [
+        {
+          "q": "Can I add a stop in Ludhiana on the way?",
+          "a": "Yes, a stop on the route is easy to add. Mention it in the notes when booking."
+        },
+        {
+          "q": "Do you pick up from Amritsar airport for Chandigarh?",
+          "a": "Yes, share your flight details and we will plan the pickup from the airport."
+        }
+      ],
+      "related": [
+        "ludhiana-to-amritsar",
+        "jalandhar-to-amritsar",
+        "ludhiana-to-chandigarh",
+        "delhi-to-chandigarh"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3500,
+        "ertiga": 4500,
+        "kia-carens": 5000,
+        "innova-crysta": 6000,
+        "innova-hycross": 6000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "jalandhar-to-amritsar",
+      "from": "Jalandhar",
+      "to": "Amritsar",
+      "fareType": "outstation",
+      "hub": "Jalandhar",
+      "distanceKm": 82,
+      "time": "about 1 hr 30 min",
+      "summary": "A quick Doaba-to-Majha run for darshan or the airport side.",
+      "h1": "Jalandhar to Amritsar Taxi",
+      "metaTitle": "Jalandhar to Amritsar Taxi | Quick Golden Temple Cab",
+      "metaDescription": "Quick Jalandhar to Amritsar taxi for Darbar Sahib darshan, Wagah border or family visits. Clean cabs and experienced drivers. Book in seconds on WhatsApp.",
+      "intro": "Jalandhar to Amritsar is short enough for an evening darshan and back the same night. We also do this run for families heading to weddings and for passengers connecting to Amritsar airport.",
+      "roadNotes": "It is a straight drive on NH 44 past Kartarpur and the Beas river bridge. Traffic moves well; the only slow part is the final approach into the old city.",
+      "suits": "Evening darshan trips, wedding guests, and anyone who wants a quick ride without waiting at the bus stand.",
+      "tips": [
+        "The Palki Sahib ceremony at night is worth timing your visit for.",
+        "Stop at Beas if you want to visit the Dera on the way, just mention it.",
+        "A hatchback or sedan is ideal for this short run."
+      ],
+      "faqs": [
+        {
+          "q": "Can I do a same-day round trip?",
+          "a": "Yes, it is very common. Book it as a round trip and tell us roughly how long you will stay."
+        },
+        {
+          "q": "Do you also go from Amritsar to Jalandhar?",
+          "a": "Yes, any direction works. Just set the pickup and drop in the form."
+        }
+      ],
+      "related": [
+        "ludhiana-to-amritsar",
+        "ludhiana-to-jalandhar",
+        "ludhiana-to-amritsar-airport",
+        "amritsar-to-chandigarh"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1500,
+        "ertiga": 2000,
+        "kia-carens": 2200,
+        "innova-crysta": 2800,
+        "innova-hycross": 3200
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "chandigarh-to-amritsar",
+      "from": "Chandigarh",
+      "to": "Amritsar",
+      "fareType": "outstation",
+      "hub": "Chandigarh",
+      "distanceKm": 230,
+      "time": "about 4 hr",
+      "summary": "Tricity to the Golden Temple, with doorstep pickup anywhere in Chandigarh, Mohali or Panchkula.",
+      "h1": "Chandigarh to Amritsar Taxi",
+      "metaTitle": "Chandigarh to Amritsar Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Chandigarh to Amritsar taxi: about 230 km, 4 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Chandigarh families often head to Amritsar for darshan at Sri Harmandir Sahib, an evening at the Wagah ceremony or a weekend of Amritsari food. We pick you up at your door in Chandigarh and drop you right where you need to be in Amritsar.",
+      "roadNotes": "The usual road runs through Mohali, Kharar, Samrala, Phagwara, Jalandhar and Beas. It is about 230 km and normally takes 4 hr in daytime traffic. Plan a meal stop on the way; the driver knows the clean dhabas on this road.",
+      "suits": "Pilgrims, NRI guests staying in the tricity, and families who want a relaxed day in Amritsar without driving themselves.",
+      "tips": [
+        "Leave the tricity by 6 am if you want darshan and the Wagah ceremony on the same day.",
+        "On a long drive, the Innova Crysta or Hycross gives the most legroom and boot space.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Chandigarh to Amritsar available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-amritsar",
+        "ludhiana-to-shimla",
+        "ludhiana-to-gurdaspur",
+        "ludhiana-to-batala"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3500,
+        "ertiga": 4500,
+        "kia-carens": 5000,
+        "innova-crysta": 6000,
+        "innova-hycross": 6000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "chandigarh-to-ludhiana",
+      "from": "Chandigarh",
+      "to": "Ludhiana",
+      "fareType": "outstation",
+      "hub": "Chandigarh",
+      "distanceKm": 100,
+      "time": "about 1 hr 45 min",
+      "summary": "Back home to Ludhiana from Chandigarh, Mohali or Panchkula.",
+      "h1": "Chandigarh to Ludhiana Cab Service",
+      "metaTitle": "Chandigarh to Ludhiana Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Chandigarh to Ludhiana taxi: about 100 km, 1 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "This is the return leg of our busiest route. We collect you from PGI, the Secretariat, a hotel or the railway station and bring you straight to your door in Ludhiana. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Chandigarh.",
+      "roadNotes": "The usual road runs through Mohali, Kharar and Samrala. It is about 100 km and normally takes 1 hr 45 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Patients returning from PGI or Fortis, students heading home for the weekend and office travellers on a same-day return.",
+      "tips": [
+        "After a hospital visit, tell us the gate number and the driver will wait close to it.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Chandigarh to Ludhiana available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Ludhiana?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-chandigarh",
+        "ludhiana-to-mohali",
+        "ludhiana-to-zirakpur",
+        "ludhiana-to-dera-bassi"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1700,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 3500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "delhi-airport-to-ludhiana",
+      "from": "Delhi Airport",
+      "to": "Ludhiana",
+      "fareType": "airport",
+      "hub": "Delhi",
+      "distanceKm": 320,
+      "time": "about 5 hr 30 min",
+      "summary": "Pickup at IGI arrivals, timed to your flight, and a smooth drive home to Ludhiana.",
+      "h1": "Delhi Airport to Ludhiana Taxi",
+      "metaTitle": "Delhi Airport to Ludhiana Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Delhi Airport to Ludhiana taxi: about 320 km, 5 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "After a long international flight, the last thing you want is a bus or a train change. Your driver tracks the flight, waits at arrivals and brings you and your suitcases home to Ludhiana. Our driver collects you from home, a hotel or the station in Delhi Airport and takes you straight there.",
+      "roadNotes": "The usual road runs through Sonipat, Panipat, Kurukshetra, Ambala, Khanna and Doraha. It is about 320 km and normally takes 5 hr 30 min in daytime traffic. Plan a meal stop on the way; the driver knows the clean dhabas on this road.",
+      "suits": "NRI families flying in from Canada, the UK or Australia, students coming home and business travellers landing at Terminal 3.",
+      "tips": [
+        "Share your flight number and terminal; the driver checks for delays before leaving for the airport.",
+        "On a long drive, the Innova Crysta or Hycross gives the most legroom and boot space.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Delhi Airport to Ludhiana available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "What if my flight is delayed?",
+          "a": "The driver checks your flight status before leaving and waits for you at arrivals. Share your flight number when you book."
+        }
+      ],
+      "related": [
+        "ludhiana-to-delhi",
+        "ludhiana-to-rishikesh",
+        "ludhiana-to-haridwar",
+        "ludhiana-to-samana"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 4000,
+        "ertiga": 5000,
+        "kia-carens": 5500,
+        "innova-crysta": 6500,
+        "innova-hycross": 7500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-abohar",
+      "from": "Ludhiana",
+      "to": "Abohar",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 220,
+      "time": "about 3 hr 45 min",
+      "summary": "A long Malwa drive to the cotton belt near the Rajasthan border.",
+      "h1": "Ludhiana to Abohar Cab Service",
+      "metaTitle": "Ludhiana to Abohar Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Abohar taxi: about 220 km, 3 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Abohar sits at the far south-west edge of Punjab, known for its kinnow orchards and the blackbuck sanctuary nearby. It is a long day on the road, so a comfortable car matters. We pick you up at your door in Ludhiana and drop you right where you need to be in Abohar.",
+      "roadNotes": "The usual road runs through Jagraon, Moga, Kotkapura and Sri Muktsar Sahib. It is about 220 km and normally takes 3 hr 45 min in daytime traffic. Plan a meal stop on the way; the driver knows the clean dhabas on this road.",
+      "suits": "Family visits, weddings in the Fazilka and Abohar area, and business trips to the cotton and kinnow markets.",
+      "tips": [
+        "Start before 7 am so you reach Abohar before the afternoon heat in summer.",
+        "On a long drive, the Innova Crysta or Hycross gives the most legroom and boot space.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Abohar available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Abohar?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-sri-muktsar-sahib",
+        "ludhiana-to-faridkot",
+        "ludhiana-to-kotkapura",
+        "ludhiana-to-fazilka"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 6500,
+        "ertiga": 7500,
+        "kia-carens": 5500,
+        "innova-crysta": 10000,
+        "innova-hycross": 11000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-anandpur-sahib",
+      "from": "Ludhiana",
+      "to": "Anandpur Sahib",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 90,
+      "time": "about 1 hr 45 min",
+      "summary": "Darshan at Takht Sri Kesgarh Sahib and a visit to Virasat-e-Khalsa.",
+      "h1": "Ludhiana to Anandpur Sahib Taxi",
+      "metaTitle": "Ludhiana to Anandpur Sahib Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Anandpur Sahib taxi: about 90 km, 1 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Anandpur Sahib is one of the most important places in Sikh history and the birthplace of the Khalsa. Most of our passengers go for darshan at Takht Sri Kesgarh Sahib and spend a few hours at the Virasat-e-Khalsa museum. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Samrala, Ropar and Kiratpur Sahib. It is about 90 km and normally takes 1 hr 45 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Pilgrim families, school and college groups, and visitors going for Hola Mohalla.",
+      "tips": [
+        "Virasat-e-Khalsa is closed on some weekdays, so check the day before you plan the museum visit.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Anandpur Sahib available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-nangal",
+        "ludhiana-to-manali",
+        "ludhiana-to-kharar",
+        "ludhiana-to-mohali"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2500,
+        "ertiga": 3000,
+        "kia-carens": 3500,
+        "innova-crysta": 4500,
+        "innova-hycross": 6000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-barnala",
+      "from": "Ludhiana",
+      "to": "Barnala",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 80,
+      "time": "about 1 hr 30 min",
+      "summary": "A short Malwa run for family visits, weddings and grain-market work.",
+      "h1": "Ludhiana to Barnala Cab Service",
+      "metaTitle": "Ludhiana to Barnala Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Barnala taxi: about 80 km, 1 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Barnala is a busy Malwa town about halfway between Ludhiana and Bathinda. We drive this road often for weddings, family functions and trips to the mandi. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "It is a direct state-highway drive. It is about 80 km and normally takes 1 hr 30 min in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "Families going to functions, traders and anyone who needs a quick one-way drop without waiting for a bus.",
+      "tips": [
+        "During wedding season, book a day ahead; Saturday mornings fill up fast.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Barnala available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Barnala?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-mansa",
+        "ludhiana-to-bathinda",
+        "ludhiana-to-talwandi-sabo",
+        "ludhiana-to-moga"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2500,
+        "ertiga": 3000,
+        "kia-carens": 3500,
+        "innova-crysta": 4000,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-batala",
+      "from": "Ludhiana",
+      "to": "Batala",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 145,
+      "time": "about 2 hr 30 min",
+      "summary": "Into the Majha heartland for Achal Sahib and family visits.",
+      "h1": "Ludhiana to Batala Taxi",
+      "metaTitle": "Ludhiana to Batala Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Batala taxi: about 145 km, 2 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Batala is an old Majha town with deep Sikh history, including Gurdwara Kandh Sahib, linked to Guru Nanak Dev Ji's wedding, and Achal Sahib a little outside town. We pick you up at your door in Ludhiana and drop you right where you need to be in Batala.",
+      "roadNotes": "The usual road runs through Phagwara, Jalandhar and Beas. It is about 145 km and normally takes 2 hr 30 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Pilgrims, wedding guests and families from the Gurdaspur side who live and work in Ludhiana.",
+      "tips": [
+        "If you plan to visit Kartarpur Corridor too, tell us while booking so we can plan the day.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Batala available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-gurdaspur",
+        "ludhiana-to-amritsar",
+        "ludhiana-to-mukerian",
+        "ludhiana-to-tarn-taran"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 3500,
+        "kia-carens": 4000,
+        "innova-crysta": 4500,
+        "innova-hycross": 5500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-bathinda",
+      "from": "Ludhiana",
+      "to": "Bathinda",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 150,
+      "time": "about 2 hr 45 min",
+      "summary": "Straight across Malwa to Bathinda, its fort and the refinery side.",
+      "h1": "Ludhiana to Bathinda Cab Service",
+      "metaTitle": "Ludhiana to Bathinda Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Bathinda taxi: about 150 km, 2 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Bathinda is the largest city of south Punjab, with the old Qila Mubarak at its centre, a big cantonment and the refinery and university campuses around it. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Barnala. It is about 150 km and normally takes 2 hr 45 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Army families, students at Bathinda's universities, business visitors and family trips.",
+      "tips": [
+        "For the cantonment or AIIMS Bathinda, share the gate name so the driver plans the entry.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Bathinda available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Bathinda?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-talwandi-sabo",
+        "ludhiana-to-mansa",
+        "ludhiana-to-barnala",
+        "ludhiana-to-batala"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 3500,
+        "kia-carens": 4000,
+        "innova-crysta": 4500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-dalhousie",
+      "from": "Ludhiana",
+      "to": "Dalhousie",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 270,
+      "time": "about 7 hr",
+      "summary": "Up into the Chamba hills for Khajjiar and cool pine air.",
+      "h1": "Ludhiana to Dalhousie Taxi",
+      "metaTitle": "Ludhiana to Dalhousie Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Dalhousie taxi: about 270 km, 7 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Dalhousie is a quiet hill station in Chamba district, loved for its pine forests, colonial churches and the meadow at Khajjiar half an hour away. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Phagwara, Jalandhar, Dasuya, Mukerian and Pathankot. It is about 270 km and normally takes 7 hr in daytime traffic. Plan a meal stop on the way; the driver knows the clean dhabas on this road. The last part climbs into the hills, so we send a driver with hill experience.",
+      "suits": "Families on a summer holiday, couples, and school trips that want a calmer hill town than Shimla or Manali.",
+      "tips": [
+        "Pack a warm layer even in May; evenings in Dalhousie can be cold.",
+        "On a long drive, the Innova Crysta or Hycross gives the most legroom and boot space.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Dalhousie available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-pathankot",
+        "ludhiana-to-jammu",
+        "ludhiana-to-katra",
+        "ludhiana-to-mukerian"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3250,
+        "ertiga": 4050,
+        "kia-carens": 4350,
+        "innova-crysta": 5150,
+        "innova-hycross": 5950
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-dasuya",
+      "from": "Ludhiana",
+      "to": "Dasuya",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 125,
+      "time": "about 2 hr 15 min",
+      "summary": "A smooth Doaba drive up the Jalandhar–Pathankot highway.",
+      "h1": "Ludhiana to Dasuya Cab Service",
+      "metaTitle": "Ludhiana to Dasuya Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Dasuya taxi: about 125 km, 2 hr 15 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Dasuya is a Doaba town on the way to Pathankot, home to many NRI families. We often drive guests here for weddings and family visits. We pick you up at your door in Ludhiana and drop you right where you need to be in Dasuya.",
+      "roadNotes": "The usual road runs through Phagwara and Jalandhar. It is about 125 km and normally takes 2 hr 15 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "NRI families, wedding guests and anyone with family in the Hoshiarpur district.",
+      "tips": [
+        "This is a good car for an airport pickup plan too; mention any onward travel while booking.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Dasuya available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Dasuya?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-mukerian",
+        "ludhiana-to-pathankot",
+        "ludhiana-to-dalhousie",
+        "ludhiana-to-jammu"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2500,
+        "ertiga": 3000,
+        "kia-carens": 3500,
+        "innova-crysta": 4000,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-dehradun",
+      "from": "Ludhiana",
+      "to": "Dehradun",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 340,
+      "time": "about 8 hr 45 min",
+      "summary": "A full-day drive to the Doon valley and Mussoorie beyond.",
+      "h1": "Ludhiana to Dehradun Taxi",
+      "metaTitle": "Ludhiana to Dehradun Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Dehradun taxi: about 340 km, 8 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Dehradun is the capital of Uttarakhand and the gateway to Mussoorie. Families go for schools and colleges, holidays, or onward travel to the hills. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Samrala, Kharar, Mohali, Chandigarh, Nahan and Paonta Sahib. It is about 340 km and normally takes 8 hr 45 min in daytime traffic. Plan a meal stop on the way; the driver knows the clean dhabas on this road. The last part climbs into the hills, so we send a driver with hill experience.",
+      "suits": "Parents dropping children at boarding schools, families on holiday and travellers heading on to Mussoorie.",
+      "tips": [
+        "For Mussoorie, add it to the booking at the start; the last climb needs a hill-experienced driver.",
+        "On a long drive, the Innova Crysta or Hycross gives the most legroom and boot space.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Dehradun available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-chandigarh",
+        "ludhiana-to-shimla",
+        "ludhiana-to-dera-bassi",
+        "ludhiana-to-zirakpur"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 4500,
+        "ertiga": 6000,
+        "kia-carens": 7000,
+        "innova-crysta": 8000,
+        "innova-hycross": 9000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-dera-bassi",
+      "from": "Ludhiana",
+      "to": "Dera Bassi",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 125,
+      "time": "about 2 hr 15 min",
+      "summary": "To the Dera Bassi industrial belt on the Chandigarh–Ambala highway.",
+      "h1": "Ludhiana to Dera Bassi Cab Service",
+      "metaTitle": "Ludhiana to Dera Bassi Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Dera Bassi taxi: about 125 km, 2 hr 15 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Dera Bassi sits just past Zirakpur on the Ambala highway, with a large industrial area and new housing projects. Many of our bookings here are for factory and office visits. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Samrala, Kharar, Mohali and Zirakpur. It is about 125 km and normally takes 2 hr 15 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Business travellers, factory staff, and families who have moved to the new societies along the highway.",
+      "tips": [
+        "The Zirakpur flyover area slows down in the evening, so allow extra time after 5 pm.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Dera Bassi available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Dera Bassi?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-zirakpur",
+        "ludhiana-to-chandigarh",
+        "ludhiana-to-mohali",
+        "ludhiana-to-shimla"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2000,
+        "ertiga": 2700,
+        "kia-carens": 2500,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-dhuri",
+      "from": "Ludhiana",
+      "to": "Dhuri",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 70,
+      "time": "about 1 hr 15 min",
+      "summary": "A quick hop to Dhuri junction and the Sangrur side.",
+      "h1": "Ludhiana to Dhuri Taxi",
+      "metaTitle": "Ludhiana to Dhuri Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Dhuri taxi: about 70 km, 1 hr 15 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Dhuri is a railway junction town in Sangrur district. We drive here for train connections, family visits and functions. We pick you up at your door in Ludhiana and drop you right where you need to be in Dhuri.",
+      "roadNotes": "The usual road runs through Malerkotla. It is about 70 km and normally takes 1 hr 15 min in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "Passengers catching trains at Dhuri, families visiting relatives and wedding guests.",
+      "tips": [
+        "If you are catching a train, keep a 30-minute buffer at the station.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Dhuri available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-sangrur",
+        "ludhiana-to-sunam",
+        "ludhiana-to-nabha",
+        "ludhiana-to-malerkotla"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2000,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-doraha",
+      "from": "Ludhiana",
+      "to": "Doraha",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 25,
+      "time": "about 30 min",
+      "summary": "A short GT Road drop to Doraha and the canal side.",
+      "h1": "Ludhiana to Doraha Cab Service",
+      "metaTitle": "Ludhiana to Doraha Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Doraha taxi: about 25 km, 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Doraha is the first town on the GT Road east of Ludhiana, next to the Sirhind canal. It is a short trip, but we treat it like any other booking: on time, with a clean car. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "It is a direct state-highway drive. It is about 25 km and normally takes 30 min in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "Family visits, college students and anyone who needs a direct drop with luggage.",
+      "tips": [
+        "A hatchback or sedan is plenty for this short run.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Doraha available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Doraha?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-khanna",
+        "ludhiana-to-fatehgarh-sahib",
+        "ludhiana-to-patiala",
+        "ludhiana-to-rajpura"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1500,
+        "ertiga": 2000,
+        "kia-carens": 2500,
+        "innova-crysta": 3000,
+        "innova-hycross": 4000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-faridkot",
+      "from": "Ludhiana",
+      "to": "Faridkot",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 130,
+      "time": "about 2 hr 15 min",
+      "summary": "To Baba Farid's city, its royal fort and medical college.",
+      "h1": "Ludhiana to Faridkot Taxi",
+      "metaTitle": "Ludhiana to Faridkot Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Faridkot taxi: about 130 km, 2 hr 15 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Faridkot is named after the Sufi saint Baba Farid and is known for its fort, the old Raj Mahal and the medical college and hospital. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Jagraon, Moga and Kotkapura. It is about 130 km and normally takes 2 hr 15 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Patients and families going to the medical college, students, and visitors to the Baba Farid fair in September.",
+      "tips": [
+        "For the medical college hospital, share the block name so the driver can drop you at the right gate.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Faridkot available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-kotkapura",
+        "ludhiana-to-sri-muktsar-sahib",
+        "ludhiana-to-abohar",
+        "ludhiana-to-firozpur"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 3500,
+        "kia-carens": 4000,
+        "innova-crysta": 4500,
+        "innova-hycross": 5500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-fatehgarh-sahib",
+      "from": "Ludhiana",
+      "to": "Fatehgarh Sahib",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 70,
+      "time": "about 1 hr 15 min",
+      "summary": "Darshan at Gurdwara Fatehgarh Sahib, a short drive from Ludhiana.",
+      "h1": "Ludhiana to Fatehgarh Sahib Cab Service",
+      "metaTitle": "Ludhiana to Fatehgarh Sahib Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Fatehgarh Sahib taxi: about 70 km, 1 hr 15 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Fatehgarh Sahib marks the martyrdom of the younger Sahibzade and is visited by lakhs of people, especially during the Shaheedi Jor Mela in December. We pick you up at your door in Ludhiana and drop you right where you need to be in Fatehgarh Sahib.",
+      "roadNotes": "The usual road runs through Doraha and Khanna. It is about 70 km and normally takes 1 hr 15 min in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "Pilgrim families, elders who want a comfortable short trip, and visitors to the December Jor Mela.",
+      "tips": [
+        "During the Jor Mela, roads near the gurdwara close to cars; the driver will drop you at the nearest point.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Fatehgarh Sahib available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Fatehgarh Sahib?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-patiala",
+        "ludhiana-to-samana",
+        "ludhiana-to-khanna",
+        "ludhiana-to-rajpura"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1800,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-fazilka",
+      "from": "Ludhiana",
+      "to": "Fazilka",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 225,
+      "time": "about 4 hr",
+      "summary": "To the border town of Fazilka and the Sadqi retreat ceremony.",
+      "h1": "Ludhiana to Fazilka Taxi",
+      "metaTitle": "Ludhiana to Fazilka Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Fazilka taxi: about 225 km, 4 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Fazilka is a border town in the far south-west of Punjab. Visitors come for family events and the retreat ceremony at the Sadqi border. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Jagraon, Moga, Zira and Firozpur. It is about 225 km and normally takes 4 hr in daytime traffic. Plan a meal stop on the way; the driver knows the clean dhabas on this road.",
+      "suits": "Families with relatives in the Fazilka area, wedding guests and travellers who want to see the Sadqi ceremony.",
+      "tips": [
+        "Carry an ID for the Sadqi border; reach early in the afternoon for a good spot.",
+        "On a long drive, the Innova Crysta or Hycross gives the most legroom and boot space.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Fazilka available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-firozpur",
+        "ludhiana-to-zira",
+        "ludhiana-to-abohar",
+        "ludhiana-to-sri-muktsar-sahib"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2700,
+        "ertiga": 3400,
+        "kia-carens": 3600,
+        "innova-crysta": 4300,
+        "innova-hycross": 4950
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-firozpur",
+      "from": "Ludhiana",
+      "to": "Firozpur",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 145,
+      "time": "about 2 hr 30 min",
+      "summary": "West to Firozpur, Hussainiwala and the Saragarhi memorial.",
+      "h1": "Ludhiana to Firozpur Cab Service",
+      "metaTitle": "Ludhiana to Firozpur Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Firozpur taxi: about 145 km, 2 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Firozpur sits on the Sutlej near the Pakistan border. Hussainiwala, where Bhagat Singh, Rajguru and Sukhdev are remembered, and the Saragarhi Gurdwara draw many visitors. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Jagraon, Moga and Zira. It is about 145 km and normally takes 2 hr 30 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Army families, history lovers, and anyone visiting the Hussainiwala memorial or the border ceremony.",
+      "tips": [
+        "The Hussainiwala retreat ceremony is in the late afternoon, so plan your start time around it.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Firozpur available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Firozpur?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-fazilka",
+        "ludhiana-to-zira",
+        "ludhiana-to-faridkot",
+        "ludhiana-to-kotkapura"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 4000,
+        "kia-carens": 4500,
+        "innova-crysta": 5500,
+        "innova-hycross": 6000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-gurdaspur",
+      "from": "Ludhiana",
+      "to": "Gurdaspur",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 165,
+      "time": "about 3 hr",
+      "summary": "North to Gurdaspur, Dera Baba Nanak and the Kartarpur Corridor.",
+      "h1": "Ludhiana to Gurdaspur Taxi",
+      "metaTitle": "Ludhiana to Gurdaspur Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Gurdaspur taxi: about 165 km, 3 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Gurdaspur district holds Dera Baba Nanak and the Kartarpur Corridor, so many of our trips here are pilgrimages, along with family visits and weddings. We pick you up at your door in Ludhiana and drop you right where you need to be in Gurdaspur.",
+      "roadNotes": "The usual road runs through Phagwara, Jalandhar, Beas and Batala. It is about 165 km and normally takes 3 hr in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Pilgrims going to Kartarpur Corridor, families with roots in the district and wedding parties.",
+      "tips": [
+        "For the Kartarpur Corridor, keep your registration and passport ready before you leave Ludhiana.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Gurdaspur available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-batala",
+        "ludhiana-to-amritsar",
+        "ludhiana-to-pathankot",
+        "ludhiana-to-mukerian"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 3500,
+        "kia-carens": 4000,
+        "innova-crysta": 4500,
+        "innova-hycross": 5500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-haridwar",
+      "from": "Ludhiana",
+      "to": "Haridwar",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 330,
+      "time": "about 5 hr 45 min",
+      "summary": "A full-day run to Har Ki Pauri and the evening Ganga aarti.",
+      "h1": "Ludhiana to Haridwar Cab Service",
+      "metaTitle": "Ludhiana to Haridwar Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Haridwar taxi: about 330 km, 5 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Haridwar is where the Ganga leaves the hills. Families come for the evening aarti at Har Ki Pauri, for rituals, and for the temples on the hilltops. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Doraha, Khanna, Rajpura, Yamunanagar, Saharanpur and Roorkee. It is about 330 km and normally takes 5 hr 45 min in daytime traffic. Plan a meal stop on the way; the driver knows the clean dhabas on this road.",
+      "suits": "Families travelling for religious rituals, elders who want a comfortable ride, and groups in a Tempo Traveller.",
+      "tips": [
+        "Reach Har Ki Pauri an hour before sunset to find a good place for the aarti.",
+        "On a long drive, the Innova Crysta or Hycross gives the most legroom and boot space.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Haridwar available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Haridwar?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-rishikesh",
+        "ludhiana-to-rajpura",
+        "ludhiana-to-delhi",
+        "ludhiana-to-samana"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 4500,
+        "ertiga": 5500,
+        "kia-carens": 6500,
+        "innova-crysta": 7500,
+        "innova-hycross": 8500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-hoshiarpur",
+      "from": "Ludhiana",
+      "to": "Hoshiarpur",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 85,
+      "time": "about 1 hr 30 min",
+      "summary": "An easy drive into Doaba, close to the Shivalik foothills.",
+      "h1": "Ludhiana to Hoshiarpur Taxi",
+      "metaTitle": "Ludhiana to Hoshiarpur Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Hoshiarpur taxi: about 85 km, 1 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Hoshiarpur is a Doaba city at the edge of the Shivaliks, with temples like Chintpurni a little further into the hills. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Phagwara. It is about 85 km and normally takes 1 hr 30 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Family visits, NRI guests, pilgrims going on to Chintpurni and students.",
+      "tips": [
+        "For Chintpurni, add it to your booking; it is a short climb beyond Hoshiarpur.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Hoshiarpur available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-dharamshala",
+        "ludhiana-to-kapurthala",
+        "ludhiana-to-jalandhar",
+        "ludhiana-to-phagwara"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2000,
+        "ertiga": 2500,
+        "kia-carens": 3500,
+        "innova-crysta": 4000,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-jagraon",
+      "from": "Ludhiana",
+      "to": "Jagraon",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 50,
+      "time": "about 1 hr",
+      "summary": "A short Ferozepur Road drive to Jagraon.",
+      "h1": "Ludhiana to Jagraon Cab Service",
+      "metaTitle": "Ludhiana to Jagraon Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Jagraon taxi: about 50 km, 1 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Jagraon is a busy town on the road to Moga, known for the Roshni Mela and for its big grain market. We pick you up at your door in Ludhiana and drop you right where you need to be in Jagraon.",
+      "roadNotes": "The usual road runs through Mullanpur Dakha. It is about 50 km and normally takes 1 hr in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "Family visits, traders and visitors to the Roshni Mela.",
+      "tips": [
+        "A sedan is perfect for this short run; book Ertiga only if you are five or more.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Jagraon available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Jagraon?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-moga",
+        "ludhiana-to-zira",
+        "ludhiana-to-kotkapura",
+        "ludhiana-to-faridkot"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1800,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-kapurthala",
+      "from": "Ludhiana",
+      "to": "Kapurthala",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 85,
+      "time": "about 1 hr 30 min",
+      "summary": "To the palaces and gardens of the old princely state.",
+      "h1": "Ludhiana to Kapurthala Taxi",
+      "metaTitle": "Ludhiana to Kapurthala Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Kapurthala taxi: about 85 km, 1 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Kapurthala was a princely state and still shows it, with the French-style Jagatjit Palace, the Moorish Mosque and Pushpa Gujral Science City on the way. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Phagwara and Jalandhar. It is about 85 km and normally takes 1 hr 30 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Families, school trips to Science City and visitors to the Sainik School.",
+      "tips": [
+        "Science City takes half a day; start early if you also want to see the palace and the mosque.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Kapurthala available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-jalandhar",
+        "ludhiana-to-dasuya",
+        "ludhiana-to-tarn-taran",
+        "ludhiana-to-amritsar"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2000,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-katra",
+      "from": "Ludhiana",
+      "to": "Katra",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 330,
+      "time": "about 5 hr 45 min",
+      "summary": "To the base of the Vaishno Devi yatra, with a driver who knows the road.",
+      "h1": "Ludhiana to Katra Cab Service",
+      "metaTitle": "Ludhiana to Katra Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Katra taxi: about 330 km, 5 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Katra is the base town for the yatra to Mata Vaishno Devi. Families travel overnight or start early so they can begin the climb the same day. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Phagwara, Jalandhar, Mukerian, Pathankot, Samba and Jammu. It is about 330 km and normally takes 5 hr 45 min in daytime traffic. Plan a meal stop on the way; the driver knows the clean dhabas on this road.",
+      "suits": "Pilgrim families, groups in a Tempo Traveller and elders who need a comfortable car for a long drive.",
+      "tips": [
+        "Register for your yatra slip online before you leave so you can start the climb on arrival.",
+        "On a long drive, the Innova Crysta or Hycross gives the most legroom and boot space.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Katra available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Katra?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-jammu",
+        "ludhiana-to-dalhousie",
+        "ludhiana-to-pathankot",
+        "ludhiana-to-mukerian"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 5000,
+        "ertiga": 6500,
+        "kia-carens": 7500,
+        "innova-crysta": 8500,
+        "innova-hycross": 10000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-khanna",
+      "from": "Ludhiana",
+      "to": "Khanna",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 50,
+      "time": "about 1 hr",
+      "summary": "A quick GT Road trip to Khanna and its grain market.",
+      "h1": "Ludhiana to Khanna Taxi",
+      "metaTitle": "Ludhiana to Khanna Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Khanna taxi: about 50 km, 1 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Khanna, home to one of Asia's largest grain markets, is a short drive east on the GT Road. Most trips are for business, family or a train connection. We pick you up at your door in Ludhiana and drop you right where you need to be in Khanna.",
+      "roadNotes": "The usual road runs through Doraha. It is about 50 km and normally takes 1 hr in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "Traders, office staff and families with short visits.",
+      "tips": [
+        "A hatchback or sedan is enough for this short drive.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Khanna available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-fatehgarh-sahib",
+        "ludhiana-to-patiala",
+        "ludhiana-to-rajpura",
+        "ludhiana-to-samana"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1500,
+        "ertiga": 2000,
+        "kia-carens": 2500,
+        "innova-crysta": 3000,
+        "innova-hycross": 4000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-kharar",
+      "from": "Ludhiana",
+      "to": "Kharar",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 95,
+      "time": "about 1 hr 45 min",
+      "summary": "To Kharar and the Chandigarh University belt.",
+      "h1": "Ludhiana to Kharar Cab Service",
+      "metaTitle": "Ludhiana to Kharar Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Kharar taxi: about 95 km, 1 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Kharar sits at the entry to the tricity, close to Chandigarh University at Gharuan and the fast-growing Mohali suburbs. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Samrala. It is about 95 km and normally takes 1 hr 45 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Students and parents going to Chandigarh University, families moving to new societies and office travellers.",
+      "tips": [
+        "At the start of a term, campuses get busy; book a day ahead for move-in day.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Kharar available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Kharar?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-mohali",
+        "ludhiana-to-chandigarh",
+        "ludhiana-to-zirakpur",
+        "ludhiana-to-dera-bassi"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1600,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-kotkapura",
+      "from": "Ludhiana",
+      "to": "Kotkapura",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 125,
+      "time": "about 2 hr 15 min",
+      "summary": "Into the Faridkot district, a straightforward Malwa drive.",
+      "h1": "Ludhiana to Kotkapura Taxi",
+      "metaTitle": "Ludhiana to Kotkapura Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Kotkapura taxi: about 125 km, 2 hr 15 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Kotkapura is a market town and rail junction in Faridkot district. We drive here for weddings, family visits and onward travel. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Jagraon and Moga. It is about 125 km and normally takes 2 hr 15 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Family visits, traders and wedding guests.",
+      "tips": [
+        "If you need to go on to Faridkot or Muktsar, add the stop while booking.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Kotkapura available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-faridkot",
+        "ludhiana-to-sri-muktsar-sahib",
+        "ludhiana-to-abohar",
+        "ludhiana-to-firozpur"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 4000,
+        "kia-carens": 4500,
+        "innova-crysta": 5500,
+        "innova-hycross": 6500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-malerkotla",
+      "from": "Ludhiana",
+      "to": "Malerkotla",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 50,
+      "time": "about 1 hr",
+      "summary": "A short drive to Malerkotla, its palace and dargah.",
+      "h1": "Ludhiana to Malerkotla Cab Service",
+      "metaTitle": "Ludhiana to Malerkotla Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Malerkotla taxi: about 50 km, 1 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Malerkotla is known for its long history of harmony, the Mubarak Manzil palace and the dargah of Baba Haider Sheikh. We pick you up at your door in Ludhiana and drop you right where you need to be in Malerkotla.",
+      "roadNotes": "The usual road runs through Ahmedgarh. It is about 50 km and normally takes 1 hr in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "Families, visitors to the dargah and traders.",
+      "tips": [
+        "Friday afternoons are busy near the dargah; plan to arrive in the morning.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Malerkotla available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Malerkotla?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-dhuri",
+        "ludhiana-to-nabha",
+        "ludhiana-to-sangrur",
+        "ludhiana-to-sunam"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1700,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-mansa",
+      "from": "Ludhiana",
+      "to": "Mansa",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 135,
+      "time": "about 2 hr 30 min",
+      "summary": "Deep into south Malwa, to Mansa town.",
+      "h1": "Ludhiana to Mansa Taxi",
+      "metaTitle": "Ludhiana to Mansa Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Mansa taxi: about 135 km, 2 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Mansa is a cotton-belt district town in south Malwa. Trips here are mostly for family events, weddings and government work. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Barnala. It is about 135 km and normally takes 2 hr 30 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Families, wedding guests and anyone with work at the district offices.",
+      "tips": [
+        "Carry water and snacks; dhabas are fewer on the last stretch.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Mansa available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-bathinda",
+        "ludhiana-to-talwandi-sabo",
+        "ludhiana-to-barnala",
+        "ludhiana-to-amritsar"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 3500,
+        "kia-carens": 4000,
+        "innova-crysta": 5000,
+        "innova-hycross": 6000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-moga",
+      "from": "Ludhiana",
+      "to": "Moga",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 80,
+      "time": "about 1 hr 30 min",
+      "summary": "A direct run down Ferozepur Road to Moga.",
+      "h1": "Ludhiana to Moga Cab Service",
+      "metaTitle": "Ludhiana to Moga Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Moga taxi: about 80 km, 1 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Moga is a Malwa city with a big NRI community and Gurdwara Guru Ka Bagh at its heart. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Jagraon. It is about 80 km and normally takes 1 hr 30 min in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "NRI families, passport and visa appointments, wedding guests and business visitors.",
+      "tips": [
+        "For a passport office or visa appointment, start early and keep your documents in the cabin.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Moga available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Moga?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-zira",
+        "ludhiana-to-kotkapura",
+        "ludhiana-to-faridkot",
+        "ludhiana-to-firozpur"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2000,
+        "ertiga": 2700,
+        "kia-carens": 3500,
+        "innova-crysta": 4000,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-mohali",
+      "from": "Ludhiana",
+      "to": "Mohali",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 95,
+      "time": "about 1 hr 45 min",
+      "summary": "To Mohali's IT City, hospitals, stadium and new sectors.",
+      "h1": "Ludhiana to Mohali Taxi",
+      "metaTitle": "Ludhiana to Mohali Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Mohali taxi: about 95 km, 1 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Mohali has grown into its own city, with IT parks, big hospitals, the cricket stadium and new residential sectors. We pick you up at your door in Ludhiana and drop you right where you need to be in Mohali.",
+      "roadNotes": "The usual road runs through Samrala and Kharar. It is about 95 km and normally takes 1 hr 45 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Patients going to Mohali hospitals, IT professionals, cricket fans and students.",
+      "tips": [
+        "On match days, tell us so we can plan a drop point away from the stadium crowd.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Mohali available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-chandigarh",
+        "ludhiana-to-zirakpur",
+        "ludhiana-to-dera-bassi",
+        "ludhiana-to-shimla"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1700,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-mukerian",
+      "from": "Ludhiana",
+      "to": "Mukerian",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 145,
+      "time": "about 2 hr 30 min",
+      "summary": "Up the Pathankot highway to Mukerian and the Pong Dam side.",
+      "h1": "Ludhiana to Mukerian Cab Service",
+      "metaTitle": "Ludhiana to Mukerian Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Mukerian taxi: about 145 km, 2 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Mukerian is a Doaba town near the Himachal border, a short drive from the Pong Dam wetlands. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Phagwara, Jalandhar and Dasuya. It is about 145 km and normally takes 2 hr 30 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Families, NRI guests, bird-watchers heading to Pong Dam and wedding parties.",
+      "tips": [
+        "For Pong Dam in winter, start early to see the migratory birds in the morning.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Mukerian available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Mukerian?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-pathankot",
+        "ludhiana-to-dalhousie",
+        "ludhiana-to-dasuya",
+        "ludhiana-to-jammu"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 3500,
+        "kia-carens": 4000,
+        "innova-crysta": 4500,
+        "innova-hycross": 5500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-nabha",
+      "from": "Ludhiana",
+      "to": "Nabha",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 80,
+      "time": "about 1 hr 30 min",
+      "summary": "A short trip to the old princely town of Nabha.",
+      "h1": "Ludhiana to Nabha Taxi",
+      "metaTitle": "Ludhiana to Nabha Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Nabha taxi: about 80 km, 1 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Nabha was a princely state; its fort and Hira Mahal still stand in the old town. Many visitors come for the Punjab Public School and family events. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Malerkotla. It is about 80 km and normally takes 1 hr 30 min in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "Parents visiting the school, families and wedding guests.",
+      "tips": [
+        "Weekend visiting days at schools get busy; book a day ahead.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Nabha available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-dhuri",
+        "ludhiana-to-sangrur",
+        "ludhiana-to-sunam",
+        "ludhiana-to-malerkotla"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2000,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-nangal",
+      "from": "Ludhiana",
+      "to": "Nangal",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 90,
+      "time": "about 1 hr 45 min",
+      "summary": "To Nangal and the Bhakra Dam on the Sutlej.",
+      "h1": "Ludhiana to Nangal Cab Service",
+      "metaTitle": "Ludhiana to Nangal Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Nangal taxi: about 90 km, 1 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Nangal is the town at the foot of the Bhakra Nangal project, with a lake on the Sutlej and the giant Bhakra Dam just up the road. We pick you up at your door in Ludhiana and drop you right where you need to be in Nangal.",
+      "roadNotes": "The usual road runs through Samrala, Ropar and Kiratpur Sahib. It is about 90 km and normally takes 1 hr 45 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Families, school trips and engineers or staff visiting the dam projects.",
+      "tips": [
+        "Visits to Bhakra Dam need permission; ask about the current rules before you go.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Nangal available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Nangal?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-anandpur-sahib",
+        "ludhiana-to-manali",
+        "ludhiana-to-kharar",
+        "ludhiana-to-mohali"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2000,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-nawanshahr",
+      "from": "Ludhiana",
+      "to": "Nawanshahr",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 45,
+      "time": "about 1 hr",
+      "summary": "A short Doaba trip to Shaheed Bhagat Singh Nagar.",
+      "h1": "Ludhiana to Nawanshahr Taxi",
+      "metaTitle": "Ludhiana to Nawanshahr Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Nawanshahr taxi: about 45 km, 1 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Nawanshahr, now Shaheed Bhagat Singh Nagar, is close to Khatkar Kalan, the ancestral village of Shaheed Bhagat Singh, with its memorial and museum. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Ladhowal and Rahon. It is about 45 km and normally takes 1 hr in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "Family visits, NRI guests and visitors to the Khatkar Kalan memorial.",
+      "tips": [
+        "Add Khatkar Kalan as a stop; it is only a short detour.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Nawanshahr available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-jagraon",
+        "ludhiana-to-khanna",
+        "ludhiana-to-malerkotla",
+        "ludhiana-to-phagwara"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2000,
+        "ertiga": 2500,
+        "kia-carens": 3500,
+        "innova-crysta": 4000,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-pathankot",
+      "from": "Ludhiana",
+      "to": "Pathankot",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 170,
+      "time": "about 3 hr",
+      "summary": "To Pathankot, the gateway to Himachal and J&K.",
+      "h1": "Ludhiana to Pathankot Cab Service",
+      "metaTitle": "Ludhiana to Pathankot Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Pathankot taxi: about 170 km, 3 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Pathankot is where Punjab meets Himachal and J&K. Many passengers go on to Dalhousie, Dharamshala or the Ranjit Sagar Dam. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Phagwara, Jalandhar, Dasuya and Mukerian. It is about 170 km and normally takes 3 hr in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Army families, travellers heading onward to the hills and families visiting relatives.",
+      "tips": [
+        "If you are catching a train at Pathankot Cantt, keep 30 minutes spare for the station.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Pathankot available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Pathankot?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-dalhousie",
+        "ludhiana-to-mukerian",
+        "ludhiana-to-jammu",
+        "ludhiana-to-katra"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 4000,
+        "kia-carens": 4500,
+        "innova-crysta": 5500,
+        "innova-hycross": 6500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-phagwara",
+      "from": "Ludhiana",
+      "to": "Phagwara",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 50,
+      "time": "about 1 hr",
+      "summary": "A short NH 44 run to Phagwara and LPU.",
+      "h1": "Ludhiana to Phagwara Taxi",
+      "metaTitle": "Ludhiana to Phagwara Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Phagwara taxi: about 50 km, 1 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Phagwara is the next big town on the GT Road after Phillaur, and home to Lovely Professional University. We pick you up at your door in Ludhiana and drop you right where you need to be in Phagwara.",
+      "roadNotes": "The usual road runs through Phillaur and Goraya. It is about 50 km and normally takes 1 hr in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "LPU students and parents, family visits and business travellers.",
+      "tips": [
+        "On LPU move-in days, the main gate gets crowded; we can drop at a side gate if allowed.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Phagwara available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-jalandhar",
+        "ludhiana-to-hoshiarpur",
+        "ludhiana-to-kapurthala",
+        "ludhiana-to-dasuya"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1500,
+        "ertiga": 2000,
+        "kia-carens": 2500,
+        "innova-crysta": 3000,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-rajpura",
+      "from": "Ludhiana",
+      "to": "Rajpura",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 105,
+      "time": "about 2 hr",
+      "summary": "East on the GT Road to Rajpura junction.",
+      "h1": "Ludhiana to Rajpura Cab Service",
+      "metaTitle": "Ludhiana to Rajpura Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Rajpura taxi: about 105 km, 2 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Rajpura is a busy junction town where the roads to Patiala and Chandigarh split from the GT Road. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Doraha and Khanna. It is about 105 km and normally takes 2 hr in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Train passengers, traders, factory visitors and families.",
+      "tips": [
+        "For a train connection, keep at least 30 minutes spare at the station.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Rajpura available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Rajpura?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-haridwar",
+        "ludhiana-to-samana",
+        "ludhiana-to-patiala",
+        "ludhiana-to-fatehgarh-sahib"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1800,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 3500,
+        "innova-hycross": 4500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-rishikesh",
+      "from": "Ludhiana",
+      "to": "Rishikesh",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 350,
+      "time": "about 6 hr",
+      "summary": "To the ashrams, ghats and rafting camps of Rishikesh.",
+      "h1": "Ludhiana to Rishikesh Taxi",
+      "metaTitle": "Ludhiana to Rishikesh Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Rishikesh taxi: about 350 km, 6 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Rishikesh is a holy town on the Ganga, known for its ashrams, the Triveni Ghat aarti, yoga courses and river rafting. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Doraha, Khanna, Ambala, Yamunanagar, Roorkee and Haridwar. It is about 350 km and normally takes 6 hr in daytime traffic. Plan a meal stop on the way; the driver knows the clean dhabas on this road.",
+      "suits": "Families on a spiritual trip, friends going rafting and yoga students.",
+      "tips": [
+        "Rafting season runs from autumn to early summer; book your camp before you leave.",
+        "On a long drive, the Innova Crysta or Hycross gives the most legroom and boot space.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Rishikesh available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-haridwar",
+        "ludhiana-to-delhi",
+        "ludhiana-to-samana",
+        "ludhiana-to-rajpura"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 5000,
+        "ertiga": 6500,
+        "kia-carens": 7000,
+        "innova-crysta": 8000,
+        "innova-hycross": 9500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-rupnagar",
+      "from": "Ludhiana",
+      "to": "Rupnagar",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 80,
+      "time": "about 1 hr 30 min",
+      "summary": "To Ropar, its wetland and the Sutlej headworks.",
+      "h1": "Ludhiana to Rupnagar Cab Service",
+      "metaTitle": "Ludhiana to Rupnagar Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Rupnagar taxi: about 80 km, 1 hr 30 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Rupnagar, or Ropar, sits on the Sutlej where it leaves the hills, with a wetland that draws birds in winter and an IIT campus nearby. We pick you up at your door in Ludhiana and drop you right where you need to be in Rupnagar.",
+      "roadNotes": "The usual road runs through Samrala. It is about 80 km and normally takes 1 hr 30 min in daytime traffic. It is a short, easy drive, so breaks are rarely needed.",
+      "suits": "IIT Ropar students and parents, families and bird-watchers.",
+      "tips": [
+        "For the IIT campus, share the gate number and hostel name when booking.",
+        "A sedan is plenty for up to four people on this short run.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Rupnagar available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Rupnagar?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-anandpur-sahib",
+        "ludhiana-to-nangal",
+        "ludhiana-to-kharar",
+        "ludhiana-to-mohali"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2000,
+        "ertiga": 2500,
+        "kia-carens": 3000,
+        "innova-crysta": 4000,
+        "innova-hycross": 3200
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-samana",
+      "from": "Ludhiana",
+      "to": "Samana",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 110,
+      "time": "about 2 hr",
+      "summary": "Past Patiala to the old town of Samana.",
+      "h1": "Ludhiana to Samana Taxi",
+      "metaTitle": "Ludhiana to Samana Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Samana taxi: about 110 km, 2 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Samana is an old town south-west of Patiala. Most of our trips here are for family functions and visits. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Doraha, Khanna, Fatehgarh Sahib and Patiala. It is about 110 km and normally takes 2 hr in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Families, wedding guests and travellers combining a stop in Patiala.",
+      "tips": [
+        "Want to stop in Patiala on the way? Add it as a stop when you book.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Samana available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-patiala",
+        "ludhiana-to-fatehgarh-sahib",
+        "ludhiana-to-rajpura",
+        "ludhiana-to-khanna"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2500,
+        "ertiga": 3000,
+        "kia-carens": 3500,
+        "innova-crysta": 4000,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-sangrur",
+      "from": "Ludhiana",
+      "to": "Sangrur",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 90,
+      "time": "about 1 hr 45 min",
+      "summary": "A short Malwa drive to the district town of Sangrur.",
+      "h1": "Ludhiana to Sangrur Cab Service",
+      "metaTitle": "Ludhiana to Sangrur Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Sangrur taxi: about 90 km, 1 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Sangrur was the capital of the Jind princely state and is now a busy district town with old palaces and gardens. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Malerkotla and Dhuri. It is about 90 km and normally takes 1 hr 45 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Families, people with work at the district offices and wedding guests.",
+      "tips": [
+        "Government offices open around 9 am; a 7 am start gets you there in time.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Sangrur available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Sangrur?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-sunam",
+        "ludhiana-to-dhuri",
+        "ludhiana-to-nabha",
+        "ludhiana-to-malerkotla"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2500,
+        "ertiga": 3000,
+        "kia-carens": 3500,
+        "innova-crysta": 4000,
+        "innova-hycross": 5000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-sri-muktsar-sahib",
+      "from": "Ludhiana",
+      "to": "Sri Muktsar Sahib",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 165,
+      "time": "about 3 hr",
+      "summary": "To the historic gurdwaras of Sri Muktsar Sahib.",
+      "h1": "Ludhiana to Sri Muktsar Sahib Taxi",
+      "metaTitle": "Ludhiana to Sri Muktsar Sahib Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Sri Muktsar Sahib taxi: about 165 km, 3 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Sri Muktsar Sahib remembers the Chali Mukte, the forty liberated ones. Gurdwara Sri Darbar Sahib and the Maghi Mela in January draw large crowds. We pick you up at your door in Ludhiana and drop you right where you need to be in Sri Muktsar Sahib.",
+      "roadNotes": "The usual road runs through Jagraon, Moga and Kotkapura. It is about 165 km and normally takes 3 hr in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Pilgrim families, visitors to the Maghi Mela and family visits.",
+      "tips": [
+        "During the Maghi Mela in January, roads are crowded; start very early.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Sri Muktsar Sahib available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-abohar",
+        "ludhiana-to-faridkot",
+        "ludhiana-to-kotkapura",
+        "ludhiana-to-firozpur"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 4000,
+        "kia-carens": 5000,
+        "innova-crysta": 6000,
+        "innova-hycross": 7500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-sultanpur-lodhi",
+      "from": "Ludhiana",
+      "to": "Sultanpur Lodhi",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 90,
+      "time": "about 1 hr 45 min",
+      "summary": "To Gurdwara Ber Sahib on the banks of the Kali Bein.",
+      "h1": "Ludhiana to Sultanpur Lodhi Cab Service",
+      "metaTitle": "Ludhiana to Sultanpur Lodhi Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Sultanpur Lodhi taxi: about 90 km, 1 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Sultanpur Lodhi is where Guru Nanak Dev Ji lived for many years. Gurdwara Ber Sahib stands on the Kali Bein, the small river linked to his enlightenment. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Nakodar. It is about 90 km and normally takes 1 hr 45 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Pilgrim families, elders and groups on a day of darshan.",
+      "tips": [
+        "Gurpurab days are very busy; leave early and expect walking from the parking area.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Sultanpur Lodhi available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Sultanpur Lodhi?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-anandpur-sahib",
+        "ludhiana-to-nangal",
+        "ludhiana-to-sangrur",
+        "ludhiana-to-patiala"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2500,
+        "ertiga": 3000,
+        "kia-carens": 4000,
+        "innova-crysta": 4500,
+        "innova-hycross": 7000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-sunam",
+      "from": "Ludhiana",
+      "to": "Sunam",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 105,
+      "time": "about 2 hr",
+      "summary": "To Sunam, the town of Shaheed Udham Singh.",
+      "h1": "Ludhiana to Sunam Taxi",
+      "metaTitle": "Ludhiana to Sunam Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Sunam taxi: about 105 km, 2 hr. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Sunam is the hometown of Shaheed Udham Singh, with a memorial in his honour, and the old Sita Sar temple. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Malerkotla, Dhuri and Sangrur. It is about 105 km and normally takes 2 hr in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Families, visitors to the memorial and wedding guests.",
+      "tips": [
+        "Combine Sunam with a stop in Sangrur; it is on the same road.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Sunam available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-sangrur",
+        "ludhiana-to-dhuri",
+        "ludhiana-to-nabha",
+        "ludhiana-to-malerkotla"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 3000,
+        "ertiga": 3500,
+        "kia-carens": 4000,
+        "innova-crysta": 5000,
+        "innova-hycross": 6500
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-talwandi-sabo",
+      "from": "Ludhiana",
+      "to": "Talwandi Sabo",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 155,
+      "time": "about 2 hr 45 min",
+      "summary": "Darshan at Takht Sri Damdama Sahib.",
+      "h1": "Ludhiana to Talwandi Sabo Cab Service",
+      "metaTitle": "Ludhiana to Talwandi Sabo Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Talwandi Sabo taxi: about 155 km, 2 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Talwandi Sabo is home to Takht Sri Damdama Sahib, one of the five Takhts, where Guru Gobind Singh Ji stayed and the Baisakhi fair is held. We pick you up at your door in Ludhiana and drop you right where you need to be in Talwandi Sabo.",
+      "roadNotes": "The usual road runs through Barnala and Bathinda. It is about 155 km and normally takes 2 hr 45 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Pilgrims, students at the university and families visiting on Baisakhi.",
+      "tips": [
+        "Around Baisakhi the town is packed; book your car a few days ahead.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Talwandi Sabo available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Talwandi Sabo?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-bathinda",
+        "ludhiana-to-mansa",
+        "ludhiana-to-barnala",
+        "ludhiana-to-batala"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 1900,
+        "ertiga": 2350,
+        "kia-carens": 2500,
+        "innova-crysta": 2950,
+        "innova-hycross": 3450
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-tarn-taran",
+      "from": "Ludhiana",
+      "to": "Tarn Taran",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 130,
+      "time": "about 2 hr 15 min",
+      "summary": "To Sri Tarn Taran Sahib and its great sarovar.",
+      "h1": "Ludhiana to Tarn Taran Taxi",
+      "metaTitle": "Ludhiana to Tarn Taran Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Tarn Taran taxi: about 130 km, 2 hr 15 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Tarn Taran is famous for Gurdwara Sri Tarn Taran Sahib, which has one of the largest sarovars in the Sikh world. Goindwal Sahib is close by. Book a one-way cab and pay only for your side of the trip, with doorstep pickup in Ludhiana.",
+      "roadNotes": "The usual road runs through Phagwara, Jalandhar, Kartarpur and Goindwal Sahib. It is about 130 km and normally takes 2 hr 15 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Pilgrims, families with roots in Majha and wedding guests.",
+      "tips": [
+        "Add Goindwal Sahib as a stop; it is on the way.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Tarn Taran available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I book a round trip?",
+          "a": "Yes. Choose round trip in the booking form and tell us how long you will stay. We share the round-trip fare on WhatsApp before the trip."
+        }
+      ],
+      "related": [
+        "ludhiana-to-dasuya",
+        "ludhiana-to-amritsar",
+        "ludhiana-to-batala",
+        "ludhiana-to-mukerian"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2500,
+        "ertiga": 3500,
+        "kia-carens": 4000,
+        "innova-crysta": 4500,
+        "innova-hycross": 6000
+      },
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "slug": "ludhiana-to-zira",
+      "from": "Ludhiana",
+      "to": "Zira",
+      "fareType": "outstation",
+      "hub": "Ludhiana",
+      "distanceKm": 100,
+      "time": "about 1 hr 45 min",
+      "summary": "A straight Malwa run to Zira, past Moga.",
+      "h1": "Ludhiana to Zira Cab Service",
+      "metaTitle": "Ludhiana to Zira Taxi | One Way Cab Fare",
+      "metaDescription": "Book a Ludhiana to Zira taxi: about 100 km, 1 hr 45 min. Sedan, Ertiga, Kia Carens and Innova at clear one-way fares with fuel and driver included. Book on WhatsApp.",
+      "intro": "Zira is a farming town between Moga and Firozpur. Trips here are usually for family events and village visits. Our driver collects you from home, a hotel or the station in Ludhiana and takes you straight there.",
+      "roadNotes": "The usual road runs through Jagraon and Moga. It is about 100 km and normally takes 1 hr 45 min in daytime traffic. The driver will stop for tea or a meal whenever you ask.",
+      "suits": "Families, NRI guests visiting their villages and wedding parties.",
+      "tips": [
+        "Village lanes can be narrow; share a landmark so the driver finds your house quickly.",
+        "Families of five or six travel more comfortably in an Ertiga or Kia Carens.",
+        "Toll tax, parking and any state permit are paid on the way and are not part of the fare."
+      ],
+      "faqs": [
+        {
+          "q": "Is a one-way taxi from Ludhiana to Zira available?",
+          "a": "Yes. You pay the one-way fare shown above, with no charge for the car's return. Fuel and the driver's allowance are included; tolls, parking and any permit are extra."
+        },
+        {
+          "q": "Can I add a stop on the way to Zira?",
+          "a": "Yes. Mention it when you book. A stop on the route is easy; a detour adds the extra kilometres at the car's per-km rate."
+        }
+      ],
+      "related": [
+        "ludhiana-to-firozpur",
+        "ludhiana-to-fazilka",
+        "ludhiana-to-moga",
+        "ludhiana-to-kotkapura"
+      ],
+      "priority": "extra",
+      "fares": {
+        "sedan": 2500,
+        "ertiga": 3000,
+        "kia-carens": 3500,
+        "innova-crysta": 4500,
+        "innova-hycross": 5500
+      },
+      "image": "",
+      "imageAlt": ""
+    }
+  ]
+}

@@ -55,6 +55,8 @@ export function localBusinessJsonLd() {
     image: absoluteUrl("/og-image.png"),
     logo: absoluteUrl("/images/logo/sakshi-logo-light.svg"),
     priceRange: site.priceRange,
+    foundingDate: String(site.foundedYear),
+    founder: { "@type": "Person", name: site.founder.name },
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,

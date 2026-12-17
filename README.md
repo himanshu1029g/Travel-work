@@ -31,37 +31,41 @@ The SEO setup includes:
 
 ## Edit content: everything lives in `/data`
 
+All business data lives in **JSON files in `content/`** and is read at build time. See **`content/README.md`** for how to edit
+each file. The `data/*.ts` files are thin typed loaders that check the JSON (a bad edit stops the build with a clear message).
+
 | File | Contents |
 | --- | --- |
-| `data/site.ts` | **Business name, phone/WhatsApp, email, address, hours, map pin, social links, SITE_URL, nav** |
-| `data/fares.ts` | Rate matrix (base + per km + waiting per vehicle and trip type), rental packages, route distances |
-| `data/fleet.ts` | Vehicles, seats, luggage, images |
-| `data/routes.ts` | The 17 route pages (copy, FAQs, related routes) |
-| `data/services.ts` | Service cards and pages |
-| `data/faqs.ts` | FAQ page and home FAQ (first 5) |
-| `data/reviews.ts` | Reviews (currently **sample** reviews) |
-| `data/content.ts` | Stats, trust chips, why-us, how-it-works, values, driver standards |
+| `content/site.json` | **Business name, phone/WhatsApp, email, address, hours, founding year, founder, map pin, social links, SITE_URL** |
+| `content/routes.json` | All route pages (copy, FAQs, related routes, distance, fixed fares per car, photo) |
+| `content/fleet.json` | Vehicles, seats, luggage, AC, fuel, images |
+| `content/fares.json` | Per-km rate, minimum fare and waiting charge per vehicle, Tempo Traveller size rates, fare rules |
+| `content/services.json` | Service cards and pages |
+| `content/faqs.json` | FAQ page and home FAQ |
+| `content/reviews.json` | Reviews (currently **sample** reviews) |
+| `content/home.json` | Home stats, trust chips, why-us, how-it-works |
+| `content/about.json` | About page: story, timeline, founder note, values, stats, driver standards |
 
-The WhatsApp message template is in `lib/whatsapp.ts` (`buildBookingMessage`). The fare formula is in `lib/fare.ts`.
+Navigation menus stay in `content/site.json`. The WhatsApp message template is in `lib/whatsapp.ts` (`buildBookingMessage`). The fare formula is in `lib/fare.ts`.
 Booking forms use shared custom date, time and dropdown controls, with city suggestions from `country-state-city`;
 name and phone inputs are filtered and validated before a WhatsApp message is opened.
 
 ## ✅ Placeholder checklist (replace before launch)
 
-- [ ] **Domain**: set `SITE_URL` in `data/site.ts` (currently `https://www.example.com`). It drives
+- [ ] **Domain**: set `siteUrl` in `content/site.json` (currently `https://www.example.com`). It drives
       canonical URLs, the sitemap, robots and JSON-LD. **Rebuild after changing it.**
-- [ ] **Email**: `testing@example.com` in `data/site.ts`.
+- [ ] **Email**: `testing@example.com` in `content/site.json`.
 - [ ] **Address**: confirm "Street no 2, Bajra Colony, Rahon Road, Basti Jodhewal, Ludhiana 141007".
-- [ ] **Map pin**: `geo` in `data/site.ts` (approximate 30.9254, 75.8807). Also check the map on `/contact/`.
-- [ ] **Social links**: Facebook and Instagram URLs in `data/site.ts`. Set to `""` to hide.
-- [ ] **Fares**: every rate in `data/fares.ts` is an indicative placeholder, and so are the route distances.
+- [ ] **Map pin**: `geo` in `content/site.json` (approximate 30.9254, 75.8807). Also check the map on `/contact/`.
+- [ ] **Social links**: Facebook and Instagram URLs in `content/site.json`. Set to `""` to hide.
+- [ ] **Fares**: rates and route fares follow the client's reference data (Dec 2026). Hatchback, Urbania and waiting charges are still our own placeholders.
 - [ ] **Fleet photos**: `public/images/fleet/*.svg` are illustrations. Swap them for real photos (e.g. `.webp`,
-      800×500) and update `image` in `data/fleet.ts`.
-- [ ] **Reviews**: `data/reviews.ts` holds SAMPLE reviews (`isSample: true`). Replace them with real Google reviews or remove them.
-- [ ] **Stats**: years, trips, cars and rating in `data/content.ts`.
-- [ ] **About story**: `app/about/page.tsx` (marked PLACEHOLDER).
+      800×500) and update `image` in `content/fleet.json`. The Innova Hycross has no illustration yet and shows a placeholder.
+- [ ] **Reviews**: `content/reviews.json` holds SAMPLE reviews (`isSample: true`). Replace them with real Google reviews or remove them.
+- [ ] **Photos**: founder, office and route destination photos show "Photo coming soon" until a path is set (see `content/README.md`).
+- [ ] **About story**: review the copy in `content/about.json` with the owner.
 - [ ] **Legal pages**: `app/privacy-policy/page.tsx` and `app/terms/page.tsx` need the owner's (ideally a lawyer's) review.
-- [ ] **Route copy and FAQs**: review timings, tolls and permit notes in `data/routes.ts` and `data/faqs.ts`.
+- [ ] **Route copy and FAQs**: review timings, tolls and permit notes in `content/routes.json` and `content/faqs.json`.
 - [ ] **Logo**: original SVG in `public/images/logo/`. To regenerate the favicon, app icons and OG image
       after changing it, run `npm run generate:assets`.
 - [ ] **HTTPS / www**: uncomment the rules in `public/.htaccess` once SSL is active (see below).
@@ -97,7 +101,7 @@ client navigation never hits a 404.
    - `.htaccess`: File Manager may hide dotfiles; enable "show hidden files".
    - The `_next/` folder.
    - The `__next.*.txt` files inside each page folder.
-5. **Domain**: point the domain to Hostinger (hPanel → **Domains**). Make sure `SITE_URL` in `data/site.ts`
+5. **Domain**: point the domain to Hostinger (hPanel → **Domains**). Make sure `siteUrl` in `content/site.json`
    matches the final address (with or without `www`), then rebuild and re-upload.
 6. **SSL**: hPanel → **Security → SSL**, install the free certificate. Then in `public_html/.htaccess`,
    uncomment the **Force HTTPS** lines (and **Force www** if `SITE_URL` uses www).

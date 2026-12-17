@@ -1,29 +1,64 @@
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, CarFront, ClipboardList, Navigation } from "lucide-react";
 import { howItWorks } from "@/data/content";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScreenHeading } from "./ScreenHeading";
+import { buttonClass } from "@/components/ui/Button";
+import { StatsBand } from "./Stats";
 
+const stepIcons = [ClipboardList, CarFront, BadgeCheck, Navigation];
+
+/** Four steps joined by a moving lane line, with the stats band underneath (one screen on desktop). */
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-title" className="bg-paper-2/60 py-16 sm:py-24">
+    <section
+      aria-labelledby="how-title"
+      className="relative bg-paper py-14 sm:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:items-center"
+    >
       <Container>
-        <SectionHeading id="how-title" eyebrow="How it works" title="Four steps, zero hassle" align="center" />
-        <div className="relative mt-12">
-          {/* the road: moving lane dashes connecting the steps */}
-          <div aria-hidden="true" className="lane-move absolute left-[12.5%] right-[12.5%] top-[1.6rem] hidden h-1.5 md:block" />
-        <ol className="relative grid gap-8 md:grid-cols-4 md:gap-6">
-          {howItWorks.map((s, i) => (
-            <li key={s.title} className="reveal relative flex gap-5 md:flex-col md:items-center md:text-center">
-              <span className="signage relative z-10 grid size-14 shrink-0 place-items-center rounded-full border-4 border-paper bg-asphalt text-2xl font-extrabold text-sarson">
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="text-2xl font-extrabold">{s.title}</h3>
-                <p className="mt-1.5 text-ink-muted">{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <ScreenHeading id="how-title" index="06" label="How it works" layout="stack" title="Four steps, zero hassle" />
+          <div className="reveal flex max-w-sm flex-col items-start gap-4">
+            <p className="text-ink-muted">Most rides are confirmed on WhatsApp within minutes, day or night.</p>
+            <Link href="/book/" className={buttonClass("dark")}>
+              Book a Ride <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
+
+        <div className="relative mt-9 lg:mt-10">
+          {/* the road joining the steps: shows in the gaps between cards */}
+          <div aria-hidden="true" className="lane-move absolute inset-x-6 top-[2.8rem] hidden h-1.5 md:block" />
+          <ol className="relative grid gap-3 sm:grid-cols-2 md:grid-cols-4 md:gap-5">
+            {howItWorks.map((s, i) => {
+              const Icon = stepIcons[i % stepIcons.length];
+              return (
+                <li
+                  key={s.title}
+                  className="reveal group relative flex gap-4 rounded-3xl border border-paper-2 bg-milestone p-5 shadow-[var(--shadow-stone)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] sm:flex-col sm:p-6"
+                >
+                  <div className="flex shrink-0 items-start justify-between">
+                    <span className="grid size-12 place-items-center rounded-2xl bg-asphalt text-sarson transition-colors duration-200 group-hover:bg-sarson group-hover:text-asphalt">
+                      <Icon className="size-6" aria-hidden="true" />
+                    </span>
+                    <span aria-hidden="true" className="signage hidden text-5xl font-extrabold leading-none text-paper-2 sm:block">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-extrabold sm:text-[1.4rem]">
+                      <span className="sr-only">Step {i + 1}: </span>
+                      {s.title}
+                    </h3>
+                    <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-muted">{s.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        <StatsBand className="mt-6 lg:mt-8" />
       </Container>
     </section>
   );

@@ -1,45 +1,74 @@
-import { Star } from "lucide-react";
+import { Quote, Star } from "lucide-react";
 import { reviews } from "@/data/reviews";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScreenHeading } from "./ScreenHeading";
+import { ReviewsCarousel } from "./ReviewsCarousel";
 
 export function Reviews() {
   const hasSamples = reviews.some((r) => r.isSample);
   return (
-    <section aria-labelledby="reviews-title" className="py-16 sm:py-24">
-      <Container>
-        <SectionHeading
-          id="reviews-title"
-          eyebrow="Riders say"
-          title="Kind words from the road"
-          intro={hasSamples ? "Sample reviews shown for layout. Real customer reviews coming soon." : undefined}
-        />
-        <ul className="rail mt-10 gap-5 sm:columns-2 lg:columns-3" aria-label="Reviews, swipe for more">
+    <section
+      aria-labelledby="reviews-title"
+      className="on-dark relative overflow-hidden bg-asphalt py-14 text-paper sm:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:items-center"
+    >
+      <div
+        aria-hidden="true"
+        data-parallax="-12"
+        className="pointer-events-none absolute -right-40 -top-24 size-[36rem] rounded-full bg-[radial-gradient(circle,rgb(244_180_0/0.14),transparent_65%)]"
+      />
+      <Container className="relative">
+        <ReviewsCarousel
+          label="Reviews, scroll sideways for more"
+          heading={
+            <ScreenHeading
+              id="reviews-title"
+              tone="dark"
+              index="07" label="Riders say" layout="stack"
+              title="Kind words from the road"
+              intro={hasSamples ? "Sample reviews shown for layout. Real customer reviews coming soon." : undefined}
+            />
+          }
+        >
           {reviews.map((r) => (
-            <li key={r.name} className="reveal break-inside-avoid sm:mb-5">
-              <figure className="relative overflow-hidden rounded-2xl border border-paper-2 bg-milestone p-6 shadow-[var(--shadow-stone)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
-                <span aria-hidden="true" className="signage pointer-events-none absolute -right-1 -top-6 text-[7rem] leading-none text-sarson/25">“</span>
-                <div className="flex gap-0.5" role="img" aria-label={`${r.rating} out of 5 stars`}>
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star
-                      key={i}
-                      aria-hidden="true"
-                      className={`size-4 ${i < r.rating ? "fill-sarson text-sarson-deep" : "text-paper-2"}`}
-                    />
-                  ))}
+            <li
+              key={r.name}
+              className="reveal w-[85%] flex-none snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+            >
+              <figure className="flex h-full flex-col rounded-3xl border border-asphalt-3/70 bg-asphalt-2 p-6 transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-sarson/60 sm:p-7">
+                <div className="flex items-center justify-between">
+                  <div className="flex gap-0.5" role="img" aria-label={`${r.rating} out of 5 stars`}>
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Star
+                        key={i}
+                        aria-hidden="true"
+                        className={`size-4 ${i < r.rating ? "fill-sarson text-sarson" : "text-asphalt-3"}`}
+                      />
+                    ))}
+                  </div>
+                  <Quote className="size-8 fill-sarson/15 text-sarson/60" aria-hidden="true" />
                 </div>
-                <blockquote className="mt-3 text-asphalt">
-                  <p>“{r.text}”</p>
+                <blockquote className="mt-4 flex-1 text-[1.02rem] leading-relaxed text-paper/90">
+                  <p>&ldquo;{r.text}&rdquo;</p>
                 </blockquote>
-                <figcaption className="mt-4 border-t border-paper-2 pt-3 text-sm">
-                  <span className="font-bold">{r.name}</span>
-                  <span className="text-ink-muted">, {r.place}</span>
-                  <span className="mt-0.5 block text-ink-muted">{r.trip}</span>
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-asphalt-3/70 pt-4">
+                  <span
+                    aria-hidden="true"
+                    className="signage grid size-11 shrink-0 place-items-center rounded-full bg-sarson text-lg font-extrabold text-asphalt"
+                  >
+                    {r.name.charAt(0)}
+                  </span>
+                  <span className="min-w-0 text-sm">
+                    <span className="block font-bold text-paper">
+                      {r.name}
+                      <span className="font-normal text-on-dark-muted">, {r.place}</span>
+                    </span>
+                    <span className="block truncate text-on-dark-muted">{r.trip}</span>
+                  </span>
                 </figcaption>
               </figure>
             </li>
           ))}
-        </ul>
+        </ReviewsCarousel>
       </Container>
     </section>
   );

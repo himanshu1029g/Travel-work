@@ -1,10 +1,10 @@
-import { site } from "@/data/site";
+import { site, whatsapp } from "@/data/site";
 
 export const DEFAULT_WA_TEXT = `Hello ${site.name}, I want to book a cab.`;
 
 /** wa.me link with optional pre-filled text. */
 export function waLink(text: string = DEFAULT_WA_TEXT) {
-  return `https://wa.me/${site.phone.international}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${whatsapp.international}?text=${encodeURIComponent(text)}`;
 }
 
 export const telLink = `tel:${site.phone.tel}`;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BadgeIndianRupee, Clock, Headset, Mail, MapPin, Navigation, Phone, ShieldCheck, Wallet } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { faqs } from "@/data/faqs";
-import { fullAddress, site } from "@/data/site";
+import { fullAddress, site, whatsapp } from "@/data/site";
 import { localBusinessJsonLd, pageMetadata } from "@/lib/seo";
 import { telLink, waLink } from "@/lib/whatsapp";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -14,10 +14,15 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 import { ContactForm } from "@/components/booking/ContactForm";
 import { ScreenHeading } from "@/components/sections/ScreenHeading";
 
+const contactLine =
+  whatsapp.display === site.phone.display
+    ? `Call or WhatsApp ${site.phone.display}`
+    : `Call ${site.phone.display} or WhatsApp ${whatsapp.display}`;
+
 export const metadata = pageMetadata({
   title: "Contact Us: Call or WhatsApp 24x7",
   description:
-    `Contact ${site.name}, ${site.address.city}. Call or WhatsApp ${site.phone.display}, ${site.hours.display.toLowerCase()}. Office: ${fullAddress}.`,
+    `Contact ${site.name}, ${site.address.city}. ${contactLine}, ${site.hours.display.toLowerCase()}. Office: ${fullAddress}.`,
   path: "/contact/",
 });
 
@@ -37,7 +42,7 @@ type ContactCard = {
 
 const cards: ContactCard[] = [
   { Icon: Phone, label: "Call us", value: site.phone.display, action: "Tap to call", href: telLink, featured: true },
-  { Icon: WhatsAppIcon, label: "WhatsApp", value: site.phone.display, action: "Start a chat", href: waLink(), external: true },
+  { Icon: WhatsAppIcon, label: "WhatsApp", value: whatsapp.display, action: "Start a chat", href: waLink(), external: true },
   { Icon: Mail, label: "Email", value: site.email, action: "Write to us", href: `mailto:${site.email}` },
   { Icon: Clock, label: "Hours", value: site.hours.display, action: "Book any time", href: "/book/" },
 ];
@@ -45,7 +50,7 @@ const cards: ContactCard[] = [
 const assurances = [
   { Icon: Headset, title: "A real person answers", text: `Our ${site.address.city} desk picks up day and night.` },
   { Icon: BadgeIndianRupee, title: "Fare confirmed first", text: "You get the final fare on WhatsApp before the trip." },
-  { Icon: Wallet, title: "Pay cash or UPI", text: "A small advance may confirm outstation trips." },
+  { Icon: Wallet, title: "Pay by cash or UPI", text: "Outstation trips may need a small advance." },
   { Icon: ShieldCheck, title: "Driver details shared", text: "Name and car number sent before pickup." },
 ];
 
@@ -187,7 +192,7 @@ export default function ContactPage() {
                 id="contact-faq"
                 layout="stack"
                 title="Quick answers"
-                intro="The questions we hear most. Anything else, just ask on WhatsApp."
+                intro="The questions we hear most. For anything else, just ask on WhatsApp."
               />
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                 {assurances.map(({ Icon, title, text }) => (

@@ -7,7 +7,8 @@ You do not need to touch any code. Change a file, build, upload. That's it.
 
 | File | What it controls |
 |---|---|
-| `site.json` | Business name, phone, email, address, opening hours, founding year, founder, map position, social links, cities served, place suggestions in the booking form |
+| `contact.json` | **Phone number, WhatsApp number, email, Facebook link, Instagram link.** One small file, used on the whole website |
+| `site.json` | Business name, address, opening hours, founding year, founder, map position, cities served, place suggestions in the booking form |
 | `routes.json` | Every route page (`/routes/<slug>/`): from, to, distance, time, fixed fares per car, page text, tips, questions, photo |
 | `fleet.json` | The cars and vans: name, seats, luggage, AC, fuel, description, photo |
 | `fares.json` | Per-km rate, minimum fare and waiting charge for each car, Tempo Traveller size rates, fare notes |
@@ -39,8 +40,26 @@ Add a block to `vehicles` in `fleet.json` with a new `id` (e.g. `"fortuner"`), t
 2. Put its path in the matching `image` field (or `src` in `about.json`), starting with `/images/...`, and write a short description in `imageAlt` / `alt`.
 3. While the path is empty (`""`), the site shows a "Photo coming soon" box.
 
-**Change the phone number or address**
-Edit `site.json` only. It updates the header, footer, contact page, WhatsApp links and Google data everywhere.
+**Change the phone number, WhatsApp, email or social links**
+Edit `contact.json` only. Type each value once. The header, footer, contact page, call buttons, WhatsApp links, FAQ answers and Google data all update by themselves.
+
+| Field | What to write |
+|---|---|
+| `phone` | The full number with country code, e.g. `"+91 98765 43210"` |
+| `whatsapp` | Leave it empty (`""`) if WhatsApp is on the same number. Write a number only if it is different |
+| `email` | Your email address |
+| `facebook` | The full link to your page, starting with `https://`. Leave it empty (`""`) to hide the icon |
+| `instagram` | Same as Facebook |
+
+The email, Facebook and Instagram values there now are only **placeholders**. Replace them before launch.
+
+This file is public, because the website shows these details to everyone. Never put a password in it.
+
+**Change the address or opening hours**
+Edit `site.json`. It updates the footer, contact page and Google data everywhere.
+
+**Show the phone number inside an FAQ**
+In `faqs.json`, write `{phone}` where the number should appear. The website fills in the number from `contact.json`. `{whatsapp}` and `{email}` work the same way.
 
 ## Rules for JSON
 

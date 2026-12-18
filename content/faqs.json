@@ -3,15 +3,15 @@
   "faqs": [
     {
       "q": "How do I book a taxi with Sakshi Taxi Service?",
-      "a": "Fill the short booking form on this website and tap the button. WhatsApp opens with your trip details already typed, you just press Send. You can also call us directly on +91 85590 18327, any time of day."
+      "a": "Fill in the short booking form on this website and tap the button. WhatsApp opens with your trip details already typed; you just tap Send. You can also call us directly on {phone}, any time of day."
     },
     {
       "q": "How is the fare decided?",
-      "a": "Every popular route has a fixed one-way fare for each car, shown on the route page. For other trips we use the car's per-km rate, with a minimum fare for short trips. Fuel and the driver's allowance are included; tolls, parking and state permits are extra. We always confirm the final fare on WhatsApp before the trip, so there are no surprises."
+      "a": "Every route on this website has a fixed one-way fare for most cars, shown on the route page. For other trips and cars we use the car's per-km rate, with a minimum fare for short trips. Fuel and the driver's allowance are included; tolls, parking and state permits are extra. We always confirm the final fare on WhatsApp before the trip, so there are no surprises."
     },
     {
       "q": "Do you offer one-way outstation taxis?",
-      "a": "Yes. On popular routes such as Ludhiana to Chandigarh, Delhi and Amritsar you pay one-way fares, not the cost of the car's empty return."
+      "a": "Yes. On popular routes such as Ludhiana to Chandigarh, Delhi and Amritsar, you pay a one-way fare, not the cost of the car's empty return."
     },
     {
       "q": "Which payment methods do you accept?",
@@ -23,11 +23,11 @@
     },
     {
       "q": "Is it safe to travel at night?",
-      "a": "We run 24x7 and many of our trips are early-morning airport runs. Our drivers are experienced on Punjab highways, and you can share the driver's name and car number with your family before you start. Night charges may apply between 10 pm and 6 am."
+      "a": "We run 24x7, and many of our trips are early-morning airport runs. Our drivers are experienced on Punjab highways, and you can share the driver's name and car number with your family before you start. Night charges may apply between 10 pm and 6 am."
     },
     {
       "q": "How much luggage can I carry?",
-      "a": "A sedan fits two large suitcases and a small bag. Ertiga and Kia Carens fit about three medium bags, and Innova Crysta takes four large bags. Tell us your bag count while booking and we will suggest the right car or add a roof carrier."
+      "a": "A sedan fits two large suitcases and a small bag. An Ertiga or Kia Carens fits about three medium bags, and an Innova Crysta takes four large bags. Tell us your bag count while booking and we will suggest the right car or add a roof carrier."
     },
     {
       "q": "Do you provide child seats?",

@@ -1,0 +1,71 @@
+/**
+ * Groups the /routes/ board by where a trip goes. Plain data, safe to import in client components.
+ * A destination that is not listed here still shows up, under "More destinations", so a new
+ * route in content/routes.json never needs a change in this file.
+ */
+export type RegionId = "gateway" | "tricity" | "doaba-majha" | "malwa" | "hills" | "more" | "return";
+
+export type Region = { id: RegionId; name: string; blurb: string };
+
+/** In display order */
+export const regions: Region[] = [
+  { id: "gateway", name: "Delhi and airports", blurb: "Flights, trains and the capital" },
+  { id: "tricity", name: "Chandigarh side", blurb: "Tricity, Ropar and Anandpur Sahib" },
+  { id: "hills", name: "Hills and yatra", blurb: "Himachal, Jammu and the Ganga towns" },
+  { id: "doaba-majha", name: "Doaba and Majha", blurb: "Jalandhar, Amritsar and up to Pathankot" },
+  { id: "malwa", name: "Malwa", blurb: "Patiala, Bathinda and the south of Punjab" },
+  { id: "more", name: "More destinations", blurb: "Other places we drive to" },
+  { id: "return", name: "From other cities", blurb: "Trips that do not start in Ludhiana" },
+];
+
+const byDestination: Partial<Record<RegionId, string[]>> = {
+  gateway: ["Delhi"],
+  tricity: [
+    "Chandigarh", "Mohali", "Kharar", "Zirakpur", "Dera Bassi", "Rajpura", "Fatehgarh Sahib", "Rupnagar", "Anandpur Sahib", "Nangal",
+  ],
+  hills: ["Shimla", "Manali", "Dharamshala", "Dalhousie", "Jammu", "Katra", "Haridwar", "Rishikesh", "Dehradun"],
+  "doaba-majha": [
+    "Jalandhar", "Phagwara", "Nawanshahr", "Hoshiarpur", "Kapurthala", "Sultanpur Lodhi", "Dasuya", "Mukerian", "Amritsar",
+    "Tarn Taran", "Batala", "Gurdaspur", "Pathankot",
+  ],
+  malwa: [
+    "Patiala", "Khanna", "Doraha", "Malerkotla", "Jagraon", "Moga", "Nabha", "Samana", "Sangrur", "Dhuri", "Sunam", "Barnala",
+    "Bathinda", "Mansa", "Talwandi Sabo", "Faridkot", "Kotkapura", "Sri Muktsar Sahib", "Firozpur", "Zira", "Fazilka", "Abohar",
+  ],
+};
+
+const regionByCity = new Map(
+  Object.entries(byDestination).flatMap(([id, cities]) => cities.map((c) => [c.toLowerCase(), id as RegionId] as const)),
+);
+
+export function regionOf(route: { from: string; to: string; hub: string; fareType: string }, homeHub: string): RegionId {
+  if (route.hub !== homeHub) return "return";
+  if (route.fareType === "airport") return "gateway";
+  return regionByCity.get(route.to.toLowerCase()) ?? "more";
+}
+
+/** Other names and spellings people type for a city (matched by the route search) */
+const aliases: Record<string, string> = {
+  amritsar: "golden temple harmandir",
+  bathinda: "bhatinda",
+  chandigarh: "tricity pgi",
+  delhi: "new ncr",
+  dharamshala: "dharamsala mcleodganj",
+  "fatehgarh sahib": "sirhind",
+  firozpur: "ferozepur ferozpur",
+  haridwar: "hardwar",
+  jalandhar: "jullundur jalandar",
+  katra: "vaishno devi",
+  malerkotla: "maler kotla",
+  mohali: "sas nagar",
+  nawanshahr: "nawanshahar sbs",
+  rupnagar: "ropar",
+  "sri muktsar sahib": "mukatsar",
+  "talwandi sabo": "damdama",
+};
+
+export const aliasesFor = (city: string) =>
+  Object.entries(aliases)
+    .filter(([name]) => city.toLowerCase().startsWith(name))
+    .map(([, a]) => a)
+    .join(" ");

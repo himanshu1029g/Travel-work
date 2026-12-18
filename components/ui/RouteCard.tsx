@@ -1,31 +1,59 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
-import type { RouteInfo } from "@/data/routes";
+import { ArrowUpRight, Plane } from "lucide-react";
+import { formatINR } from "@/lib/format";
+import type { RouteSummary } from "@/components/routes/summary";
 
-/** Route card shaped like a highway milestone: painted cap with destination, big km number. */
-export function RouteCard({ route, headingLevel = "h3" }: { route: RouteInfo; headingLevel?: "h2" | "h3" }) {
+/**
+ * A route as a small travel ticket: from → to on top, a perforated line, then km, time and the
+ * lowest one-way fare. `tone="sarson"` is the painted version for the one card that should stand out.
+ */
+export function RouteCard({
+  route: r,
+  tone = "light",
+  headingLevel = "h3",
+}: {
+  route: RouteSummary;
+  tone?: "light" | "sarson";
+  headingLevel?: "h2" | "h3";
+}) {
   const H = headingLevel;
+  const painted = tone === "sarson";
+  const muted = painted ? "text-asphalt/80" : "text-ink-muted";
   return (
     <Link
-      href={`/routes/${route.slug}/`}
-      className="group milestone flex h-full flex-col border border-paper-2 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
+      href={`/routes/${r.slug}/`}
+      className={`group flex h-full flex-col rounded-2xl border p-4 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] sm:p-5 ${
+        painted ? "border-sarson bg-sarson" : "border-paper-2 bg-milestone shadow-[var(--shadow-stone)]"
+      }`}
     >
-      <div className="bg-sarson px-6 pb-3 pt-7 text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-asphalt/75">From {route.from}</p>
-        <H className="signage mt-1 text-2xl font-extrabold leading-none text-asphalt">{route.to}</H>
+      <div className="flex items-start justify-between gap-3 pb-4">
+        <div className="min-w-0">
+          <p className={`flex items-center gap-1.5 text-sm font-semibold ${muted}`}>
+            {r.airport && <Plane className="size-4" aria-hidden="true" />}
+            {r.from} to
+          </p>
+          <H className="signage mt-1 text-[1.75rem] font-extrabold leading-none text-asphalt">{r.to}</H>
+        </div>
+        <ArrowUpRight
+          className="size-5 shrink-0 text-asphalt transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
       </div>
-      <div className="flex flex-1 flex-col items-center px-5 pb-5 pt-4 text-center">
-        <p className="signage text-5xl font-extrabold leading-none text-asphalt">
-          {route.distanceKm}
-          <span className="ml-1 text-xl text-ink-muted">km</span>
-        </p>
-        <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-ink-muted">
-          <Clock className="size-4" aria-hidden="true" /> {route.time}
-        </p>
-        <p className="mt-3 text-sm text-ink-muted">{route.summary}</p>
-        <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-bold text-sign">
-          {route.from} to {route.to} taxi
-          <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+      <div className={`mb-3 mt-auto border-t-2 border-dashed ${painted ? "border-asphalt/30" : "border-paper-2"}`} aria-hidden="true" />
+      <div className="flex items-end justify-between gap-3">
+        <span className={`text-sm leading-snug ${muted}`}>
+          <span className="block font-bold text-asphalt">{r.km} km</span>
+          {r.time}
+        </span>
+        <span className="text-right">
+          {r.fare !== null ? (
+            <>
+              <span className={`block text-xs leading-none ${muted}`}>One way from</span>
+              <span className="signage mt-1 block text-2xl font-extrabold leading-none tabular-nums text-asphalt">{formatINR(r.fare)}</span>
+            </>
+          ) : (
+            <span className="text-sm font-bold text-asphalt">Ask for fare</span>
+          )}
         </span>
       </div>
     </Link>

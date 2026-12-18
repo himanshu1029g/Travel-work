@@ -1,0 +1,191 @@
+/*
+ * Footer road scene. Everything moves with CSS transforms only, so it costs no layout work.
+ * The base styles are the parked scene (used for prefers-reduced-motion); all animations sit in
+ * the no-preference block at the bottom.
+ */
+.scene {
+  --taxi: 5.5rem;
+  --truck: 4rem;
+  --drive: 8s;
+  position: relative;
+  height: 5.75rem;
+  overflow: hidden;
+  pointer-events: none;
+  /* the browser skips painting and pauses the loop while the footer is off screen */
+  content-visibility: auto;
+}
+
+/* far background: low hills, poplars and a dhaba, repeated every 520px */
+.skyline {
+  position: absolute;
+  bottom: 2.75rem;
+  left: 0;
+  width: calc(100% + 520px);
+  height: 48px;
+}
+
+.road {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.75rem;
+  background: var(--color-asphalt-2);
+  border-block: 1px solid rgb(246 240 226 / 0.2);
+}
+
+.dashes {
+  position: absolute;
+  top: 1.05rem;
+  left: 0;
+  width: calc(100% + 52px);
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--color-sarson) 0 28px, transparent 28px 52px);
+  opacity: 0.7;
+}
+
+/* full-width carriers: translateX(100%) is exactly one scene width, whatever the screen size */
+.taxiLane,
+.truckLane {
+  position: absolute;
+  inset-inline: 0;
+}
+.taxiLane {
+  bottom: 0.25rem;
+  transform: translateX(8%);
+}
+.truckLane {
+  bottom: 1.8rem;
+  display: none;
+}
+
+.taxi {
+  position: relative;
+  width: var(--taxi);
+  aspect-ratio: 96 / 40;
+}
+.truck {
+  position: relative;
+  width: var(--truck);
+  aspect-ratio: 84 / 40;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+}
+.body > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.body > .beam {
+  left: 96%;
+}
+
+.speed {
+  display: none;
+}
+
+/* each wheel is its own element so it can spin without redrawing the car */
+.wheel {
+  position: absolute;
+  aspect-ratio: 1;
+}
+.taxi .wheel {
+  top: 60%;
+  width: 14.583%;
+}
+.truck .wheel {
+  top: 65%;
+  width: 14.286%;
+}
+
+@media (min-width: 640px) {
+  .scene {
+    --taxi: 7rem;
+    --truck: 5rem;
+    --drive: 11s;
+    height: 7rem;
+  }
+  .skyline {
+    bottom: 3.25rem;
+  }
+  .road {
+    height: 3.25rem;
+  }
+  .dashes {
+    top: 1.2rem;
+  }
+  .truckLane {
+    bottom: 2.15rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .scene {
+    --drive: 15s;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .truckLane,
+  .speed {
+    display: block;
+  }
+  .taxiLane,
+  .truckLane {
+    will-change: transform;
+  }
+  .taxiLane {
+    animation: drive var(--drive) linear -2s infinite;
+  }
+  /* the truck is slower, so the taxi overtakes it now and then */
+  .truckLane {
+    animation: drive calc(var(--drive) * 1.9) linear -7s infinite;
+  }
+  .skyline {
+    animation: scenery 40s linear infinite;
+  }
+  .dashes {
+    animation: lane 0.8s linear infinite;
+  }
+  .wheel {
+    animation: spin 0.6s linear infinite;
+  }
+  .body {
+    animation: bounce 0.38s ease-in-out infinite alternate;
+  }
+  .truck .body {
+    animation-duration: 0.55s;
+  }
+}
+
+/* starts far enough left that the headlight beam is hidden too */
+@keyframes drive {
+  from {
+    transform: translateX(-14rem);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes lane {
+  to {
+    transform: translateX(-52px);
+  }
+}
+@keyframes scenery {
+  to {
+    transform: translateX(-520px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bounce {
+  to {
+    transform: translateY(-1px);
+  }
+}

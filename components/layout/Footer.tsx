@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { fullAddress, legalNav, mainNav, site } from "@/data/site";
+import { fullAddress, legalNav, mainNav, site, whatsapp } from "@/data/site";
 import { getRoute, popularRouteSlugs } from "@/data/routes";
 import { telLink, waLink } from "@/lib/whatsapp";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { buttonClass } from "@/components/ui/Button";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { FooterRoad } from "./FooterRoad";
 
 const footerRoutes = popularRouteSlugs.map(getRoute).filter((r) => r !== undefined).slice(0, 8);
 
@@ -29,13 +30,14 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="on-dark relative overflow-hidden bg-asphalt text-paper">
-      <div aria-hidden="true" data-lane-scrub className="lane-dashes absolute inset-x-0 top-0" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 -top-40 size-[30rem] rounded-full bg-[radial-gradient(circle,rgb(244_180_0/0.1),transparent_65%)]"
       />
 
-      <Container className="relative grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.75fr_1.15fr_1.2fr] lg:gap-8 lg:py-14">
+      <FooterRoad />
+
+      <Container className="relative grid gap-10 pb-12 pt-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.75fr_1.15fr_1.2fr] lg:gap-8 lg:pb-14">
         <div>
           <Logo tone="dark" className="-ml-1" />
           <p className="mt-4 max-w-xs text-[0.95rem] text-on-dark-muted">
@@ -47,7 +49,7 @@ export function Footer() {
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <Link href="/book/" className={buttonClass("primary", "md", "min-h-11 px-4")}>
-              Book a Ride <ArrowRight className="size-4" aria-hidden="true" />
+              Book a ride <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             {site.social.facebook && (
               <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className={socialClass}>
@@ -67,7 +69,7 @@ export function Footer() {
         <nav aria-label="Footer">
           <ColumnTitle>Explore</ColumnTitle>
           <ul className="mt-3">
-            {[{ href: "/book/", label: "Book a Ride" }, ...mainNav].map((l) => (
+            {[{ href: "/book/", label: "Book a ride" }, ...mainNav].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkClass}>
                   {l.label}
@@ -115,7 +117,7 @@ export function Footer() {
                 className="flex min-h-9 items-center gap-3 transition-colors hover:text-paper"
               >
                 <WhatsAppIcon className="size-4 shrink-0 text-whatsapp" />
-                WhatsApp {site.phone.display}
+                WhatsApp {whatsapp.display}
               </a>
             </p>
             <p>
@@ -135,7 +137,7 @@ export function Footer() {
               &copy; {year} {site.name}, {site.address.city}. All rights reserved.
             </p>
             <p>
-              Designed &amp; Developed by{" "}
+              Designed &amp; developed by{" "}
               <a
                 href="https://github.com/himanshu1029g"
                 target="_blank"

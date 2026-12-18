@@ -23,8 +23,9 @@ export function HeroMotion({ children, className = "" }: { children: ReactNode; 
         tl.fromTo(q('[data-hero="eyebrow"]'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 })
           .fromTo(
             q(".hero-word"),
-            { yPercent: 110, rotate: 4 },
-            { yPercent: 0, rotate: 0, duration: 0.8, stagger: 0.055, ease: "power4.out" },
+            // y: 0 on both ends: GSAP reads the CSS pre-hide (translateY(110%)) as pixels and would keep it
+            { yPercent: 110, y: 0, rotate: 4 },
+            { yPercent: 0, y: 0, rotate: 0, duration: 0.8, stagger: 0.055, ease: "power4.out" },
             "-=0.25",
           )
           .fromTo(

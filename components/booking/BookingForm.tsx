@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Send } from "lucide-react";
-import { fleet } from "@/data/fleet";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { ArrowLeftRight, Check } from "lucide-react";
+import { getVehicle } from "@/data/fleet";
 import { buildBookingMessage, openWhatsApp, tripTypes, type TripType } from "@/lib/whatsapp";
-import { buttonClass } from "@/components/ui/Button";
-import { WhatsAppIcon } from "@/components/ui/Icons";
 import {
   DatePicker,
   Dropdown,
@@ -23,7 +21,10 @@ import {
   sanitizePhoneNumber,
   useToday,
 } from "./fields";
+import { BookingSummary } from "./BookingSummary";
+import { CarPicker } from "./CarPicker";
 import { TripTypeTabs } from "./TripTypeTabs";
+import { SUGGEST, estimateTrip, findRoute, perKmFor, sizesOf, vehicleText, type BookingRoute } from "./bookingData";
 
 type Values = {
   name: string;
@@ -33,7 +34,10 @@ type Values = {
   drop: string;
   date: string;
   time: string;
+  /** Vehicle id, SUGGEST, or "" */
   vehicle: string;
+  /** Seat size of the chosen vehicle */
+  seats: number;
   passengers: string;
   notes: string;
 };
@@ -49,34 +53,18 @@ const initial: Values = {
   date: "",
   time: "",
   vehicle: "",
+  seats: 0,
   passengers: "",
   notes: "",
 };
 
-/** Matches the <option value> used in the vehicle dropdown below. */
-function vehicleOptionValue(id?: string, seats?: string) {
-  const f = fleet.find((x) => x.id === id);
-  if (!f) return "";
-  if (!f.seatOptions) return f.label;
-  const s = f.seatOptions.find((n) => String(n) === seats) ?? f.seats;
-  return `${f.name} (${s} seats)`;
-}
-
-const passengerOptions = [...Array.from({ length: 11 }, (_, i) => String(i + 1)), "12+"];
-const vehicleOptions = [
-  ...fleet.flatMap((f) =>
-    f.seatOptions
-      ? f.seatOptions.map((seats) => ({
-          value: `${f.name} (${seats} seats)`,
-          label: `${f.name} (${seats} seats)`,
-        }))
-      : [{ value: f.label, label: f.label }],
-  ),
-  { value: "Not sure, please suggest", label: "Not sure, please suggest" },
-];
+const passengerOptions = [...Array.from({ length: 11 }, (_, i) => String(i + 1)), "12+"].map((option) => ({
+  value: option,
+  label: option,
+}));
 
 /** Full booking form (/book/). Nothing is stored; submit opens WhatsApp with the message ready. */
-export function BookingForm({ placeSuggestions }: { placeSuggestions: string[] }) {
+export function BookingForm({ placeSuggestions, routes }: { placeSuggestions: string[]; routes: BookingRoute[] }) {
   const [v, setV] = useState<Values>(initial);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
@@ -87,12 +75,12 @@ export function BookingForm({ placeSuggestions }: { placeSuggestions: string[] }
   useEffect(() => {
     const p = readPrefill(["vehicle", "seats", "trip", "from", "to", "notes", "date"]);
     if (Object.keys(p).length === 0) return;
-    const vehicle = vehicleOptionValue(p.vehicle, p.seats);
+    const car = getVehicle(p.vehicle);
     const trip = tripTypes.find((t) => t.value === p.trip)?.value;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
     setV((cur) => ({
       ...cur,
-      vehicle: vehicle || cur.vehicle,
+      ...(car && { vehicle: car.id, seats: sizesOf(car).find((n) => String(n) === p.seats) ?? car.seats }),
       tripType: trip ?? cur.tripType,
       pickup: p.from ?? cur.pickup,
       drop: p.to ?? cur.drop,
@@ -101,18 +89,19 @@ export function BookingForm({ placeSuggestions }: { placeSuggestions: string[] }
     }));
   }, []);
 
-  const set = <K extends keyof Values>(key: K, value: Values[K]) => {
-    setV((cur) => ({ ...cur, [key]: value }));
-    if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
+  function update(patch: Partial<Values>) {
+    setV((cur) => ({ ...cur, ...patch }));
+    setErrors((cur) => {
+      const next = { ...cur };
+      for (const key of Object.keys(patch) as (keyof Values)[]) delete next[key];
+      return next;
+    });
     setSent(false);
-  };
+  }
 
+  /** Keys are added in on-screen order: the first one gets the focus. */
   function validate(values: Values): Errors {
     const e: Errors = {};
-    if (!values.name.trim()) e.name = "Please enter your name.";
-    else if (!isValidPersonName(values.name)) e.name = "Use letters only for your name.";
-    if (!values.phone.trim()) e.phone = "Please enter your mobile number.";
-    else if (!normaliseIndianMobile(values.phone)) e.phone = "Enter a valid 10-digit Indian mobile number, e.g. 98765 43210.";
     if (!values.pickup.trim()) e.pickup = "Please enter the pickup location.";
     if (!values.drop.trim()) e.drop = "Please enter the drop location.";
     if (!values.date) e.date = "Please choose a travel date.";
@@ -120,10 +109,16 @@ export function BookingForm({ placeSuggestions }: { placeSuggestions: string[] }
     else if (today && values.date < today) e.date = "The date cannot be in the past.";
     if (!values.time) e.time = "Please choose a pickup time.";
     else if (!isValidTime(values.time)) e.time = "Enter a valid time in 24-hour format, e.g. 08:30.";
-    if (!values.vehicle) e.vehicle = "Please choose a vehicle.";
     if (!values.passengers) e.passengers = "Please choose the number of passengers.";
+    if (!values.vehicle) e.vehicle = "Please choose a vehicle.";
+    if (!values.name.trim()) e.name = "Please enter your name.";
+    else if (!isValidPersonName(values.name)) e.name = "Use letters only for your name.";
+    if (!values.phone.trim()) e.phone = "Please enter your mobile number.";
+    else if (!normaliseIndianMobile(values.phone)) e.phone = "Enter a valid 10-digit Indian mobile number, e.g. 98765 43210.";
     return e;
   }
+
+  const car = vehicleText(v.vehicle, v.seats);
 
   function onSubmit(ev: FormEvent) {
     ev.preventDefault();
@@ -131,148 +126,234 @@ export function BookingForm({ placeSuggestions }: { placeSuggestions: string[] }
     setErrors(e);
     const firstKey = Object.keys(e)[0];
     if (firstKey) {
-      formRef.current?.querySelector<HTMLElement>(`[name="${firstKey}"]`)?.focus();
+      const control = formRef.current?.querySelector<HTMLElement>(`[name="${firstKey}"]`);
+      control?.focus({ preventScroll: true });
+      // Centred, so neither the sticky header nor the phone action bar covers the field.
+      control?.scrollIntoView({ block: "center" });
       return;
     }
     const phone = normaliseIndianMobile(v.phone) ?? v.phone;
     openWhatsApp(
       buildBookingMessage({
-        ...v,
+        name: v.name,
         phone: `+91 ${phone.slice(0, 5)} ${phone.slice(5)}`,
         tripType: v.tripType,
+        pickup: v.pickup,
+        drop: v.drop,
+        date: v.date,
+        time: v.time,
+        vehicle: car,
+        passengers: v.passengers,
+        notes: v.notes,
       }),
     );
     setSent(true);
   }
 
-  const errorCount = Object.values(errors).filter(Boolean).length;
+  const route = useMemo(() => findRoute(routes, v.pickup, v.drop), [routes, v.pickup, v.drop]);
+  const hasCar = v.vehicle !== "" && v.vehicle !== SUGGEST;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6" aria-describedby="booking-note">
-      {errorCount > 0 && (
-        <p role="alert" className="rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm font-semibold text-danger">
-          Please fix {errorCount === 1 ? "1 field" : `${errorCount} fields`} below.
-        </p>
-      )}
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      aria-label="Book a ride"
+      aria-describedby="booking-note"
+      // Right padding on small laptops keeps the summary clear of the floating call buttons.
+      className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:pr-12 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-6 min-[85rem]:pr-0"
+    >
+      <div className="min-w-0 rounded-3xl border border-paper-2 bg-milestone p-5 shadow-[var(--shadow-lift)] sm:p-6">
+        <Group
+          id="trip"
+          step={1}
+          title="Your trip"
+          done={!!v.pickup.trim() && !!v.drop.trim()}
+          action={
+            <TripTypeTabs name="tripType" value={v.tripType} onChange={(tripType) => update({ tripType })} variant="pill" />
+          }
+        >
+          <div className="grid gap-x-2 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            <Field id="pickup" label="Pickup location" error={errors.pickup}>
+              <PlaceAutocomplete
+                id="pickup"
+                value={v.pickup}
+                suggestions={placeSuggestions}
+                error={errors.pickup}
+                placeholder="e.g. Model Town, Ludhiana"
+                onChange={(pickup) => update({ pickup })}
+              />
+            </Field>
+            <button
+              type="button"
+              onClick={() => update({ pickup: v.drop, drop: v.pickup })}
+              aria-label="Swap pickup and drop"
+              className="-my-1 grid size-11 place-items-center justify-self-center rounded-full border border-paper-2 bg-paper text-asphalt transition-colors duration-150 hover:bg-sarson-soft sm:my-0 sm:mt-7"
+            >
+              <ArrowLeftRight className="size-4 rotate-90 sm:rotate-0" aria-hidden="true" />
+            </button>
+            <Field id="drop" label="Drop location" error={errors.drop}>
+              <PlaceAutocomplete
+                id="drop"
+                value={v.drop}
+                suggestions={placeSuggestions}
+                error={errors.drop}
+                placeholder={v.tripType === "airport" ? "e.g. Chandigarh Airport" : "e.g. Chandigarh"}
+                onChange={(drop) => update({ drop })}
+              />
+            </Field>
+          </div>
+        </Group>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="name" label="Full name" error={errors.name}>
-          <input
-            {...fieldAria("name", errors.name)}
-            type="text"
-            autoComplete="name"
-            className={inputClass}
-            value={v.name}
-            maxLength={80}
-            onChange={(e) => set("name", sanitizePersonName(e.target.value))}
-          />
-        </Field>
-        <Field id="phone" label="Mobile number" error={errors.phone} hint="10-digit mobile, we may call to confirm.">
-          <input
-            {...fieldAria("phone", errors.phone, "hint")}
-            type="tel"
-            inputMode="numeric"
-            autoComplete="tel"
-            placeholder="98765 43210"
-            className={inputClass}
-            value={v.phone}
-            onChange={(e) => set("phone", sanitizePhoneNumber(e.target.value))}
-          />
-        </Field>
-      </div>
+        <Group
+          id="when"
+          step={2}
+          title="Date, time and people"
+          done={isValidISODate(v.date) && isValidTime(v.time) && !!v.passengers}
+        >
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Field id="date" label="Travel date" error={errors.date}>
+              <DatePicker
+                id="date"
+                value={v.date}
+                min={today || undefined}
+                error={errors.date}
+                onChange={(date) => update({ date })}
+              />
+            </Field>
+            <Field id="time" label="Pickup time" error={errors.time} hint="24-hour time, e.g. 08:30">
+              <TimePicker id="time" value={v.time} error={errors.time} hint="hint" onChange={(time) => update({ time })} />
+            </Field>
+            <Field id="passengers" label="Passengers" error={errors.passengers}>
+              <Dropdown
+                id="passengers"
+                value={v.passengers}
+                options={passengerOptions}
+                placeholder="How many?"
+                error={errors.passengers}
+                onChange={(passengers) => update({ passengers })}
+              />
+            </Field>
+          </div>
+        </Group>
 
-      <TripTypeTabs name="tripType" value={v.tripType} onChange={(t) => set("tripType", t)} />
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="pickup" label="Pickup location" error={errors.pickup}>
-          <PlaceAutocomplete
-            id="pickup"
-            value={v.pickup}
-            suggestions={placeSuggestions}
-            error={errors.pickup}
-            placeholder="e.g. Model Town, Ludhiana"
-            onChange={(value) => set("pickup", value)}
-          />
-        </Field>
-        <Field id="drop" label="Drop location" error={errors.drop}>
-          <PlaceAutocomplete
-            id="drop"
-            value={v.drop}
-            suggestions={placeSuggestions}
-            error={errors.drop}
-            placeholder={v.tripType === "airport" ? "e.g. Chandigarh Airport" : "e.g. Chandigarh"}
-            onChange={(value) => set("drop", value)}
-          />
-        </Field>
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="date" label="Travel date" error={errors.date}>
-          <DatePicker
-            id="date"
-            value={v.date}
-            min={today || undefined}
-            error={errors.date}
-            onChange={(value) => set("date", value)}
-          />
-        </Field>
-        <Field id="time" label="Pickup time" error={errors.time} hint="Use 24-hour time, such as 08:30, or choose a suggestion.">
-          <TimePicker
-            id="time"
-            value={v.time}
-            error={errors.time}
-            hint="hint"
-            onChange={(value) => set("time", value)}
-          />
-        </Field>
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="vehicle" label="Vehicle" error={errors.vehicle}>
-          <Dropdown
-            id="vehicle"
+        <Group id="car" step={3} title="Choose your car" done={!!v.vehicle}>
+          <CarPicker
             value={v.vehicle}
-            options={vehicleOptions}
-            placeholder="Choose a vehicle"
+            seats={v.seats}
+            passengers={v.passengers}
+            route={route}
+            trip={v.tripType}
             error={errors.vehicle}
-            onChange={(value) => set("vehicle", value)}
+            onChange={(vehicle, seats) => update({ vehicle, seats })}
           />
-        </Field>
-        <Field id="passengers" label="Passengers" error={errors.passengers}>
-          <Dropdown
-            id="passengers"
-            value={v.passengers}
-            options={passengerOptions.map((option) => ({ value: option, label: option }))}
-            placeholder="How many people?"
-            error={errors.passengers}
-            onChange={(value) => set("passengers", value)}
-          />
-        </Field>
+        </Group>
+
+        <Group
+          id="you"
+          step={4}
+          title="Your details"
+          done={isValidPersonName(v.name) && !!normaliseIndianMobile(v.phone)}
+        >
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field id="name" label="Full name" error={errors.name}>
+              <input
+                {...fieldAria("name", errors.name)}
+                type="text"
+                autoComplete="name"
+                className={inputClass}
+                value={v.name}
+                maxLength={80}
+                onChange={(e) => update({ name: sanitizePersonName(e.target.value) })}
+              />
+            </Field>
+            <Field id="phone" label="Mobile number" error={errors.phone} hint="10-digit number. We may call to confirm.">
+              <input
+                {...fieldAria("phone", errors.phone, "hint")}
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel"
+                placeholder="98765 43210"
+                className={inputClass}
+                value={v.phone}
+                onChange={(e) => update({ phone: sanitizePhoneNumber(e.target.value) })}
+              />
+            </Field>
+            <Field
+              id="notes"
+              label="Notes"
+              optional
+              hint="Flight number, luggage, stops on the way, child seat…"
+              className="sm:col-span-2"
+            >
+              <textarea
+                {...fieldAria("notes", undefined, "hint")}
+                rows={2}
+                className={`${inputClass} resize-y`}
+                value={v.notes}
+                onChange={(e) => update({ notes: e.target.value })}
+              />
+            </Field>
+          </div>
+        </Group>
       </div>
 
-      <Field id="notes" label="Notes" optional hint="Flight number, luggage, stops on the way, child seat…">
-        <textarea
-          {...fieldAria("notes", undefined, "hint")}
-          rows={3}
-          className={`${inputClass} min-h-24 resize-y`}
-          value={v.notes}
-          onChange={(e) => set("notes", e.target.value)}
-        />
-      </Field>
-
-      <div>
-        <button type="submit" className={buttonClass("whatsapp", "lg", "w-full sm:w-auto")}>
-          <WhatsAppIcon className="size-5" />
-          Send booking on WhatsApp
-          <Send className="size-4" aria-hidden="true" />
-        </button>
-        <p id="booking-note" className="mt-3 text-sm text-ink-muted">
-          WhatsApp will open with your message ready. Just tap Send.
-        </p>
-        <p role="status" aria-live="polite" className="mt-2 text-sm font-semibold text-sign">
-          {sent ? "WhatsApp opened with your message ready. Tap Send there to complete the booking." : ""}
-        </p>
-      </div>
+      <BookingSummary
+        trip={v.tripType}
+        pickup={v.pickup}
+        drop={v.drop}
+        date={v.date}
+        time={v.time}
+        car={car}
+        passengers={v.passengers}
+        route={route}
+        estimate={hasCar ? estimateTrip(route, v.vehicle, v.seats, v.tripType) : undefined}
+        perKm={hasCar ? perKmFor(v.vehicle, v.seats) : undefined}
+        errorCount={Object.keys(errors).length}
+        sent={sent}
+      />
     </form>
+  );
+}
+
+/** Numbered group of fields; the number turns into a tick once its required fields are filled. */
+function Group({
+  id,
+  step,
+  title,
+  done,
+  action,
+  children,
+}: {
+  id: string;
+  step: number;
+  title: string;
+  done: boolean;
+  action?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      aria-labelledby={`booking-${id}`}
+      className="border-t border-paper-2 py-5 first:border-t-0 first:pt-0 last:pb-0"
+    >
+      <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className={`grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold transition-colors duration-200 ${
+              done ? "bg-sign text-milestone" : "bg-sarson text-asphalt"
+            }`}
+          >
+            {done ? <Check className="size-4" strokeWidth={3} /> : step}
+          </span>
+          <h2 id={`booking-${id}`} className="text-2xl font-extrabold leading-none">
+            {title}
+          </h2>
+        </div>
+        {action}
+      </div>
+      {children}
+    </section>
   );
 }

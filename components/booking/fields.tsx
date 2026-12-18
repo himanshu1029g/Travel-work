@@ -206,7 +206,7 @@ export function Dropdown({
             type="button"
             role="option"
             aria-selected={value === option.value}
-            className="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-paper focus-visible:bg-paper"
+            className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-paper focus-visible:bg-paper"
             onClick={() => {
               onChange(option.value);
               setOpen(false);
@@ -335,7 +335,7 @@ export function DatePicker({
             id={`${id}-calendar`}
             role="dialog"
             aria-label="Choose travel date"
-            className="fixed z-[1000] max-h-[calc(100dvh-1rem)] w-[min(20rem,calc(100vw-1rem))] overflow-y-auto rounded-2xl border border-paper-2 bg-milestone p-4 shadow-[var(--shadow-lift)]"
+            className="fixed z-[1000] max-h-[calc(100dvh-1rem)] w-[min(22rem,calc(100vw-1rem))] overflow-y-auto rounded-2xl border border-paper-2 bg-milestone p-4 shadow-[var(--shadow-lift)]"
             style={{ top: calendarPosition.top, left: calendarPosition.left }}
           >
             <div className="mb-3 flex items-center justify-between">
@@ -343,7 +343,7 @@ export function DatePicker({
                 type="button"
                 aria-label="Previous month"
                 onClick={() => setMonth((current) => new Date(current.getFullYear(), current.getMonth() - 1, 1))}
-                className="grid size-10 place-items-center rounded-lg hover:bg-paper"
+                className="grid size-11 place-items-center rounded-lg hover:bg-paper"
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
@@ -354,7 +354,7 @@ export function DatePicker({
                 type="button"
                 aria-label="Next month"
                 onClick={() => setMonth((current) => new Date(current.getFullYear(), current.getMonth() + 1, 1))}
-                className="grid size-10 place-items-center rounded-lg hover:bg-paper"
+                className="grid size-11 place-items-center rounded-lg hover:bg-paper"
               >
                 <ChevronRight className="size-5" aria-hidden="true" />
               </button>
@@ -364,7 +364,7 @@ export function DatePicker({
                 <span key={day} className="py-1">{day}</span>
               ))}
             </div>
-            <div className="grid grid-cols-7 gap-1" role="grid" aria-label="Days">
+            <div className="grid grid-cols-7 gap-0.5" role="grid" aria-label="Days">
               {Array.from({ length: firstWeekday }, (_, index) => (
                 <span key={`empty-${index}`} aria-hidden="true" />
               ))}
@@ -386,7 +386,7 @@ export function DatePicker({
                       setOpen(false);
                       triggerRef.current?.focus();
                     }}
-                    className={`grid size-9 place-items-center rounded-full text-sm font-medium disabled:cursor-not-allowed disabled:opacity-30 ${
+                    className={`grid h-11 w-full place-items-center rounded-full text-sm font-medium disabled:cursor-not-allowed disabled:opacity-30 ${
                       value === dateValue ? "bg-sarson text-asphalt" : "hover:bg-paper"
                     }`}
                   >
@@ -463,7 +463,7 @@ export function TimePicker({
           aria-expanded={open}
           aria-controls={`${id}-times`}
           onClick={() => setOpen((current) => !current)}
-          className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-sign hover:bg-paper"
+          className="absolute right-0.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-sign hover:bg-paper"
         >
           <Clock3 className="size-5" aria-hidden="true" />
         </button>
@@ -485,7 +485,9 @@ export function TimePicker({
               onChange(option);
               setOpen(false);
             }}
-            className="min-h-10 rounded-lg px-2 text-sm hover:bg-paper focus-visible:bg-paper"
+            className={`min-h-11 rounded-lg px-2 text-sm ${
+              value === option ? "bg-sarson font-semibold text-asphalt" : "hover:bg-paper focus-visible:bg-paper"
+            }`}
           >
             {formatTime(option)}
           </button>
@@ -584,7 +586,7 @@ export function PlaceAutocomplete({
             aria-selected={active === index}
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => choose(place)}
-            className={`min-h-10 w-full rounded-lg px-3 py-2 text-left text-sm ${
+            className={`min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm ${
               active === index ? "bg-paper" : "hover:bg-paper"
             }`}
           >

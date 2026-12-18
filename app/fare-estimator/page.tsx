@@ -17,11 +17,13 @@ export const metadata = pageMetadata({
   path: "/fare-estimator/",
 });
 
-const estimatorRoutes: EstimatorRoute[] = routes.map(({ slug, from, to, distanceKm, fareType, fares }) => ({
+const estimatorRoutes: EstimatorRoute[] = routes.map(({ slug, from, to, hub, distanceKm, time, fareType, fares }) => ({
   slug,
   from,
   to,
+  hub,
   distanceKm,
+  time,
   fareType,
   fares,
 }));
@@ -49,15 +51,19 @@ export default function FareEstimatorPage() {
   return (
     <>
       <PageHeader
-        crumbs={[{ name: "Fare Estimator", path: "/fare-estimator/" }]}
+        crumbs={[{ name: "Fare estimator", path: "/fare-estimator/" }]}
         eyebrow="Clear fares"
         title="Fare estimator"
-        intro="Pick a route and a car to see the fare instantly. Popular routes have a fixed one-way fare; everything else uses the car's per-km rate."
+        intro="Search your route and pick a car to see the fare instantly. Popular routes have a fixed one-way fare; everything else uses the car's per-km rate."
       />
 
       <section aria-label="Fare calculator" className="pb-14 sm:pb-20">
         <Container className="relative z-10 -mt-8">
-          <FareEstimator routes={estimatorRoutes} defaultRoute={popularRouteSlugs[0] ?? routes[0].slug} />
+          <FareEstimator
+            routes={estimatorRoutes}
+            popular={popularRouteSlugs}
+            defaultRoute={popularRouteSlugs[0] ?? routes[0].slug}
+          />
         </Container>
       </section>
 
@@ -101,7 +107,7 @@ export default function FareEstimatorPage() {
                         </th>
                         <td className="px-4 py-3 text-right font-bold tabular-nums">{formatINR(row.perKm)}/km</td>
                         <td className="px-4 py-3 text-right tabular-nums text-ink-muted">
-                          {row.minFare !== null ? formatINR(row.minFare) : "On request"}
+                          {row.minFare !== null ? formatINR(row.minFare) : "By distance"}
                         </td>
                         <td className="px-5 py-3 text-right tabular-nums text-ink-muted">{formatINR(row.waitPerMin)}/min</td>
                       </tr>

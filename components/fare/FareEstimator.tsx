@@ -25,8 +25,9 @@ import { formatINR } from "@/lib/format";
 import { openWhatsApp } from "@/lib/whatsapp";
 import { buttonClass } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { Dropdown, Field, inputClass, readPrefill } from "@/components/booking/fields";
+import { Field, inputClass, readPrefill } from "@/components/booking/fields";
 import { PillToggle, type PillOption } from "./PillToggle";
+import { RoutePicker } from "./RoutePicker";
 import { VehiclePicker, shortVehicleName } from "./VehiclePicker";
 
 const CUSTOM = "custom";
@@ -42,7 +43,7 @@ const journeyOptions: PillOption<"one-way" | "round-trip">[] = [
 ];
 
 /** Only the route fields the estimator needs, so the full route copy is not sent to the browser. */
-export type EstimatorRoute = Pick<RouteInfo, "slug" | "from" | "to" | "distanceKm" | "fareType" | "fares">;
+export type EstimatorRoute = Pick<RouteInfo, "slug" | "from" | "to" | "hub" | "distanceKm" | "time" | "fareType" | "fares">;
 
 /** Up to `n` other vehicles closest to the chosen one in the estimator order (for the comparison list). */
 function neighbours(selected: VehicleId, n: number) {
@@ -56,7 +57,16 @@ function neighbours(selected: VehicleId, n: number) {
     .map((x) => x.id);
 }
 
-export function FareEstimator({ routes, defaultRoute }: { routes: EstimatorRoute[]; defaultRoute: string }) {
+export function FareEstimator({
+  routes,
+  popular,
+  defaultRoute,
+}: {
+  routes: EstimatorRoute[];
+  /** Slugs listed first in the route search */
+  popular: string[];
+  defaultRoute: string;
+}) {
   const uid = useId().replace(/:/g, "");
   const [tripType, setTripType] = useState<FareTripType>("outstation");
   const [routeSlug, setRouteSlug] = useState<string>(defaultRoute);
@@ -109,6 +119,23 @@ export function FareEstimator({ routes, defaultRoute }: { routes: EstimatorRoute
     total: estimateFare(id, kmNumber, { roundTrip, routeFare: route?.fares[id] }).total,
   }));
 
+  function pickRoute(r: EstimatorRoute) {
+    setTripType(r.fareType);
+    setRouteSlug(r.slug);
+  }
+
+  function enterOwnDistance() {
+    setRouteSlug(CUSTOM);
+    // the km field is on the page by the next frame
+    requestAnimationFrame(() => {
+      const km = document.getElementById(`${uid}-km`);
+      if (km instanceof HTMLInputElement) {
+        km.focus();
+        km.select();
+      }
+    });
+  }
+
   function sendQuote() {
     if (kmError) return;
     const msg = [
@@ -136,37 +163,18 @@ export function FareEstimator({ routes, defaultRoute }: { routes: EstimatorRoute
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_25rem]">
         {/* ---------------- Inputs ---------------- */}
         <div className="rounded-3xl border border-paper-2 bg-milestone p-5 shadow-[var(--shadow-lift)] sm:p-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sign">Step 1 · Your trip</p>
-              <h2 className="mt-0.5 text-2xl font-extrabold leading-tight">Plan the ride</h2>
-            </div>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-sign">Step 1 · Your trip</p>
+          <h2 className="mt-0.5 text-2xl font-extrabold leading-tight">Plan the ride</h2>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <PillToggle
               legend="Trip type"
+              showLegend
               name={`${uid}-trip`}
               options={tripOptions}
               value={tripType}
               onChange={setTripType}
-              className="sm:w-72"
             />
-          </div>
-
-          <div className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,15rem)]">
-            <Field id={`${uid}-route`} label="Route">
-              <Dropdown
-                id={`${uid}-route`}
-                value={effectiveSlug}
-                options={[
-                  ...routeOptions.map((r) => ({
-                    value: r.slug,
-                    label: `${r.from} → ${r.to} (${r.distanceKm} km)`,
-                  })),
-                  { value: CUSTOM, label: "Other route: enter km myself" },
-                ]}
-                placeholder="Choose a route"
-                onChange={setRouteSlug}
-              />
-            </Field>
             <PillToggle
               legend="Journey"
               showLegend
@@ -176,6 +184,25 @@ export function FareEstimator({ routes, defaultRoute }: { routes: EstimatorRoute
               onChange={setJourney}
             />
           </div>
+
+          <Field id={`${uid}-route`} label="Route" className="mt-4">
+            <RoutePicker
+              id={`${uid}-route`}
+              routes={routes}
+              popular={popular}
+              tripType={tripType}
+              selected={route}
+              vehicle={vehicle}
+              onPick={pickRoute}
+              onCustom={enterOwnDistance}
+            />
+          </Field>
+          {/* long route names cut off the distance in the field on phones */}
+          {route && (
+            <p className="mt-1.5 text-sm tabular-nums text-ink-muted sm:hidden">
+              {route.distanceKm} km one way, {route.time}
+            </p>
+          )}
 
           {!route && (
             <Field

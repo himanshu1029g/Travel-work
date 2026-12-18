@@ -1,5 +1,5 @@
 {
-  "note": "Illustrations shown; the actual model and colour may vary. Per-km prices are one-way rates. Tempo Traveller comes in 12, 16 and 20 seats and Urbania in 12 and 17 seats; larger sizes on request.",
+  "note": "Photos show the model; the actual car and colour may vary. Per-km prices are one-way rates. The Tempo Traveller comes in 12-, 16- and 20-seat sizes and the Urbania in 12- and 17-seat sizes; larger sizes on request.",
   "vehicles": [
     {
       "id": "hatchback",
@@ -10,9 +10,16 @@
       "luggage": "2 small bags",
       "ac": true,
       "bestFor": "Short intercity hops like Jalandhar or Chandigarh, solo or couple trips",
-      "description": "Swift, WagonR or similar. Light on your pocket for shorter one-way trips with light luggage.",
-      "image": "/images/fleet/hatchback.svg",
-      "imageAlt": "Illustration of a compact hatchback taxi"
+      "description": "Swift, WagonR or similar. Light on the pocket for shorter one-way trips with light luggage.",
+      "image": "/images/fleet/hatchback.webp",
+      "imageAlt": "White Maruti Suzuki WagonR hatchback, front three-quarter view",
+      "imageCredit": {
+        "author": "Riding Hub",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:2020_Maruti_Suzuki_Wagon_R_VXi_(O)_(India)_front_view.png",
+        "changes": "Cropped and resized"
+      }
     },
     {
       "id": "sedan",
@@ -25,8 +32,15 @@
       "fuel": "Petrol / CNG",
       "bestFor": "Airport transfers, Chandigarh and Delhi trips, business travel",
       "description": "Swift Dzire, Hyundai Aura or similar. A proper boot for suitcases and a smooth ride on the highway.",
-      "image": "/images/fleet/sedan.svg",
-      "imageAlt": "Illustration of a sedan taxi"
+      "image": "/images/fleet/sedan.webp",
+      "imageAlt": "Silver Maruti Suzuki Dzire sedan, front three-quarter view",
+      "imageCredit": {
+        "author": "Biswarup Ganguly",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT_-_Subcompact_Car_-_Kolkata_2018-01-17_7574.JPG",
+        "changes": "Cropped and resized; number plate blurred; delivery ribbons and windscreen notices removed"
+      }
     },
     {
       "id": "ertiga",
@@ -39,8 +53,15 @@
       "fuel": "Petrol / CNG",
       "bestFor": "Families of 5 to 6, weddings, gurdwara visits",
       "description": "Three rows with AC vents for the back seats. The usual pick for a family day trip.",
-      "image": "/images/fleet/ertiga.svg",
-      "imageAlt": "Illustration of a Maruti Ertiga multi-utility vehicle"
+      "image": "/images/fleet/ertiga.webp",
+      "imageAlt": "White Maruti Suzuki Ertiga, front three-quarter view",
+      "imageCredit": {
+        "author": "Ramakrishna Mission Vidyapith",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:2022_Maruti_Suzuki_Ertiga_LXi.jpg",
+        "changes": "Cropped and resized; sponsor banner on the bonnet removed"
+      }
     },
     {
       "id": "kia-carens",
@@ -52,9 +73,16 @@
       "ac": true,
       "fuel": "Diesel",
       "bestFor": "Long family drives that need a little more comfort",
-      "description": "Newer MUV with captain-style middle seats and a quiet cabin for longer highway hours.",
-      "image": "/images/fleet/kia-carens.svg",
-      "imageAlt": "Illustration of a Kia Carens multi-utility vehicle"
+      "description": "A newer MUV with captain-style middle seats and a quiet cabin for longer highway hours.",
+      "image": "/images/fleet/kia-carens.webp",
+      "imageAlt": "Silver Kia Carens parked by a lake, front three-quarter view",
+      "imageCredit": {
+        "author": "Kannada DriveSpark",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:2022_Kia_Carens_1.4_Luxury_Plus_(India)_front_view_02.jpg",
+        "changes": "Cropped and resized; number plate blurred"
+      }
     },
     {
       "id": "innova-crysta",
@@ -68,8 +96,15 @@
       "fuel": "Diesel",
       "bestFor": "Hill trips, VIP guests, Delhi airport runs with lots of luggage",
       "description": "The highway favourite of Punjab. Roomy, strong on hills and comfortable for a full day on the road.",
-      "image": "/images/fleet/innova-crysta.svg",
-      "imageAlt": "Illustration of a Toyota Innova Crysta"
+      "image": "/images/fleet/innova-crysta.webp",
+      "imageAlt": "White Toyota Innova Crysta, front three-quarter view",
+      "imageCredit": {
+        "author": "Premnath Kudva",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta_2.4_Z_front_right.jpg",
+        "changes": "Cropped and resized; number plate blurred"
+      }
     },
     {
       "id": "innova-hycross",
@@ -82,8 +117,15 @@
       "fuel": "Petrol hybrid",
       "bestFor": "Business guests, weddings and long trips where a quiet, smooth ride matters",
       "description": "The newest Innova, with a hybrid engine, a very quiet cabin and plenty of room for seven and their bags.",
-      "image": "",
-      "imageAlt": "Toyota Innova Hycross"
+      "image": "/images/fleet/innova-hycross.webp",
+      "imageAlt": "White Toyota Innova Hycross hybrid, front three-quarter view",
+      "imageCredit": {
+        "author": "Ethan Llamas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Toyota_Zenix_MAGH10_2.0_Q_HEV_Platinum_White_Pearl_Mica_03.jpg",
+        "changes": "Cropped and resized; windscreen sticker blurred. Photographed abroad, where this car is sold as the Innova Zenix"
+      }
     },
     {
       "id": "tempo-traveller",
@@ -92,12 +134,19 @@
       "category": "Group travel",
       "seats": 12,
       "seatOptions": [12, 16, 20],
-      "luggage": "Roof carrier + rear space",
+      "luggage": "Roof carrier and rear space",
       "ac": true,
       "bestFor": "Group tours, baraat and wedding guests, pilgrimages",
-      "description": "AC with push-back seats and plenty of space for the whole group. Comes in 12, 16 and 20 seat sizes.",
-      "image": "/images/fleet/tempo-traveller.svg",
-      "imageAlt": "Illustration of a Tempo Traveller van"
+      "description": "AC with push-back seats and plenty of space for the whole group. Comes in 12-, 16- and 20-seat sizes.",
+      "image": "/images/fleet/tempo-traveller.webp",
+      "imageAlt": "White Force Tempo Traveller van parked under trees",
+      "imageCredit": {
+        "author": "वंपायर and Mr.choppers",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Force_Traveller_Luxury.jpg",
+        "changes": "Cropped and resized; number plates blurred; colours toned down"
+      }
     },
     {
       "id": "urbania",
@@ -109,7 +158,7 @@
       "luggage": "Large rear luggage bay",
       "ac": true,
       "bestFor": "Corporate groups, premium family tours, long multi-day trips",
-      "description": "The newer, quieter, more premium van with individual AC vents. Available in 12 and 17 seat sizes.",
+      "description": "The newer, quieter, more premium van with individual AC vents. Available in 12- and 17-seat sizes.",
       "image": "/images/fleet/urbania.svg",
       "imageAlt": "Illustration of a Force Urbania van"
     }

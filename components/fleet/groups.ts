@@ -10,8 +10,8 @@ export const fleetGroups = [
   },
   {
     id: "family",
-    label: "MUV & SUV",
-    tip: "Families and small groups. Pick an Innova when the bags are many or the road goes into the hills.",
+    label: "MUVs & SUVs",
+    tip: "Families and small groups. Pick an Innova when there are many bags or the road goes into the hills.",
     fits: (v: Vehicle) => v.seats > 4 && v.seats <= 8,
   },
   {

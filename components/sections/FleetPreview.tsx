@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { fleet } from "@/data/fleet";
 import { rates } from "@/data/fares";
 import { formatINR } from "@/lib/format";
@@ -25,8 +26,8 @@ const cars: ShowcaseCar[] = fleet.map((v) => {
 });
 
 /**
- * Home "screen" 03: a vehicle picker. Tabs on the left (a swipe row on phones), a large
- * "stage" card on the right with the selected car, its specs and per-km rate.
+ * Home "screen" 03: a vehicle picker. A list on the left (a swipe row on phones) and a large
+ * photo "stage" on the right that follows the car you point at.
  */
 export function FleetPreview() {
   return (
@@ -41,6 +42,11 @@ export function FleetPreview() {
           link={{ href: "/fleet/", label: `See all ${fleet.length} vehicles` }}
         />
         <FleetShowcase cars={cars} initialId="sedan" />
+        <p className="mt-3 text-xs text-ink-muted">
+          <Link href="/fleet/#photo-credits" className="underline underline-offset-2 hover:text-asphalt">
+            Photo credits
+          </Link>
+        </p>
       </Container>
     </section>
   );

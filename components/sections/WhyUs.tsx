@@ -33,13 +33,13 @@ export function WhyUs() {
         />
 
         <ol
-          className="rail mt-8 sm:grid sm:grid-cols-2 sm:gap-px sm:overflow-hidden sm:rounded-3xl sm:border sm:border-asphalt-2 sm:bg-asphalt-2 lg:grid-cols-3"
+          className="rail mt-5 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-px sm:overflow-hidden sm:rounded-3xl sm:border sm:border-asphalt-2 sm:bg-asphalt-2 lg:grid-cols-3"
           aria-label={`Reasons to choose ${site.name}`}
         >
           {whyUs.map((w, i) => (
             <li
               key={w.title}
-              className="reveal group relative rounded-3xl border border-asphalt-2 bg-asphalt p-6 transition-colors duration-300 hover:bg-[#1d2026] sm:rounded-none sm:border-0"
+              className="reveal group relative rounded-3xl border border-asphalt-2 bg-asphalt p-5 transition-colors duration-300 hover:bg-[#1d2026] sm:rounded-none sm:border-0 sm:p-6"
             >
               <div className="flex items-center justify-between">
                 <span className="grid size-11 place-items-center rounded-2xl bg-sarson text-asphalt transition-transform duration-300 group-hover:-rotate-6">
@@ -54,7 +54,7 @@ export function WhyUs() {
               {/* lane dash that extends on hover */}
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-6 h-1 w-8 rounded-full bg-sarson/70 transition-[width] duration-300 group-hover:w-20"
+                className="absolute bottom-0 left-5 h-1 sm:left-6 w-8 rounded-full bg-sarson/70 transition-[width] duration-300 group-hover:w-20"
               />
             </li>
           ))}

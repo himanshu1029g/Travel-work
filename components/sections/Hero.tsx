@@ -42,25 +42,25 @@ export function Hero() {
   return (
     <>
       <ScrollFilm chapters={filmChapters}>
-        <HeroMotion>
+        <HeroMotion className="max-sm:min-h-[max(34rem,calc(100svh-4rem))] max-sm:pt-[clamp(1rem,calc((100svh-40rem)*0.3),5rem)] max-lg:[@media(max-height:30rem)]:min-h-[34rem] max-lg:[@media(max-height:30rem)]:pt-3">
           <p
             data-hero="eyebrow"
             lang="pa"
-            className="signage inline-flex items-center gap-2 rounded-full bg-sarson px-4 py-1.5 text-base font-bold text-asphalt [text-transform:none]"
+            className="signage inline-flex items-center gap-2 rounded-full bg-sarson px-3.5 py-1 text-sm font-bold text-asphalt [text-transform:none] sm:px-4 sm:py-1.5 sm:text-base max-lg:[@media(max-height:30rem)]:py-1 max-lg:[@media(max-height:30rem)]:text-sm"
           >
             {site.taglinePa}
           </p>
-          <h1 id="hero-title" className="mt-5 text-[2.5rem] font-extrabold leading-[1.02] text-paper sm:text-6xl lg:text-[4.25rem]">
+          <h1 id="hero-title" className="mt-3 text-[clamp(2rem,10vw,2.5rem)] font-extrabold leading-[1.02] text-paper sm:mt-5 sm:text-6xl lg:text-[4.25rem] max-lg:[@media(max-height:30rem)]:mt-2 max-lg:[@media(max-height:30rem)]:text-[1.75rem]">
             <Words text="Outstation & airport taxi from Ludhiana that" />{" "}
             <span className="relative whitespace-nowrap text-sarson">
               <Words text="shows up on time." />
             </span>
           </h1>
-          <p data-hero="fade" className="mt-6 max-w-xl text-lg text-paper/85 sm:text-xl">
+          <p data-hero="fade" className="mt-3 max-w-xl text-base text-paper/85 sm:mt-6 sm:text-xl max-lg:[@media(max-height:30rem)]:mt-2 max-lg:[@media(max-height:30rem)]:max-w-none max-lg:[@media(max-height:30rem)]:text-[0.95rem] max-lg:[@media(max-height:30rem)]:leading-snug">
             One-way and round trips across Punjab, Himachal, J&amp;K and Delhi, plus airport drops and pickups. Share your
             plan and we confirm on WhatsApp in minutes. <span className="font-semibold text-sarson">Chalo, chaliye!</span>
           </p>
-          <div data-hero="fade" className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div data-hero="fade" className="mt-4 flex flex-col gap-2 max-sm:[&>a]:min-h-12 sm:mt-8 sm:flex-row sm:gap-3 max-lg:[@media(max-height:30rem)]:mt-3 max-lg:[@media(max-height:30rem)]:[&>a]:min-h-12">
             <Link href="/book/" className={buttonClass("primary", "lg")}>
               Book a ride
             </Link>
@@ -72,12 +72,12 @@ export function Hero() {
               Call {site.phone.display}
             </a>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Why riders trust us">
+          <ul className="mt-5 flex flex-wrap gap-2 sm:mt-8 sm:gap-2.5 max-lg:[@media(max-height:30rem)]:mt-4" aria-label="Why riders trust us">
             {trustChips.map((c) => (
               <li
                 key={c.label}
                 data-hero="chip"
-                className="inline-flex items-center gap-2 rounded-full border border-paper/20 bg-asphalt/55 px-3.5 py-2 text-sm font-semibold text-paper"
+                className="inline-flex items-center gap-1.5 rounded-full border border-paper/20 bg-asphalt/55 px-2.5 py-1.5 text-sm font-semibold text-paper max-sm:text-[0.8rem] max-sm:leading-5 sm:gap-2 sm:px-3.5 sm:py-2"
               >
                 <IconByKey name={c.icon} className="size-4 shrink-0 text-sarson" />
                 {c.label}

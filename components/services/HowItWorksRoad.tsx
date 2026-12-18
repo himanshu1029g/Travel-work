@@ -129,7 +129,7 @@ export function HowItWorksRoad({ steps, heading, footer }: { steps: Step[]; head
       <Container className={`relative ${screenClass}`}>
         {heading}
 
-        <div className="reveal relative mt-8">
+        <div className="reveal relative mt-6 sm:mt-8">
           {/* Desktop road: full-bleed asphalt band with edge lines and centre dashes */}
           <div data-track-x aria-hidden="true" className="absolute inset-x-0 top-[11.75rem] hidden h-11 lg:block">
             <div className="absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 bg-asphalt-2">
@@ -150,7 +150,7 @@ export function HowItWorksRoad({ steps, heading, footer }: { steps: Step[]; head
             </div>
           </div>
 
-          <ol className="relative grid gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+          <ol className="relative grid gap-y-6 sm:gap-y-8 lg:grid-cols-4 lg:gap-x-6">
             {steps.map((step, i) => (
               <li
                 key={step.title}
@@ -161,7 +161,7 @@ export function HowItWorksRoad({ steps, heading, footer }: { steps: Step[]; head
                 {/* chat bubble (illustration of the step) */}
                 <div
                   aria-hidden="true"
-                  className="col-start-2 row-start-2 mt-3 flex justify-start transition-[opacity,transform] duration-300 motion-reduce:transition-none group-data-[state=upcoming]/step:translate-y-2 group-data-[state=upcoming]/step:opacity-0 group-data-[state=current]/step:-translate-y-1 lg:order-1 lg:mt-0 lg:h-[7.5rem] lg:w-full lg:items-end lg:justify-center"
+                  className="col-start-2 row-start-2 mt-2.5 flex justify-start transition-[opacity,transform] duration-300 motion-reduce:transition-none group-data-[state=upcoming]/step:translate-y-2 group-data-[state=upcoming]/step:opacity-0 group-data-[state=current]/step:-translate-y-1 lg:order-1 lg:mt-0 lg:h-[7.5rem] lg:w-full lg:items-end lg:justify-center"
                 >
                   <StepBubble index={i} />
                 </div>
@@ -208,7 +208,7 @@ function StepBubble({ index }: { index: number }) {
         <div className={`max-w-[15rem] px-3.5 py-2.5 text-left text-sm shadow-lg ${outgoing}`}>
           <p className="font-semibold">Ludhiana → Shimla</p>
           <p className="text-paper/80">Sat, 6 AM · 4 people</p>
-          <p className="mt-0.5 flex items-center justify-end gap-1 text-[0.65rem] text-paper/60">
+          <p className="mt-0.5 flex items-center justify-end gap-1 text-[0.75rem] text-paper/60 lg:text-[0.65rem]">
             sent <CheckCheck className="size-3.5 text-[#53bdeb]" />
           </p>
         </div>
@@ -216,7 +216,7 @@ function StepBubble({ index }: { index: number }) {
     case 1:
       return (
         <div className={`max-w-[15rem] px-3 py-2.5 text-left text-sm shadow-lg ${incoming}`}>
-          <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-on-dark-muted">Which car?</p>
+          <p className="text-[0.75rem] font-bold uppercase tracking-[0.1em] lg:text-[0.7rem] lg:tracking-[0.14em] text-on-dark-muted">Which car?</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             <span className="rounded-full border border-asphalt-3 px-2.5 py-0.5 text-xs">Sedan</span>
             <span className="inline-flex items-center gap-1 rounded-full bg-sarson px-2.5 py-0.5 text-xs font-bold text-asphalt">
@@ -239,7 +239,7 @@ function StepBubble({ index }: { index: number }) {
       return (
         <div className={`max-w-[15rem] px-3.5 py-2.5 text-left text-sm shadow-lg ${incoming}`}>
           <p className="font-semibold">Your driver is here</p>
-          <p className="mt-1 flex items-center gap-2 text-[0.7rem] text-on-dark-muted">
+          <p className="mt-1 flex items-center gap-2 text-[0.75rem] text-on-dark-muted lg:text-[0.7rem]">
             <span className="relative block h-1 w-20 overflow-hidden rounded-full bg-asphalt-3">
               <span className="absolute inset-y-0 left-0 w-full rounded-full bg-sarson" />
             </span>

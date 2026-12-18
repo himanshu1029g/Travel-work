@@ -278,7 +278,7 @@ export function ScrollFilm({ children, chapters }: { children: ReactNode; chapte
     <section
       ref={root}
       aria-labelledby="hero-title"
-      className="on-dark relative bg-asphalt text-paper motion-safe:h-[280vh]"
+      className="on-dark relative bg-asphalt text-paper motion-safe:h-[280vh] max-md:motion-safe:h-[230vh]"
     >
       <div className="sticky top-0 h-[100svh] min-h-[38rem] overflow-hidden">
         {/* poster = first paint + reduced-motion fallback; the canvas paints over it */}
@@ -314,13 +314,13 @@ export function ScrollFilm({ children, chapters }: { children: ReactNode; chapte
               key={c.title}
               data-film-chapter={i + 1}
               aria-hidden="true"
-              className="pointer-events-none absolute max-w-xl px-4 opacity-0 motion-reduce:hidden sm:px-0"
+              className="pointer-events-none absolute max-w-xl px-4 opacity-0 motion-reduce:hidden sm:px-0 [@media(max-height:480px)]:top-20"
             >
               <p className="signage text-sm font-bold tracking-[0.2em] text-sarson">
                 {String(i + 2).padStart(2, "0")} — {c.kicker}
               </p>
-              <p className="mt-3 text-4xl font-extrabold leading-[1.05] sm:text-6xl">{c.title}</p>
-              <p className="mt-5 max-w-lg text-lg text-paper/85 sm:text-xl">{c.body}</p>
+              <p className="mt-3 text-4xl font-extrabold leading-[1.05] sm:text-6xl [@media(max-height:480px)]:mt-1.5 [@media(max-height:480px)]:text-3xl">{c.title}</p>
+              <p className="mt-5 max-w-lg text-lg text-paper/85 sm:text-xl [@media(max-height:480px)]:mt-2 [@media(max-height:480px)]:text-base">{c.body}</p>
             </div>
           ))}
         </div>
@@ -329,14 +329,14 @@ export function ScrollFilm({ children, chapters }: { children: ReactNode; chapte
         <p
           data-film-hint
           aria-hidden="true"
-          className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-sm font-semibold text-paper/80 motion-safe:flex"
+          className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-sm font-semibold text-paper/80 md:motion-safe:flex"
         >
           <span className="block h-8 w-5 rounded-full border-2 border-paper/60 p-1">
             <span className="block h-2 w-1 animate-bounce rounded-full bg-sarson mx-auto" />
           </span>
           Scroll to ride
         </p>
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-paper/15 motion-reduce:hidden">
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-paper/15 motion-reduce:hidden max-md:bottom-16">
           <div data-film-progress className="h-full origin-left scale-x-0 bg-sarson" />
         </div>
       </div>

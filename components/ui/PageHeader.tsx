@@ -68,7 +68,7 @@ export function PageHeader({
         <span
           aria-hidden="true"
           lang={watermarkLang}
-          className="pointer-events-none absolute -bottom-10 right-4 -z-10 select-none font-display text-[clamp(6rem,16vw,13rem)] font-extrabold leading-none text-paper/[0.04]"
+          className="pointer-events-none absolute -bottom-10 right-4 -z-10 select-none whitespace-nowrap font-display text-[clamp(6rem,16vw,13rem)] font-extrabold leading-none text-paper/[0.04]"
         >
           {watermark}
         </span>
@@ -79,17 +79,17 @@ export function PageHeader({
       <div aria-hidden="true" data-lane-scrub className="lane-dashes absolute inset-x-0 bottom-5 opacity-70" />
 
       <Container
-        className={`relative pb-14 pt-6 sm:pb-16 sm:pt-8 lg:pb-[4.5rem] ${
+        className={`relative pb-12 pt-5 sm:pb-16 sm:pt-8 lg:pb-[4.5rem] ${
           aside ? "lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end lg:gap-14 xl:grid-cols-[minmax(0,1fr)_22rem]" : ""
         }`}
       >
         <div className={aside ? "" : "max-w-4xl"}>
           <nav aria-label="Breadcrumb">
-            <ol className="inline-flex max-w-full flex-wrap items-center gap-x-1 rounded-full border border-asphalt-2 bg-asphalt-2/60 px-3 text-[0.82rem] text-on-dark-muted">
+            <ol className="inline-flex max-w-full items-center gap-x-1 rounded-full border border-asphalt-2 bg-asphalt-2/60 px-3 text-[0.82rem] text-on-dark-muted">
               {all.map((c, i) => {
                 const last = i === all.length - 1;
                 return (
-                  <li key={c.path} className="flex min-w-0 items-center gap-1">
+                  <li key={c.path} className={`flex items-center gap-1 ${last ? "min-w-0" : "shrink-0"}`}>
                     {last ? (
                       <span aria-current="page" className="truncate py-1.5 font-semibold text-paper">
                         {c.name}
@@ -98,7 +98,7 @@ export function PageHeader({
                       <>
                         <Link
                           href={c.path}
-                          className="inline-flex items-center gap-1 rounded px-0.5 py-1.5 underline-offset-4 transition-colors duration-200 hover:text-sarson hover:underline"
+                          className="inline-flex items-center gap-1 rounded px-0.5 py-1.5 max-lg:min-h-11 underline-offset-4 transition-colors duration-200 hover:text-sarson hover:underline"
                         >
                           {i === 0 && <Home aria-hidden="true" className="size-3.5" />}
                           {c.name}
@@ -112,7 +112,7 @@ export function PageHeader({
             </ol>
           </nav>
 
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-5 sm:mt-8">
             {eyebrow && (
               <p className="mb-3 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-sarson">
                 <span aria-hidden="true" className="inline-block h-0.5 w-8 rounded-full bg-sarson" />

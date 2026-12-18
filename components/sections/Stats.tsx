@@ -17,7 +17,7 @@ export function StatsBand({ items = homeStats, className = "" }: { items?: Stat[
         {items.map((s, i) => (
           <li
             key={s.label}
-            className={`reveal flex flex-col justify-center px-5 py-5 sm:px-7 sm:py-6 ${
+            className={`reveal flex flex-col px-4 pb-4 pt-5 sm:justify-center sm:px-7 sm:py-6 ${
               i % 2 === 1 ? "border-l border-asphalt-2" : ""
             } ${i >= 2 ? "border-t border-asphalt-2 lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
           >

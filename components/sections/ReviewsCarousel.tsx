@@ -64,12 +64,12 @@ export function ReviewsCarousel({ heading, children, label }: { heading: ReactNo
         ref={track}
         aria-label={label}
         tabIndex={0}
-        className="-mx-4 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-4 px-4 pb-2 pt-1 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:scroll-px-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 mt-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-4 px-4 pb-2 pt-1 [scrollbar-width:none] sm:-mx-6 sm:mt-8 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:scroll-px-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </ul>
 
-      <div aria-hidden="true" className="mt-6 h-1 overflow-hidden rounded-full bg-asphalt-2">
+      <div aria-hidden="true" className="mt-4 h-1 sm:mt-6 overflow-hidden rounded-full bg-asphalt-2">
         <span ref={bar} style={{ transform: "scaleX(0.08)" }}
           className="block h-full origin-left rounded-full bg-sarson transition-transform duration-150"
         />

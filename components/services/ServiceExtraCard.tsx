@@ -40,7 +40,7 @@ export function ServiceExtraCard({ service, cars, featured = false }: { service:
           <IconByKey name={service.icon} className="size-5" />
         </span>
         <div className="min-w-0">
-          <p className={`truncate text-[0.7rem] font-bold uppercase tracking-[0.16em] ${featured ? "text-sarson" : "text-sign"}`}>
+          <p className={`truncate text-[0.75rem] font-bold uppercase tracking-[0.1em] lg:text-[0.7rem] lg:tracking-[0.16em] ${featured ? "text-sarson" : "text-sign"}`}>
             {service.kicker}
           </p>
           <h3 id={`${service.id}-title`} className="text-xl font-extrabold leading-tight">
@@ -49,7 +49,7 @@ export function ServiceExtraCard({ service, cars, featured = false }: { service:
         </div>
       </header>
 
-      <p className={`mt-3 line-clamp-2 text-[0.95rem] leading-snug md:min-h-[2lh] ${muted}`}>{service.short}</p>
+      <p className={`mt-3 text-[0.95rem] leading-snug lg:line-clamp-2 md:min-h-[2lh] ${muted}`}>{service.short}</p>
 
       <ul className={`mt-3.5 space-y-1.5 ${cars.length ? "" : "mb-5"}`}>
         {service.points.map((p) => (
@@ -61,14 +61,14 @@ export function ServiceExtraCard({ service, cars, featured = false }: { service:
       </ul>
 
       {cars.length > 0 && (
-        <div className="mb-5 mt-3.5 flex items-start gap-2">
-          <span className={`mt-1.5 shrink-0 text-[0.65rem] font-bold uppercase tracking-[0.14em] ${muted}`}>Cars we send</span>
-          <ul className="flex flex-wrap gap-1.5">
+        <div className="mb-5 mt-3.5 flex flex-col gap-1.5 lg:flex-row lg:items-start lg:gap-2">
+          <span className={`shrink-0 text-[0.75rem] font-bold uppercase tracking-[0.1em] lg:mt-1.5 lg:text-[0.65rem] lg:tracking-[0.14em] ${muted}`}>Cars we send</span>
+          <ul className="flex flex-wrap gap-2 lg:gap-1.5">
             {cars.map((v) => (
               <li key={v.id}>
                 <Link
                   href={`/fleet/#${v.id}`}
-                  className={`inline-flex min-h-7 items-center rounded-full px-2.5 text-xs font-semibold transition-colors duration-200 ${
+                  className={`inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-semibold lg:min-h-7 lg:px-2.5 lg:text-xs transition-colors duration-200 ${
                     featured
                       ? "bg-asphalt-2 text-paper hover:bg-sarson hover:text-asphalt"
                       : "bg-paper-2/70 text-asphalt hover:bg-sarson-soft"
@@ -85,7 +85,7 @@ export function ServiceExtraCard({ service, cars, featured = false }: { service:
       <div className={`mt-auto flex items-center gap-2 border-t pt-4 ${featured ? "border-asphalt-2" : "border-paper-2"}`}>
         {hasFrom && (
           <p className="mr-auto leading-none">
-            <span className={`block text-[0.65rem] font-bold uppercase tracking-[0.16em] ${muted}`}>From</span>
+            <span className={`block text-[0.75rem] font-bold uppercase tracking-[0.1em] lg:text-[0.65rem] lg:tracking-[0.16em] ${muted}`}>From</span>
             <span className={`signage text-xl font-extrabold tabular-nums ${featured ? "text-sarson" : "text-asphalt"}`}>
               {formatINR(from)}
             </span>

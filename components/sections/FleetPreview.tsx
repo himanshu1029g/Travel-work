@@ -42,8 +42,8 @@ export function FleetPreview() {
           link={{ href: "/fleet/", label: `See all ${fleet.length} vehicles` }}
         />
         <FleetShowcase cars={cars} initialId="sedan" />
-        <p className="mt-3 text-xs text-ink-muted">
-          <Link href="/fleet/#photo-credits" className="underline underline-offset-2 hover:text-asphalt">
+        <p className="mt-1 text-xs lg:mt-3 text-ink-muted">
+          <Link href="/fleet/#photo-credits" className="inline-flex min-h-11 items-center underline underline-offset-2 lg:inline lg:min-h-0 hover:text-asphalt">
             Photo credits
           </Link>
         </p>

@@ -86,13 +86,13 @@ export function FleetShowcase({ cars, initialId }: { cars: ShowcaseCar[]; initia
   }
 
   return (
-    <div className="mt-7 grid gap-4 lg:grid-cols-[20.5rem_minmax(0,1fr)] lg:gap-6">
+    <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-7 sm:gap-4 lg:grid-cols-[20.5rem_minmax(0,1fr)] lg:gap-6">
       {/* Tabs: a swipe row on phones, a vertical list on desktop */}
       <div
         role="tablist"
         aria-label="Choose a vehicle"
         onPointerLeave={() => window.clearTimeout(timer.current)}
-        className="reveal -mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:gap-0 lg:divide-y lg:divide-paper-2 lg:overflow-visible lg:px-0 lg:pb-0"
+        className="reveal -mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:flex-col lg:gap-0 lg:divide-y lg:divide-paper-2 lg:overflow-visible lg:px-0 lg:pb-0"
       >
         {cars.map((c, i) => {
           const selected = c.id === activeId;
@@ -172,7 +172,7 @@ export function FleetShowcase({ cars, initialId }: { cars: ShowcaseCar[]; initia
               return (
                 <ul
                   key={c.id}
-                  className={`grid grid-cols-3 items-center gap-3 px-5 py-3.5 text-sm leading-snug [grid-area:1/1] sm:px-6 ${stacked(on)}`}
+                  className={`grid grid-cols-3 items-center gap-3 px-4 py-3 text-sm leading-snug [grid-area:1/1] sm:px-6 sm:py-3.5 ${stacked(on)}`}
                 >
                   <Spec icon={Users}>{c.seats} seats</Spec>
                   <Spec icon={Luggage}>{c.luggage}</Spec>
@@ -193,13 +193,13 @@ export function FleetShowcase({ cars, initialId }: { cars: ShowcaseCar[]; initia
               <div
                 key={c.id}
                 inert={!on}
-                className={`flex flex-col p-5 [grid-area:1/1] sm:p-6 ${stacked(on)}`}
+                className={`flex flex-col p-4 [grid-area:1/1] sm:p-6 ${stacked(on)}`}
               >
                 <p className="text-sm font-semibold text-sarson">{c.category}</p>
                 <h3 className="signage mt-1 text-3xl font-extrabold leading-none">{c.name}</h3>
-                <p className="mb-5 mt-4 leading-relaxed text-on-dark-muted">{c.bestFor}</p>
+                <p className="mb-4 mt-2.5 leading-normal text-on-dark-muted sm:mb-5 sm:mt-4 sm:leading-relaxed">{c.bestFor}</p>
 
-                <div className="mt-auto border-t border-asphalt-3 pt-4">
+                <div className="mt-auto border-t border-asphalt-3 pt-3 sm:pt-4">
                   <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm text-on-dark-muted">
                     <span>
                       <span className="signage text-4xl font-extrabold leading-none text-sarson">{c.perKm}</span>/km
@@ -208,7 +208,7 @@ export function FleetShowcase({ cars, initialId }: { cars: ShowcaseCar[]; initia
                   </p>
                   <Link
                     href={`/book/?vehicle=${c.id}`}
-                    className={buttonClass("primary", "md", "group/btn mt-4 w-full")}
+                    className={buttonClass("primary", "md", "group/btn mt-3 w-full sm:mt-4")}
                     aria-label={`Book the ${c.name}`}
                   >
                     Book this car

@@ -12,7 +12,7 @@ import { FooterRoad } from "./FooterRoad";
 const footerRoutes = popularRouteSlugs.map(getRoute).filter((r) => r !== undefined).slice(0, 8);
 
 const linkClass =
-  "inline-flex min-h-9 items-center text-on-dark-muted transition-colors duration-150 hover:text-sarson";
+  "inline-flex min-h-11 items-center text-on-dark-muted max-sm:leading-snug lg:min-h-9 transition-colors duration-150 hover:text-sarson";
 
 function ColumnTitle({ children }: { children: string }) {
   return (
@@ -37,7 +37,7 @@ export function Footer() {
 
       <FooterRoad />
 
-      <Container className="relative grid gap-10 pb-12 pt-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.75fr_1.15fr_1.2fr] lg:gap-8 lg:pb-14">
+      <Container className="relative grid gap-8 pb-10 pt-8 sm:grid-cols-2 sm:gap-10 sm:pb-12 sm:pt-10 lg:grid-cols-[1.3fr_0.75fr_1.15fr_1.2fr] lg:gap-8 lg:pb-14">
         <div>
           <Logo tone="dark" className="-ml-1" />
           <p className="mt-4 max-w-xs text-[0.95rem] text-on-dark-muted">
@@ -68,7 +68,7 @@ export function Footer() {
 
         <nav aria-label="Footer">
           <ColumnTitle>Explore</ColumnTitle>
-          <ul className="mt-3">
+          <ul className="mt-3 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4">
             {[{ href: "/book/", label: "Book a ride" }, ...mainNav].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkClass}>
@@ -81,11 +81,16 @@ export function Footer() {
 
         <div>
           <ColumnTitle>Popular routes</ColumnTitle>
-          <ul className="mt-3">
+          <ul className="mt-3 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4">
             {footerRoutes.map((r) => (
               <li key={r.slug}>
-                <Link href={`/routes/${r.slug}/`} className={linkClass}>
-                  {r.from} to {r.to} taxi
+                <Link href={`/routes/${r.slug}/`} className={`relative ${linkClass}`}>
+                  {/* phones: only the destination is shown, so names fit two per row */}
+                  <span>
+                    <span className="max-sm:sr-only">{r.from} to </span>
+                    {r.to}
+                    <span className="max-sm:sr-only"> taxi</span>
+                  </span>
                 </Link>
               </li>
             ))}
@@ -94,7 +99,7 @@ export function Footer() {
 
         <div>
           <ColumnTitle>Head office</ColumnTitle>
-          <address className="mt-4 space-y-2 not-italic text-on-dark-muted">
+          <address className="mt-4 space-y-2 not-italic max-lg:[&_p:nth-child(n+3)]:mt-0 text-on-dark-muted">
             <p className="flex gap-3">
               <MapPin className="mt-1 size-4 shrink-0 text-sarson" aria-hidden="true" />
               <span>{fullAddress}</span>
@@ -104,7 +109,7 @@ export function Footer() {
               <span>{site.hours.display}</span>
             </p>
             <p>
-              <a href={telLink} className="flex min-h-9 items-center gap-3 font-semibold text-paper transition-colors hover:text-sarson">
+              <a href={telLink} className="flex min-h-11 items-center gap-3 font-semibold lg:min-h-9 text-paper transition-colors hover:text-sarson">
                 <Phone className="size-4 shrink-0 text-sarson" aria-hidden="true" />
                 {site.phone.display}
               </a>
@@ -114,14 +119,14 @@ export function Footer() {
                 href={waLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-9 items-center gap-3 transition-colors hover:text-paper"
+                className="flex min-h-11 items-center gap-3 transition-colors lg:min-h-9 hover:text-paper"
               >
                 <WhatsAppIcon className="size-4 shrink-0 text-whatsapp" />
                 WhatsApp {whatsapp.display}
               </a>
             </p>
             <p>
-              <a href={`mailto:${site.email}`} className="flex min-h-9 items-center gap-3 break-all transition-colors hover:text-paper">
+              <a href={`mailto:${site.email}`} className="flex min-h-11 items-center gap-3 break-all lg:min-h-9 transition-colors hover:text-paper">
                 <Mail className="size-4 shrink-0 text-sarson" aria-hidden="true" />
                 {site.email}
               </a>
@@ -151,7 +156,7 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {legalNav.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="inline-flex min-h-9 items-center underline-offset-4 hover:text-paper hover:underline">
+                <Link href={l.href} className="inline-flex min-h-11 items-center underline-offset-4 lg:min-h-9 hover:text-paper hover:underline">
                   {l.label}
                 </Link>
               </li>

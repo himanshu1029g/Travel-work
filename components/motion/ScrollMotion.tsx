@@ -37,7 +37,8 @@ export function ScrollMotion() {
               opacity: 1,
               y: 0,
               duration: 0.75,
-              stagger: 0.09,
+              // A fast flick brings in many items at once: cap the total wait so none stay blank
+              stagger: batch.length > 5 ? { amount: 0.4 } : 0.09,
               overwrite: true,
               clearProps: "transform",
             }),

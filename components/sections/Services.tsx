@@ -24,14 +24,14 @@ export function Services() {
         />
 
         <ul
-          className="rail mt-8 gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2"
+          className="rail mt-5 sm:mt-8 gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2"
           aria-label="Services, swipe for more"
         >
           {/* Lead card: full width on tablets, a tall column on desktop */}
           <li className="reveal sm:col-span-2 lg:col-span-1 lg:row-span-2">
             <Link
               href={`/services/#${first.id}`}
-              className="on-dark group relative flex h-full flex-col overflow-hidden rounded-3xl bg-asphalt p-7 text-paper shadow-[var(--shadow-lift)] transition-transform duration-300 hover:-translate-y-1"
+              className="on-dark group relative flex h-full flex-col overflow-hidden rounded-3xl bg-asphalt p-6 text-paper sm:p-7 shadow-[var(--shadow-lift)] transition-transform duration-300 hover:-translate-y-1"
             >
               {/* a highway running diagonally under the card */}
               <span aria-hidden="true" className="absolute -right-12 -top-10 bottom-[-2.5rem] w-28 rotate-[16deg] bg-asphalt-2">
@@ -43,12 +43,12 @@ export function Services() {
                 <span className="grid size-12 place-items-center rounded-2xl bg-sarson text-asphalt transition-transform duration-300 group-hover:-rotate-6">
                   <IconByKey name={first.icon} className="size-6" />
                 </span>
-                <span className="rounded-full border border-paper/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-paper">
+                <span className="rounded-full border border-paper/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-paper max-sm:whitespace-nowrap max-sm:tracking-[0.1em]">
                   Most booked
                 </span>
               </div>
 
-              <div className="relative mt-6 lg:mt-auto">
+              <div className="relative mt-5 sm:mt-6 lg:mt-auto">
                 <p className="text-sm font-bold uppercase tracking-[0.16em] text-sarson">{first.kicker}</p>
                 <h3 className="mt-1.5 text-4xl font-extrabold">{first.title}</h3>
                 <p className="mt-2.5 max-w-md text-[0.95rem] text-on-dark-muted">{first.long}</p>

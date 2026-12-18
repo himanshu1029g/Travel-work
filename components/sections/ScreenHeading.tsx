@@ -33,7 +33,7 @@ export function ScreenHeading({
   const split = layout === "split";
   return (
     <div
-      className={`reveal flex flex-col gap-4 ${split ? "lg:flex-row lg:items-end lg:justify-between lg:gap-12" : ""} ${className}`}
+      className={`reveal flex flex-col gap-2.5 sm:gap-4 ${split ? "lg:flex-row lg:items-end lg:justify-between lg:gap-12" : ""} ${className}`}
     >
       <div className="max-w-3xl">
         <p
@@ -47,7 +47,7 @@ export function ScreenHeading({
         </p>
         <h2
           id={id}
-          className={`text-balance text-[2rem] font-extrabold leading-[1.05] sm:text-[2.5rem] lg:text-[2.85rem] ${
+          className={`text-balance text-[1.85rem] font-extrabold leading-[1.05] sm:text-[2.5rem] lg:text-[2.85rem] ${
             dark ? "text-paper" : "text-asphalt"
           }`}
         >
@@ -75,4 +75,4 @@ export function ScreenHeading({
 }
 
 /** Section body sized as one desktop "screen": viewport height minus the 72px sticky header, content centred. */
-export const screenClass = "flex flex-col justify-center py-16 lg:min-h-[calc(100svh-72px)] lg:py-12";
+export const screenClass = "flex flex-col justify-center py-12 sm:py-16 lg:min-h-[calc(100svh-72px)] lg:py-12";

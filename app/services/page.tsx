@@ -89,12 +89,12 @@ export default function ServicesPage() {
         title="Highway trips and airport runs, one trusted team"
         intro="Whether it is an early-morning airport drop or a five-day yatra, you get the same clean car, the same polite driver and the same honest fare."
       >
-        <nav aria-label="Jump to a service" className="mt-7 flex flex-wrap gap-2">
+        <nav aria-label="Jump to a service" className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:mt-7 sm:flex-wrap sm:overflow-visible sm:p-0 [&::-webkit-scrollbar]:hidden">
           {services.map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/15 bg-asphalt-2/70 px-4 text-sm font-semibold text-paper transition-colors duration-200 hover:border-sarson hover:text-sarson"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-paper/15 bg-asphalt-2/70 px-3.5 sm:px-4 text-sm font-semibold text-paper transition-colors duration-200 hover:border-sarson hover:text-sarson"
             >
               <IconByKey name={s.icon} className="size-4 text-sarson" /> {s.title}
             </a>
@@ -114,61 +114,61 @@ export default function ServicesPage() {
               intro={outstation.long}
             />
 
-            <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-6">
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-6">
               <div className="flex flex-col gap-4">
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {/* One way */}
-                  <div className="reveal on-dark relative flex flex-col overflow-hidden rounded-3xl bg-asphalt p-6 text-paper shadow-[var(--shadow-lift)]">
+                  <div className="reveal on-dark relative flex flex-col overflow-hidden rounded-3xl bg-asphalt p-5 text-paper shadow-[var(--shadow-lift)] sm:p-6">
                     <span aria-hidden="true" className="absolute -bottom-20 -right-16 size-52 rounded-full bg-sarson/10" />
                     <div className="relative flex items-center justify-between gap-3">
                       <span className="grid size-11 place-items-center rounded-2xl bg-sarson text-asphalt">
                         <MoveRight className="size-5" aria-hidden="true" />
                       </span>
-                      <span className="rounded-full border border-paper/20 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.16em]">
+                      <span className="rounded-full border border-paper/20 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-[0.1em] lg:text-[0.7rem] lg:tracking-[0.16em]">
                         Most booked
                       </span>
                     </div>
-                    <h3 className="relative mt-5 text-2xl font-extrabold">One way</h3>
+                    <h3 className="relative mt-3.5 text-2xl sm:mt-5 font-extrabold">One way</h3>
                     <p className="relative mt-1.5 text-[0.95rem] text-on-dark-muted">
                       A direct drop between two cities. Popular routes have a fixed fare; anything else is km × the car&apos;s rate.
                     </p>
-                    <p className="relative mt-4 leading-tight">
-                      <span className="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-on-dark-muted">Fixed fares from</span>
+                    <p className="relative mt-3 leading-tight sm:mt-4">
+                      <span className="block text-[0.75rem] font-bold uppercase tracking-[0.1em] lg:text-[0.65rem] lg:tracking-[0.16em] text-on-dark-muted">Fixed fares from</span>
                       <span className="signage text-4xl font-extrabold tabular-nums text-sarson">
                         {oneWayFrom !== undefined ? formatINR(oneWayFrom) : `${formatINR(lowestPerKm)}/km`}
                       </span>
                     </p>
-                    <Link href="/book/?trip=one-way" className={buttonClass("primary", "md", "relative mt-5")}>
+                    <Link href="/book/?trip=one-way" className={buttonClass("primary", "md", "relative mt-4 sm:mt-5")}>
                       Book one way <ArrowRight className="size-4" aria-hidden="true" />
                     </Link>
                   </div>
 
                   {/* Round trip */}
-                  <div className="reveal relative flex flex-col overflow-hidden rounded-3xl border border-paper-2 bg-milestone p-6 shadow-[var(--shadow-stone)]">
+                  <div className="reveal relative flex flex-col overflow-hidden rounded-3xl border border-paper-2 bg-milestone p-5 shadow-[var(--shadow-stone)] sm:p-6">
                     <div className="flex items-center justify-between gap-3">
                       <span className="grid size-11 place-items-center rounded-2xl bg-sarson-soft text-asphalt">
                         <Repeat2 className="size-5" aria-hidden="true" />
                       </span>
-                      <span className="rounded-full bg-sign-soft px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-sign">
+                      <span className="rounded-full bg-sign-soft px-3 py-1 text-[0.75rem] font-bold uppercase tracking-[0.1em] lg:text-[0.7rem] lg:tracking-[0.16em] text-sign">
                         Car stays with you
                       </span>
                     </div>
-                    <h3 className="mt-5 text-2xl font-extrabold">Round trip</h3>
+                    <h3 className="mt-3.5 text-2xl sm:mt-5 font-extrabold">Round trip</h3>
                     <p className="mt-1.5 text-[0.95rem] text-ink-muted">
                       The car and driver wait and bring you back. Billed on total km; multi-day trips add driver allowance and night halt.
                     </p>
-                    <p className="mt-4 leading-tight">
-                      <span className="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-ink-muted">Rates from</span>
+                    <p className="mt-3 leading-tight sm:mt-4">
+                      <span className="block text-[0.75rem] font-bold uppercase tracking-[0.1em] lg:text-[0.65rem] lg:tracking-[0.16em] text-ink-muted">Rates from</span>
                       <span className="signage text-4xl font-extrabold tabular-nums text-asphalt">{formatINR(lowestPerKm)}</span>
                       <span className="text-ink-muted">/km</span>
                     </p>
-                    <Link href="/book/?trip=round-trip" className={buttonClass("outline", "md", "mt-5")}>
+                    <Link href="/book/?trip=round-trip" className={buttonClass("outline", "md", "mt-4 sm:mt-5")}>
                       Book a round trip <ArrowRight className="size-4" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
 
-                <div className="reveal flex flex-col gap-3 rounded-2xl border border-paper-2 bg-milestone/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="reveal flex flex-col gap-1.5 rounded-2xl border border-paper-2 bg-milestone/70 px-4 pb-1.5 pt-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4">
                   <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm">
                     {outstation.points.map((p) => (
                       <li key={p} className="flex items-center gap-1.5 font-medium">
@@ -189,7 +189,7 @@ export default function ServicesPage() {
 
               {/* Popular fares */}
               {outstationRoutes.length > 0 && (
-                <div className="reveal flex flex-col rounded-3xl border border-paper-2 bg-paper-2/40 p-4 sm:p-5">
+                <div className="reveal flex flex-col rounded-3xl border border-paper-2 bg-paper-2/40 p-3 sm:p-5">
                   <div className="mb-3 flex items-center justify-between gap-3 px-1">
                     <h3 className="text-lg font-extrabold">Popular one-way fares</h3>
                     <Link href="/routes/" className="group inline-flex min-h-11 items-center gap-1 text-sm font-bold text-sign">
@@ -231,7 +231,7 @@ export default function ServicesPage() {
               intro={airport.long}
             />
 
-            <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-10">
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:mt-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-10">
               <div className="reveal">
                 <ol className="space-y-3">
                   {[
@@ -257,7 +257,7 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row">
                   <Link href="/book/?trip=airport" className={buttonClass("primary", "md")}>
                     <Plane className="size-4" aria-hidden="true" /> Book an airport transfer
                   </Link>
@@ -268,7 +268,7 @@ export default function ServicesPage() {
               </div>
 
               {airportRoutes.length > 0 && (
-                <div className="reveal rounded-3xl border border-asphalt-2 bg-asphalt/60 p-4 sm:p-5">
+                <div className="reveal rounded-3xl border border-asphalt-2 bg-asphalt/60 p-3 sm:p-5">
                   <h3 className="mb-3 px-1 text-lg font-extrabold">Airport drops from {home}</h3>
                   <ul className="space-y-2">
                     {airportRoutes.map((r) => (
@@ -300,7 +300,7 @@ export default function ServicesPage() {
               link={{ href: "/fleet/", label: "See the full fleet" }}
             />
             <ul
-              className={`mt-7 grid items-stretch gap-4 md:grid-cols-2 lg:gap-5 ${extras.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}
+              className={`mt-5 grid grid-cols-1 items-stretch gap-4 sm:mt-7 md:grid-cols-2 lg:gap-5 ${extras.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}
             >
               {extras.map((s, i) => (
                 <li

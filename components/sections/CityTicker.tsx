@@ -37,11 +37,11 @@ export function CityTicker() {
           <MapPin className="size-4" aria-hidden="true" />
         </span>
         <span className="leading-tight">
-          <span className="block text-[0.7rem] font-bold uppercase tracking-[0.18em] text-on-dark-muted">Starting from</span>
+          <span className="block text-[0.75rem] font-bold uppercase tracking-[0.12em] lg:text-[0.7rem] lg:tracking-[0.18em] text-on-dark-muted">Starting from</span>
           <span className="signage block text-xl font-bold text-sarson">Ludhiana</span>
         </span>
       </div>
-      <div className="min-w-0 flex-1 overflow-hidden py-4 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+      <div className="min-w-0 flex-1 overflow-hidden py-3 sm:py-4 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
         <div className="ticker-track">
           <Row />
           <Row hidden />

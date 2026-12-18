@@ -17,9 +17,9 @@ export function FaqPreview() {
   return (
     <section
       aria-labelledby="faq-title"
-      className="relative bg-paper py-14 sm:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:items-center"
+      className="relative bg-paper py-12 sm:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:items-center"
     >
-      <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
+      <Container className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
         <div>
           <ScreenHeading
             id="faq-title"
@@ -29,12 +29,12 @@ export function FaqPreview() {
           />
           <Link
             href="/faq/"
-            className="reveal mt-5 inline-flex min-h-11 items-center gap-1.5 font-bold text-sign underline-offset-4 hover:underline"
+            className="reveal mt-2 inline-flex sm:mt-5 min-h-11 items-center gap-1.5 font-bold text-sign underline-offset-4 hover:underline"
           >
             Read all FAQs <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
 
-          <div className="reveal on-dark relative mt-8 overflow-hidden rounded-3xl bg-asphalt p-6 text-paper sm:p-7">
+          <div className="reveal on-dark relative mt-4 overflow-hidden rounded-3xl bg-asphalt p-5 sm:mt-8 text-paper sm:p-7">
             <div aria-hidden="true" className="lane-dashes absolute inset-x-0 bottom-0 opacity-80" />
             <div className="flex items-start gap-4">
               <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sarson text-asphalt">
@@ -47,7 +47,7 @@ export function FaqPreview() {
                 <p className="mt-1 text-sm text-on-dark-muted">A real person from Ludhiana answers, {site.hours.short}.</p>
               </div>
             </div>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-2.5 max-sm:pb-1 max-sm:[&>a]:grow sm:mt-5 sm:gap-3">
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp")}>
                 <WhatsAppIcon className="size-5" /> WhatsApp
               </a>
@@ -58,7 +58,7 @@ export function FaqPreview() {
           </div>
         </div>
 
-        <div className="accordion space-y-3">
+        <div className="accordion space-y-2.5 sm:space-y-3">
           {homeFaqs.map((item, i) => (
             <details
               key={item.q}
@@ -66,7 +66,7 @@ export function FaqPreview() {
               open={i === 0}
               className="reveal group rounded-2xl border border-paper-2 bg-milestone/70 transition-[background-color,border-color,box-shadow] duration-200 hover:border-asphalt/20 open:border-sarson/70 open:bg-milestone open:shadow-[var(--shadow-stone)]"
             >
-              <summary className="flex min-h-14 items-center gap-4 px-5 py-4 text-left sm:px-6">
+              <summary className="flex min-h-14 items-center gap-3 px-4 py-3 text-left sm:gap-4 sm:px-6 sm:py-4">
                 <span aria-hidden="true" className="signage w-7 shrink-0 text-xl font-extrabold text-sarson-deep">
                   0{i + 1}
                 </span>
@@ -80,7 +80,7 @@ export function FaqPreview() {
                   <Plus className="size-4" />
                 </span>
               </summary>
-              <div className="pb-5 pl-16 pr-5 text-[0.95rem] leading-relaxed text-ink-muted sm:pl-[4.25rem] sm:pr-6">
+              <div className="px-4 pb-4 text-[0.95rem] leading-relaxed text-ink-muted sm:pb-5 sm:pl-[4.25rem] sm:pr-6">
                 <p>{item.a}</p>
               </div>
             </details>

@@ -19,24 +19,24 @@ function RouteTile({ route }: { route: RouteInfo }) {
   return (
     <Link
       href={`/routes/${route.slug}/`}
-      className="group relative flex h-full items-center gap-4 rounded-2xl border border-asphalt-3/70 bg-asphalt-2 p-3.5 pr-4 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-sarson/70 hover:bg-[#292d35]"
+      className="group relative flex h-full items-center gap-3 rounded-2xl border border-asphalt-3/70 bg-asphalt-2 p-3 sm:gap-4 sm:p-3.5 sm:pr-4 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-sarson/70 hover:bg-[#292d35]"
     >
       {/* mini milestone stone */}
       <span
         aria-hidden="true"
-        className="flex w-[4.25rem] shrink-0 flex-col overflow-hidden rounded-t-full rounded-b-lg bg-milestone text-center shadow-[0_8px_18px_-10px_rgb(0_0_0/0.7)]"
+        className="flex w-15 shrink-0 sm:w-[4.25rem] flex-col overflow-hidden rounded-t-full rounded-b-lg bg-milestone text-center shadow-[0_8px_18px_-10px_rgb(0_0_0/0.7)]"
       >
         <span className="h-4 bg-sarson" />
         <span className="signage pt-1 text-2xl font-extrabold leading-none text-asphalt tabular-nums">{route.distanceKm}</span>
-        <span className="pb-1.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-ink-muted">km</span>
+        <span className="pb-1.5 text-[0.75rem] font-bold uppercase tracking-[0.1em] lg:text-[0.65rem] lg:tracking-[0.14em] text-ink-muted">km</span>
       </span>
 
       <div className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-on-dark-muted">
+        <span className="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-[0.1em] lg:text-[0.7rem] lg:tracking-[0.16em] text-on-dark-muted">
           {airport && <Plane className="size-3.5 text-sarson" aria-hidden="true" />}
           {airport ? "Airport" : "Outstation"}
         </span>
-        <h3 className="signage mt-0.5 line-clamp-2 text-[1.35rem] font-extrabold leading-tight text-paper">
+        <h3 className="signage mt-0.5 text-[1.35rem] font-extrabold leading-tight text-paper sm:line-clamp-2">
           {route.to}
           <span className="sr-only"> taxi from {route.from}</span>
         </h3>
@@ -48,7 +48,7 @@ function RouteTile({ route }: { route: RouteInfo }) {
       <span className="shrink-0 text-right">
         {fare !== null ? (
           <>
-            <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-on-dark-muted">from</span>
+            <span className="block text-[0.75rem] font-semibold uppercase tracking-[0.06em] lg:text-[0.7rem] lg:tracking-[0.12em] text-on-dark-muted">from</span>
             <span className="signage block text-xl font-extrabold text-sarson tabular-nums">{formatINR(fare)}</span>
           </>
         ) : (
@@ -68,7 +68,7 @@ export function PopularRoutes() {
   return (
     <section
       aria-labelledby="routes-title"
-      className="on-dark relative overflow-hidden bg-asphalt py-14 text-paper sm:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:items-center"
+      className="on-dark relative overflow-hidden bg-asphalt py-12 text-paper sm:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:items-center"
     >
       <div aria-hidden="true" data-lane-scrub className="lane-dashes absolute inset-x-0 top-0 opacity-80" />
       {/* soft golden-hour glow, decorative */}
@@ -78,7 +78,7 @@ export function PopularRoutes() {
         className="pointer-events-none absolute -left-40 top-1/3 size-[34rem] rounded-full bg-[radial-gradient(circle,rgb(244_180_0/0.16),transparent_65%)]"
       />
 
-      <Container className="relative grid gap-10 lg:grid-cols-[0.82fr_1.6fr] lg:items-center lg:gap-14">
+      <Container className="relative grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-[0.82fr_1.6fr] lg:items-center lg:gap-14">
         <div>
           <ScreenHeading
             id="routes-title"
@@ -87,17 +87,17 @@ export function PopularRoutes() {
             title="Where Ludhiana travels"
             intro="Fixed one-way fares, real distances and road notes for every trip out of the city."
           />
-          <dl className="reveal mt-7 grid max-w-sm grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-asphalt-3/70 bg-asphalt-2 px-4 py-3">
+          <dl className="reveal mt-5 grid max-w-sm sm:mt-7 grid-cols-2 gap-3">
+            <div className="rounded-2xl border border-asphalt-3/70 bg-asphalt-2 px-4 py-2.5 sm:py-3">
               <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-on-dark-muted">Routes</dt>
               <dd className="signage text-3xl font-extrabold text-sarson">{routes.length}</dd>
             </div>
-            <div className="rounded-2xl border border-asphalt-3/70 bg-asphalt-2 px-4 py-3">
+            <div className="rounded-2xl border border-asphalt-3/70 bg-asphalt-2 px-4 py-2.5 sm:py-3">
               <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-on-dark-muted">Support</dt>
               <dd className="signage text-3xl font-extrabold text-sarson">24x7</dd>
             </div>
           </dl>
-          <div className="reveal mt-7 flex flex-wrap gap-3">
+          <div className="reveal mt-5 flex flex-wrap gap-2.5 max-sm:[&>a]:grow max-sm:[&>a]:px-3 sm:mt-7 sm:gap-3">
             <Link href="/routes/" className={buttonClass("primary")}>
               All {routes.length} routes <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>

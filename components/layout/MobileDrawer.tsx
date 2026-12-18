@@ -74,7 +74,7 @@ export default function MobileDrawer({
               role="dialog"
               aria-modal="true"
               aria-label="Site menu"
-              className="on-dark absolute inset-y-0 right-0 flex w-[min(22rem,88vw)] flex-col overflow-y-auto bg-asphalt text-paper shadow-2xl"
+              className="on-dark absolute inset-y-0 right-0 flex w-[min(22rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-asphalt text-paper shadow-2xl"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -133,7 +133,7 @@ export default function MobileDrawer({
                   </a>
                 </div>
                 <p className="text-center text-sm text-on-dark-muted">
-                  {site.hours.display} · {site.phone.display}
+                  {site.hours.display} <span className="block whitespace-nowrap">{site.phone.display}</span>
                 </p>
               </div>
             </m.div>

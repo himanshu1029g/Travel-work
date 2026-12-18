@@ -30,23 +30,23 @@
     {
       "icon": "receipt",
       "title": "Fares you can check",
-      "text": "One-way fares for every route and per-km rates for every car, published on this site. Tolls and parking are always listed separately."
+      "text": "One-way fares for every listed route and per-km rates for every car, published on this site. Tolls and parking are always listed separately."
     },
     {
       "icon": "map",
-      "title": "Highway road sense",
+      "title": "Highway know-how",
       "text": "Over two decades on these roads. We know the shortcuts out of Ludhiana and the best time to cross every toll plaza."
     },
     {
       "icon": "zap",
       "title": "Booked in a minute",
-      "text": "Fill a short form, tap Send on WhatsApp, and get your confirmation with driver details."
+      "text": "Fill in a short form, tap Send on WhatsApp, and get your confirmation with driver details."
     }
   ],
   "howItWorks": [
     { "title": "Share your plan", "text": "Pickup, drop, date and time in our short form." },
     { "title": "Pick your car", "text": "Hatchback to Urbania, based on people and bags." },
     { "title": "Get confirmed", "text": "We reply on WhatsApp with the fare and driver details." },
-    { "title": "Enjoy the ride", "text": "Your driver arrives on time. Sit back, we handle the road." }
+    { "title": "Enjoy the ride", "text": "Your driver arrives on time. Sit back while we handle the road." }
   ]
 }

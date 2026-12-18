@@ -28,7 +28,7 @@ export default function FaqPage() {
         crumbs={[{ name: "FAQ", path: "/faq/" }]}
         eyebrow="FAQ"
         title="Frequently asked questions"
-        intro="Everything riders usually ask before booking an outstation or airport taxi. Still unsure? Message us, a real person replies."
+        intro="Everything riders usually ask before booking an outstation or airport taxi. Still unsure? Message us and a real person will reply."
       >
         <ul className="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
           <li className="rounded-full border border-asphalt-2 bg-asphalt-2/70 px-3.5 py-1.5">

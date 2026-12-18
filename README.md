@@ -16,12 +16,12 @@ with a ready-made message, so there is no backend, database or email server.
 | `/` | Home: animated hero with quick booking, city ticker, services, why us, fleet, fare teaser, popular routes, how it works, stats, reviews, FAQ, CTA |
 | `/book/` | Full booking form (validation + WhatsApp). Accepts prefill: `?vehicle=sedan&seats=17&trip=airport&from=…&to=…&date=YYYY-MM-DD&notes=…` |
 | `/fare-estimator/` | Fare estimator (vehicle × trip type × route/custom km × round trip), rate card |
-| `/fleet/` | 7 vehicles with seats, luggage, AC, per-km "from" price, book buttons |
+| `/fleet/` | 8 vehicles with photos, seats, luggage, per-km "from" price, comparison, book buttons, photo credits |
 | `/services/` | 5 services with anchors (`#outstation`, `#airport`, …) |
-| `/routes/` | All routes grouped by hub, with a live filter |
-| `/routes/<slug>/` | 17 route pages with unique copy, fare table, road notes, tips, FAQ (+ JSON-LD) |
+| `/routes/` | All 65 routes: search, filters, popular routes and a board grouped by region |
+| `/routes/<slug>/` | 65 route pages with their own copy, fare table, road notes, tips, FAQ (+ JSON-LD) |
 | `/about/`, `/faq/`, `/contact/` | About, FAQ (FAQPage JSON-LD), contact form + Google Map |
-| `/privacy-policy/`, `/terms/` | Placeholder legal pages |
+| `/privacy-policy/`, `/terms/` | Privacy policy and terms (text approved by the client, Dec 2026) |
 | `404.html` | Custom not-found page |
 
 The SEO setup includes:
@@ -36,7 +36,8 @@ each file. The `data/*.ts` files are thin typed loaders that check the JSON (a b
 
 | File | Contents |
 | --- | --- |
-| `content/site.json` | **Business name, phone/WhatsApp, email, address, hours, founding year, founder, map pin, social links, SITE_URL** |
+| `content/contact.json` | **Phone, WhatsApp, email, Facebook and Instagram links** |
+| `content/site.json` | **Business name, address, hours, founding year, founder, map pin, SITE_URL** |
 | `content/routes.json` | All route pages (copy, FAQs, related routes, distance, fixed fares per car, photo) |
 | `content/fleet.json` | Vehicles, seats, luggage, AC, fuel, images |
 | `content/fares.json` | Per-km rate, minimum fare and waiting charge per vehicle, Tempo Traveller size rates, fare rules |
@@ -46,7 +47,7 @@ each file. The `data/*.ts` files are thin typed loaders that check the JSON (a b
 | `content/home.json` | Home stats, trust chips, why-us, how-it-works |
 | `content/about.json` | About page: story, timeline, founder note, values, stats, driver standards |
 
-Navigation menus stay in `content/site.json`. The WhatsApp message template is in `lib/whatsapp.ts` (`buildBookingMessage`). The fare formula is in `lib/fare.ts`.
+Navigation menus are in `data/site.ts`. The WhatsApp message template is in `lib/whatsapp.ts` (`buildBookingMessage`). The fare formula is in `lib/fare.ts`.
 Booking forms use shared custom date, time and dropdown controls, with city suggestions from `country-state-city`;
 name and phone inputs are filtered and validated before a WhatsApp message is opened.
 
@@ -54,17 +55,17 @@ name and phone inputs are filtered and validated before a WhatsApp message is op
 
 - [ ] **Domain**: set `siteUrl` in `content/site.json` (currently `https://www.example.com`). It drives
       canonical URLs, the sitemap, robots and JSON-LD. **Rebuild after changing it.**
-- [ ] **Email**: `testing@example.com` in `content/site.json`.
+- [ ] **Email**: `testing@example.com` in `content/contact.json`.
 - [ ] **Address**: confirm "Street no 2, Bajra Colony, Rahon Road, Basti Jodhewal, Ludhiana 141007".
 - [ ] **Map pin**: `geo` in `content/site.json` (approximate 30.9254, 75.8807). Also check the map on `/contact/`.
-- [ ] **Social links**: Facebook and Instagram URLs in `content/site.json`. Set to `""` to hide.
+- [ ] **Social links**: Facebook and Instagram URLs in `content/contact.json`. Set to `""` to hide.
 - [ ] **Fares**: rates and route fares follow the client's reference data (Dec 2026). Hatchback, Urbania and waiting charges are still our own placeholders.
-- [ ] **Fleet photos**: `public/images/fleet/*.svg` are illustrations. Swap them for real photos (e.g. `.webp`,
-      800×500) and update `image` in `content/fleet.json`. The Innova Hycross has no illustration yet and shows a placeholder.
+- [ ] **Fleet photos**: seven vehicles use openly licensed photos; keep their credits (see `docs/photo-credits.md`). The Force Urbania
+      still uses an illustration. Photos of your own cars (`.webp`, 1200×750) are better: update `image` in `content/fleet.json`.
 - [ ] **Reviews**: `content/reviews.json` holds SAMPLE reviews (`isSample: true`). Replace them with real Google reviews or remove them.
 - [ ] **Photos**: founder, office and route destination photos show "Photo coming soon" until a path is set (see `content/README.md`).
 - [ ] **About story**: review the copy in `content/about.json` with the owner.
-- [ ] **Legal pages**: `app/privacy-policy/page.tsx` and `app/terms/page.tsx` need the owner's (ideally a lawyer's) review.
+- [x] **Legal pages**: text in `app/privacy-policy/page.tsx` and `app/terms/page.tsx` approved by the client (Dec 2026).
 - [ ] **Route copy and FAQs**: review timings, tolls and permit notes in `content/routes.json` and `content/faqs.json`.
 - [ ] **Logo**: original SVG in `public/images/logo/`. To regenerate the favicon, app icons and OG image
       after changing it, run `npm run generate:assets`.

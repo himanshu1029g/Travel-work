@@ -21,7 +21,7 @@ export function HowItWorks() {
           <div className="reveal flex max-w-sm flex-col items-start gap-4">
             <p className="text-ink-muted">Most rides are confirmed on WhatsApp within minutes, day or night.</p>
             <Link href="/book/" className={buttonClass("dark")}>
-              Book a Ride <ArrowRight className="size-4" aria-hidden="true" />
+              Book a ride <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

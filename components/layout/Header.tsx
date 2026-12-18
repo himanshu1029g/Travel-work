@@ -58,7 +58,7 @@ export function Header() {
           </nav>
           <div className="flex items-center gap-2">
             <Link href="/book/" className={buttonClass("primary", "md", "max-sm:hidden")}>
-              Book a Ride
+              Book a ride
             </Link>
             <MobileMenu />
           </div>

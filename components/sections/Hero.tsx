@@ -58,11 +58,11 @@ export function Hero() {
           </h1>
           <p data-hero="fade" className="mt-6 max-w-xl text-lg text-paper/85 sm:text-xl">
             One-way and round trips across Punjab, Himachal, J&amp;K and Delhi, plus airport drops and pickups. Share your
-            plan, we confirm on WhatsApp in minutes. <span className="font-semibold text-sarson">Chalo, chaliye!</span>
+            plan and we confirm on WhatsApp in minutes. <span className="font-semibold text-sarson">Chalo, chaliye!</span>
           </p>
           <div data-hero="fade" className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/book/" className={buttonClass("primary", "lg")}>
-              Book a Ride
+              Book a ride
             </Link>
             <a
               href={telLink}

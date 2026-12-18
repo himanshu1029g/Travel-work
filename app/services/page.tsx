@@ -236,7 +236,7 @@ export default function ServicesPage() {
                 <ol className="space-y-3">
                   {[
                     { t: "Send your flight details", d: "Flight number, date and terminal on WhatsApp or the booking form." },
-                    { t: "We plan the pickup", d: "Time worked back from your flight, with buffer for traffic and security." },
+                    { t: "We plan the pickup", d: "Time worked back from your flight, with a buffer for traffic and security." },
                     { t: "Driver details before the trip", d: "Name, phone and car number, so you know who is coming." },
                   ].map((step, i) => (
                     <li key={step.t} className="flex gap-4 rounded-2xl border border-asphalt-2 bg-asphalt-2/50 p-4">

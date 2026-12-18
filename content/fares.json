@@ -23,8 +23,8 @@
     "extra": ["Toll tax, at actuals", "Parking charges", "State entry permit, if any", "Extra km, stops or detours at the car's per-km rate"],
     "notes": [
       "One-way fares are for a direct drop between the two places shown.",
-      "Each car has a minimum fare for short trips.",
-      "Night pickups, hill routes and peak season fares may vary; the final fare is confirmed when you book.",
+      "Most cars have a minimum fare for short trips.",
+      "Fares for night pickups, hill routes and peak season may vary; the final fare is confirmed when you book.",
       "Round trips are worked out on the total kilometres driven. Multi-day trips add a daily driver allowance and night halt charges."
     ]
   }

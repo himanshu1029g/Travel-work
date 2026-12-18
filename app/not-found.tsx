@@ -25,10 +25,10 @@ export default function NotFound() {
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/" className={buttonClass("dark", "lg")}>
-            Back to Home
+            Back to home
           </Link>
           <Link href="/book/" className={buttonClass("primary", "lg")}>
-            Book a Ride
+            Book a ride
           </Link>
         </div>
       </div>

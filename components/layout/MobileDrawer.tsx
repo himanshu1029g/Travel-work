@@ -117,7 +117,7 @@ export default function MobileDrawer({
               </nav>
               <div className="mt-auto space-y-3 border-t border-asphalt-2 p-5">
                 <Link href="/book/" className={buttonClass("primary", "lg", "w-full")}>
-                  Book a Ride
+                  Book a ride
                 </Link>
                 <div className="grid grid-cols-2 gap-3">
                   <a href={telLink} className={buttonClass("outline-light", "md", "w-full")}>

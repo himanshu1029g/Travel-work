@@ -54,7 +54,7 @@ export function CTA({
 
             <div className="reveal relative flex flex-col gap-3 rounded-3xl border border-asphalt-3/70 bg-asphalt p-4 sm:p-5 lg:max-w-sm lg:justify-self-end">
               <Link href="/book/" className={buttonClass("primary", "lg", "w-full justify-between")}>
-                Book a Ride <ArrowRight className="size-5" aria-hidden="true" />
+                Book a ride <ArrowRight className="size-5" aria-hidden="true" />
               </Link>
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "lg", "w-full")}>
                 <WhatsAppIcon className="size-5" /> WhatsApp us

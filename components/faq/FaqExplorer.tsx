@@ -97,7 +97,7 @@ export function FaqExplorer({ topics, help, headingId }: { topics: FaqTopic[]; h
                 >
                   <span className="sr-only">, </span>
                   {t.items.length}
-                  <span className="sr-only"> questions</span>
+                  <span className="sr-only">{t.items.length === 1 ? " question" : " questions"}</span>
                 </span>
               </button>
             );

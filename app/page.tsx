@@ -15,7 +15,7 @@ import { CTA } from "@/components/sections/CTA";
 export const metadata = pageMetadata({
   title: "Taxi Service in Ludhiana | Sakshi Taxi Service, 24x7",
   description:
-    "Outstation taxi and airport transfers from Ludhiana. One-way and round trips in clean AC cabs with experienced drivers, clear fares. Book on WhatsApp 24x7.",
+    "Outstation taxis and airport transfers from Ludhiana. One-way and round trips in clean AC cabs with experienced drivers and clear fares. Book on WhatsApp 24x7.",
   path: "/",
   absoluteTitle: true,
 });

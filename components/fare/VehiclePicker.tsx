@@ -45,7 +45,7 @@ export function VehiclePicker({
               />
               <label
                 htmlFor={inputId}
-                className="relative flex h-full min-h-11 cursor-pointer flex-col rounded-2xl border-[1.5px] border-paper-2 bg-milestone px-3 py-2.5 transition-[border-color,background-color,box-shadow] duration-150 hover:border-asphalt-3/40 peer-checked:border-asphalt peer-checked:bg-sarson-soft/60 peer-checked:shadow-[0_6px_16px_-10px_rgb(23_25_30/0.5)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign peer-checked:[&_[data-tick]]:opacity-100"
+                className="relative flex h-full min-h-11 cursor-pointer flex-col rounded-2xl border-[1.5px] border-paper-2 bg-milestone px-3 py-2.5 transition-[border-color,background-color,box-shadow] duration-150 hover:border-asphalt-3/40 peer-checked:border-asphalt peer-checked:hover:border-asphalt peer-checked:bg-sarson-soft/60 peer-checked:shadow-[0_6px_16px_-10px_rgb(23_25_30/0.5)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign peer-checked:[&_[data-tick]]:opacity-100"
               >
                 <span
                   data-tick

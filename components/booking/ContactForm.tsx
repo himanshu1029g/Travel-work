@@ -76,7 +76,7 @@ export function ContactForm() {
                 />
                 <label
                   htmlFor={id}
-                  className="inline-flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] border-paper-2 bg-milestone px-4 text-sm font-semibold text-ink-muted transition-[background-color,border-color,color] duration-150 hover:border-asphalt-3/40 hover:text-asphalt peer-checked:border-asphalt peer-checked:bg-asphalt peer-checked:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign"
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] border-paper-2 bg-milestone px-4 text-sm font-semibold text-ink-muted transition-[background-color,border-color,color] duration-150 hover:border-asphalt-3/40 hover:text-asphalt peer-checked:border-asphalt peer-checked:bg-asphalt peer-checked:text-paper peer-checked:hover:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign"
                 >
                   {t}
                 </label>

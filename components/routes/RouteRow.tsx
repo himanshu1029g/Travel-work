@@ -8,13 +8,13 @@ export function RouteRow({ route: r }: { route: RouteSummary }) {
   return (
     <Link
       href={`/routes/${r.slug}/`}
-      className="group flex min-h-[4.25rem] items-center gap-3.5 px-4 py-2 transition-colors duration-150 hover:bg-sarson-soft focus-visible:-outline-offset-4 sm:px-5"
+      className="group flex min-h-[4.25rem] items-center gap-3 px-3.5 py-2 min-[400px]:gap-3.5 min-[400px]:px-4 transition-colors duration-150 hover:bg-sarson-soft focus-visible:-outline-offset-4 sm:px-5"
     >
       {/* mini milestone */}
       <span className="flex w-11 shrink-0 flex-col overflow-hidden rounded-t-full rounded-b-md border border-paper-2 bg-paper text-center">
         <span aria-hidden="true" className="h-2.5 bg-sarson" />
         <span className="signage pt-1 text-lg font-extrabold leading-none tabular-nums">{r.km}</span>
-        <span className="pb-1 text-[0.62rem] font-bold uppercase leading-none tracking-[0.1em] text-ink-muted"> km</span>
+        <span className="pb-1 text-xs font-bold uppercase leading-none tracking-[0.1em] lg:text-[0.62rem] text-ink-muted"> km</span>
       </span>
 
       <span className="min-w-0 flex-1">
@@ -24,7 +24,7 @@ export function RouteRow({ route: r }: { route: RouteSummary }) {
           <span className="sr-only">to</span>
           {r.airport && <Plane className="size-3.5 text-sign" aria-hidden="true" />}
         </span>
-        <span className="signage mt-0.5 block text-[1.3rem] font-extrabold leading-[1.05] text-asphalt">{r.to}</span>
+        <span className="signage mt-0.5 block text-[1.05rem] min-[360px]:text-[1.15rem] min-[400px]:text-[1.3rem] font-extrabold leading-[1.05] text-asphalt">{r.to}</span>
       </span>
 
       <span className="shrink-0 text-right">

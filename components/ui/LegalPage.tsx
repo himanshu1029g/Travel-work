@@ -78,7 +78,7 @@ export function LegalPage({
               <h2 id={`${s.id}-title`} className="text-2xl font-extrabold text-asphalt">
                 {s.title}
               </h2>
-              <div className="mt-3 max-w-2xl space-y-3 text-ink-muted [&_a]:font-semibold [&_a]:text-sign [&_a]:underline [&_a]:underline-offset-2 [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_li]:marker:text-sarson-deep [&_ul]:space-y-2">
+              <div className="mt-3 max-w-2xl space-y-3 break-words text-ink-muted [&_a]:font-semibold [&_a]:text-sign [&_a]:underline [&_a]:underline-offset-2 [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_li]:marker:text-sarson-deep [&_ul]:space-y-2">
                 {s.body}
               </div>
             </section>

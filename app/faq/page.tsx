@@ -49,7 +49,7 @@ export default function FaqPage() {
             topics={topics}
             headingId="faq-browse-title"
             help={
-              <aside aria-labelledby="faq-help" className="on-dark relative overflow-hidden rounded-3xl bg-asphalt p-6 text-paper">
+              <aside aria-labelledby="faq-help" className="on-dark relative overflow-hidden rounded-3xl bg-asphalt p-5 pb-7 text-paper sm:p-6">
                 <div aria-hidden="true" className="lane-dashes absolute inset-x-0 bottom-0 opacity-80" />
                 <div className="flex items-start gap-4">
                   <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-sarson text-asphalt">
@@ -65,16 +65,16 @@ export default function FaqPage() {
                     </p>
                   </div>
                 </div>
-                <div className="mt-5 grid grid-cols-2 gap-2.5">
+                <div className="mt-5 grid gap-2.5 min-[360px]:grid-cols-2">
                   <a
                     href={waLink(`Hello ${site.name}, I have a question.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={buttonClass("whatsapp", "md", "w-full")}
+                    className={buttonClass("whatsapp", "md", "w-full max-sm:px-3")}
                   >
                     <WhatsAppIcon className="size-5" /> WhatsApp
                   </a>
-                  <a href={telLink} className={buttonClass("outline-light", "md", "w-full")}>
+                  <a href={telLink} className={buttonClass("outline-light", "md", "w-full max-sm:px-3")}>
                     <Phone className="size-4" aria-hidden="true" /> Call now
                   </a>
                 </div>

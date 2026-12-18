@@ -34,7 +34,7 @@ export function RouteBoard({
 
   return (
     <div className="flex min-w-0 flex-col overflow-hidden">
-      <ul id={id} className="-mb-px grid lg:grid-cols-2">
+      <ul id={id} className="-mb-px grid grid-cols-1 lg:grid-cols-2">
         {routes.map((r, i) => (
           <li
             key={r.slug}

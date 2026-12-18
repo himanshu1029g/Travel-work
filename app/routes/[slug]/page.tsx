@@ -155,7 +155,7 @@ export default async function RoutePage({ params }: PageProps<"/routes/[slug]">)
                         </td>
                         <td className="px-2 py-2.5 text-right">
                           <span className="signage block text-2xl font-extrabold leading-none tabular-nums">{formatINR(fare)}</span>
-                          {fare === lowest && <span className="mt-1 block text-xs font-bold leading-none text-sign">Lowest fare</span>}
+                          {fare === lowest && <span className="mt-1 block whitespace-nowrap text-xs font-bold leading-none text-sign">Lowest fare</span>}
                         </td>
                         <td className="py-2.5 pl-2 pr-3 text-right sm:pr-4">
                           <Link
@@ -184,7 +184,7 @@ export default async function RoutePage({ params }: PageProps<"/routes/[slug]">)
                   <ul className="mt-2 divide-y divide-paper-2">
                     {quoted.map((v) => (
                       <li key={v.id} className="flex min-h-12 items-center justify-between gap-3">
-                        <Link href={bookUrl(v.id)} aria-label={`Book ${v.name} from ${r.from} to ${r.to}`} className="py-2.5 font-semibold underline-offset-4 hover:underline">
+                        <Link href={bookUrl(v.id)} aria-label={`Book ${v.name} from ${r.from} to ${r.to}`} className="min-w-0 py-2.5 font-semibold underline-offset-4 hover:underline">
                           {v.name}
                         </Link>
                         <a
@@ -192,7 +192,7 @@ export default async function RoutePage({ params }: PageProps<"/routes/[slug]">)
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Ask for the ${v.name} fare from ${r.from} to ${r.to} on WhatsApp`}
-                          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-sign underline-offset-4 hover:underline"
+                          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-bold text-sign underline-offset-4 hover:underline"
                         >
                           <WhatsAppIcon className="size-4" /> Ask for fare
                         </a>
@@ -275,7 +275,7 @@ export default async function RoutePage({ params }: PageProps<"/routes/[slug]">)
       </section>
 
       {/* ---------- 03 questions + 04 related ---------- */}
-      <Container className={`grid gap-12 py-12 sm:py-16 lg:gap-14 ${related.length > 0 ? "lg:grid-cols-2" : ""}`}>
+      <Container className={`grid grid-cols-1 gap-12 py-12 sm:py-16 lg:gap-14 ${related.length > 0 ? "lg:grid-cols-2" : ""}`}>
         <section aria-labelledby="route-faq">
           <ScreenHeading layout="stack" index="03" label="Questions" id="route-faq" title={`${r.from} to ${r.to}: questions`} />
           <div className="reveal mt-6">
@@ -289,9 +289,9 @@ export default async function RoutePage({ params }: PageProps<"/routes/[slug]">)
         {related.length > 0 && (
           <section aria-labelledby="related">
             <ScreenHeading layout="stack" index="04" label="Related routes" id="related" title="People also book" />
-            <ul className="mt-6 grid gap-4 min-[480px]:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
               {related.map((x) => (
-                <li key={x.slug} className="reveal min-h-40">
+                <li key={x.slug} className="reveal sm:min-h-40">
                   <RouteCard route={toSummary(x)} />
                 </li>
               ))}

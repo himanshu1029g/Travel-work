@@ -53,7 +53,7 @@ export function FaqExplorer({ topics, help, headingId }: { topics: FaqTopic[]; h
           role="tablist"
           aria-labelledby={headingId}
           onKeyDown={onKeyDown}
-          className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 lg:flex-col lg:flex-nowrap lg:overflow-visible"
+          className="relative -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:px-0 lg:flex-col lg:flex-nowrap lg:overflow-visible"
         >
           {topics.map((t, i) => {
             const Icon = icons[t.icon];
@@ -135,7 +135,7 @@ export function FaqExplorer({ topics, help, headingId }: { topics: FaqTopic[]; h
                   open={j === 0}
                   className="group rounded-2xl border border-paper-2 bg-milestone/70 transition-[background-color,border-color,box-shadow] duration-200 hover:border-asphalt/20 open:border-sarson/70 open:bg-milestone open:shadow-[var(--shadow-stone)]"
                 >
-                  <summary className="flex min-h-14 items-center gap-4 px-5 py-4 text-left sm:px-6">
+                  <summary className="flex min-h-14 items-center gap-3 px-4 py-3.5 text-left sm:gap-4 sm:px-6 sm:py-4">
                     <span aria-hidden="true" className="signage w-7 shrink-0 text-xl font-extrabold text-sarson-deep">
                       {String(j + 1).padStart(2, "0")}
                     </span>
@@ -149,7 +149,7 @@ export function FaqExplorer({ topics, help, headingId }: { topics: FaqTopic[]; h
                       <Plus className="size-4" />
                     </span>
                   </summary>
-                  <div className="pb-5 pl-16 pr-5 text-[0.95rem] leading-relaxed text-ink-muted sm:pl-[4.25rem] sm:pr-6">
+                  <div className="px-4 pb-4 text-[0.95rem] leading-relaxed text-ink-muted sm:pb-5 sm:pl-[4.25rem] sm:pr-6">
                     <p>{item.a}</p>
                   </div>
                 </details>

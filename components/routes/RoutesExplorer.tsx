@@ -23,7 +23,7 @@ const readUrl = () => window.location.search;
 const readUrlOnServer = () => "";
 
 const selectClass =
-  "block min-h-12 w-full cursor-pointer appearance-none truncate rounded-xl border-[1.5px] border-paper-2 bg-paper/50 py-2 pl-3.5 pr-10 text-base font-semibold text-asphalt transition-[border-color,box-shadow] duration-150 hover:border-asphalt-3/40 focus:border-asphalt focus:outline-hidden focus:ring-4 focus:ring-sarson/40";
+  "block min-h-12 w-full cursor-pointer appearance-none truncate rounded-xl border-[1.5px] border-paper-2 bg-paper/50 py-2 pl-2.5 pr-6.5 text-base font-semibold text-asphalt transition-[border-color,box-shadow] duration-150 hover:border-asphalt-3/40 focus:border-asphalt focus:outline-hidden focus:ring-4 focus:ring-sarson/40 min-[400px]:pl-3.5 min-[400px]:pr-8 sm:pr-10";
 
 /**
  * The /routes/ finder: search + filters on top, then either the grouped board (nothing chosen) or
@@ -106,7 +106,7 @@ export function RoutesExplorer({
           }}
           className="rounded-3xl border border-paper-2 bg-milestone p-3.5 shadow-[var(--shadow-lift)] sm:p-5"
         >
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-[minmax(0,1fr)_13rem_13rem] lg:items-end">
+          <div className="grid grid-cols-2 gap-x-2.5 gap-y-3 sm:gap-3 lg:grid-cols-[minmax(0,1fr)_13rem_13rem] lg:items-end">
             <div className="col-span-2 lg:col-span-1">
               <label htmlFor="route-search" className="mb-1.5 block text-sm font-semibold">
                 Where are you going?
@@ -119,7 +119,7 @@ export function RoutesExplorer({
                   type="search"
                   enterKeyHint="search"
                   autoComplete="off"
-                  placeholder="Shimla, or Delhi to Ludhiana"
+                  placeholder="Try Shimla or Delhi"
                   value={f.q}
                   maxLength={80}
                   onChange={(e) => update({ q: e.target.value })}
@@ -161,7 +161,7 @@ export function RoutesExplorer({
             <div
               role="group"
               aria-label="Filter routes"
-              className="-mx-3.5 flex gap-2 overflow-x-auto px-3.5 py-1.5 [scrollbar-width:none] sm:-mx-5 sm:px-5 lg:mx-0 lg:flex-wrap lg:px-0 [&::-webkit-scrollbar]:hidden"
+              className="relative -mx-3.5 flex gap-2 overflow-x-auto px-3.5 py-1.5 [scrollbar-width:none] sm:-mx-5 sm:px-5 lg:mx-0 lg:flex-wrap lg:px-0 [&::-webkit-scrollbar]:hidden"
             >
               <Chip on={f.type === "airport"} onClick={() => update({ type: f.type === "airport" ? "" : "airport" })}>
                 <Plane className="size-4" aria-hidden="true" /> Airport
@@ -202,7 +202,7 @@ export function RoutesExplorer({
       {active ? (
         <section aria-labelledby="results-title" className="pb-14 pt-8 sm:pb-16">
           <Container>
-            <h2 id="results-title" className={results.length ? "mb-4 text-2xl font-extrabold sm:text-3xl" : "sr-only"}>
+            <h2 id="results-title" className={results.length ? "mb-4 break-words text-2xl font-extrabold sm:text-3xl" : "sr-only"}>
               {q ? `Routes for “${q}”` : results.length === routes.length ? "All routes" : "Matching routes"}
             </h2>
             {results.length > 0 ? (
@@ -213,9 +213,9 @@ export function RoutesExplorer({
                 <FareNote />
               </>
             ) : (
-              <div className="on-dark grid gap-6 rounded-3xl bg-asphalt p-6 text-paper sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
-                <div>
-                  <p className="signage text-3xl font-extrabold leading-none sm:text-4xl">
+              <div className="on-dark grid gap-6 rounded-3xl bg-asphalt p-5 text-paper sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
+                <div className="min-w-0">
+                  <p className="signage break-words text-3xl font-extrabold leading-none sm:text-4xl">
                     {q ? `“${q}” is not on this board` : "Nothing matches these filters"}
                   </p>
                   <p className="mt-3 max-w-xl text-on-dark-muted">
@@ -268,7 +268,7 @@ export function RoutesExplorer({
                     aria-labelledby={`region-${g.id}`}
                     className="grid overflow-hidden rounded-3xl border border-paper-2 bg-milestone shadow-[var(--shadow-stone)] lg:grid-cols-[15rem_minmax(0,1fr)]"
                   >
-                    <div className="on-dark relative flex items-end justify-between gap-4 overflow-hidden bg-asphalt px-4 py-4 text-paper sm:px-5 lg:flex-col lg:items-start lg:justify-start lg:gap-5 lg:p-6">
+                    <div className="on-dark relative flex flex-col gap-2 overflow-hidden bg-asphalt px-4 py-4 text-paper sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:px-5 lg:flex-col lg:items-start lg:justify-start lg:gap-5 lg:p-6">
                       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-sarson lg:inset-y-0 lg:right-auto lg:h-auto lg:w-1.5" />
                       <div>
                         <h3 id={`region-${g.id}`} className="signage text-[1.6rem] font-extrabold leading-none lg:text-[1.9rem]">
@@ -276,7 +276,7 @@ export function RoutesExplorer({
                         </h3>
                         <p className="mt-1.5 text-sm leading-snug text-on-dark-muted">{g.blurb}</p>
                       </div>
-                      <p className="shrink-0 text-right text-sm leading-snug text-on-dark-muted lg:text-left">
+                      <p className="flex shrink-0 gap-x-2 text-sm leading-snug text-on-dark-muted sm:block sm:text-right lg:text-left">
                         <span className="block font-bold text-sarson">
                           {g.list.length} {g.list.length === 1 ? "route" : "routes"}
                         </span>
@@ -321,15 +321,15 @@ function Select({
   children: ReactNode;
 }) {
   return (
-    <div className="min-w-0">
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">
+    <div className="min-w-0 max-[359px]:col-span-2 max-[359px]:flex max-[359px]:items-center max-[359px]:gap-2">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold max-[359px]:mb-0 max-[359px]:w-23 max-[359px]:shrink-0">
         {label}
       </label>
-      <div className="relative">
+      <div className="relative min-w-0 max-[359px]:flex-1">
         <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={selectClass}>
           {children}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
+        <ChevronDown className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-ink-muted sm:right-3.5" aria-hidden="true" />
       </div>
     </div>
   );

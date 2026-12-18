@@ -79,7 +79,7 @@ export default function TermsPage() {
           title: "Contact",
           body: (
             <>
-              <p>
+              <p className="max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:max-w-full max-lg:[&_a]:items-center max-lg:[&_a]:[overflow-wrap:anywhere]">
                 <a href={telLink}>{site.phone.display}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
               </p>
             </>

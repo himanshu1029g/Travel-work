@@ -37,7 +37,7 @@ export default function AboutPage() {
       {/* 01 Story: copy on the left, photo + numbers on the right */}
       <section aria-labelledby="story-title" className="relative bg-paper">
         <Container className={screenClass}>
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+          <div className="grid gap-8 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
             <div>
               <ScreenHeading
                 index="01"
@@ -64,7 +64,7 @@ export default function AboutPage() {
                 aspect="5 / 4"
                 width={800}
                 height={640}
-                className="rounded-3xl"
+                className={`rounded-3xl ${about.story.image.src ? "" : "max-lg:aspect-auto! max-lg:flex-row max-lg:pb-[4.5rem]"}`}
               />
               <ul
                 aria-label={`${site.name} in numbers`}
@@ -106,27 +106,27 @@ export default function AboutPage() {
             intro="The cars got newer and the bookings moved to WhatsApp. The way we work did not change."
           />
 
-          <div className="relative mt-10 lg:mt-12">
+          <div className="relative mt-7 sm:mt-10 lg:mt-12">
             {/* the road the milestones stand on (desktop) */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[1.1rem] hidden h-3 rounded-full bg-asphalt-2 lg:block">
               <span data-lane-scrub className="lane-dashes absolute inset-x-4 top-1/2 h-1 -translate-y-1/2 bg-[length:52px_4px] opacity-70" />
             </div>
-            <ol className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            <ol className="relative grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-6">
               {about.timeline.map((t, i) => (
                 <li key={t.title} className="reveal relative">
                   <span
                     aria-hidden="true"
-                    className="relative z-10 mx-0 flex h-12 w-10 flex-col overflow-hidden rounded-b-md rounded-t-full bg-milestone shadow-[0_8px_18px_-8px_rgb(0_0_0/0.6)]"
+                    className="absolute left-4 top-4 z-10 mx-0 flex h-12 w-10 flex-col overflow-hidden rounded-b-md rounded-t-full bg-milestone shadow-[0_8px_18px_-8px_rgb(0_0_0/0.6)] sm:relative sm:left-auto sm:top-auto"
                   >
                     <span className="h-4 bg-sarson" />
                     <span className="signage grid flex-1 place-items-center text-sm font-extrabold text-asphalt">{i + 1}</span>
                   </span>
-                  <div className="mt-4 h-[calc(100%-4rem)] rounded-3xl border border-asphalt-2 bg-[#1d2026] p-6 transition-colors duration-300 hover:border-sarson/40">
-                    <p className="signage text-sm font-bold tracking-[0.12em] text-sarson">
+                  <div className="rounded-3xl border border-asphalt-2 bg-[#1d2026] p-4 sm:mt-4 sm:h-[calc(100%-4rem)] sm:p-6 transition-colors duration-300 hover:border-sarson/40">
+                    <p className="signage text-sm font-bold tracking-[0.12em] text-sarson max-sm:pl-[3.25rem]">
                       <span className="sr-only">Step {i + 1}: </span>
                       {t.year}
                     </p>
-                    <h3 className="mt-2 text-[1.4rem] font-extrabold text-paper">{t.title}</h3>
+                    <h3 className="mt-1 text-[1.3rem] font-extrabold text-paper max-sm:min-h-6 max-sm:pl-[3.25rem] sm:mt-2 sm:text-[1.4rem]">{t.title}</h3>
                     <p className="mt-2 text-[0.95rem] leading-relaxed text-on-dark-muted">{t.text}</p>
                   </div>
                 </li>
@@ -139,9 +139,9 @@ export default function AboutPage() {
       {/* 03 Founder note */}
       <section aria-labelledby="founder-title" className="relative border-b border-paper-2 bg-milestone">
         <Container className={screenClass}>
-          <div className="grid items-center gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-            <div className="reveal relative mx-auto w-full max-w-[20rem]">
-              <span aria-hidden="true" className="absolute -left-3 -top-3 h-full w-full rounded-3xl bg-sarson-soft" />
+          <div className="grid items-center gap-9 sm:gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+            <div className={`reveal relative mx-auto w-full sm:max-w-[20rem] ${about.founder.image.src ? "max-w-[15rem]" : ""}`}>
+              <span aria-hidden="true" className="absolute -left-3 -top-3 h-full w-full rounded-3xl bg-sarson-soft max-sm:-left-2 max-sm:-top-2" />
               <PhotoOrPlaceholder
                 src={about.founder.image.src}
                 alt={about.founder.image.alt}
@@ -150,7 +150,7 @@ export default function AboutPage() {
                 aspect="4 / 5"
                 width={640}
                 height={800}
-                className="relative rounded-3xl"
+                className={`relative rounded-3xl ${about.founder.image.src ? "" : "max-lg:aspect-auto! max-lg:flex-row max-lg:pb-9 max-lg:pt-6"}`}
               />
               <p className="absolute -bottom-4 right-4 rounded-full bg-asphalt px-4 py-2 text-sm font-bold text-paper shadow-[var(--shadow-lift)]">
                 Since {site.foundedYear}
@@ -201,31 +201,33 @@ export default function AboutPage() {
           <div className="mt-8 grid gap-5 lg:grid-cols-[1.3fr_0.7fr] lg:gap-6">
             <ul
               aria-label="Our promises"
-              className="grid gap-4 sm:grid-cols-2 sm:gap-px sm:overflow-hidden sm:rounded-3xl sm:border sm:border-asphalt-2 sm:bg-asphalt-2"
+              className="grid gap-3 sm:grid-cols-2 sm:gap-px sm:overflow-hidden sm:rounded-3xl sm:border sm:border-asphalt-2 sm:bg-asphalt-2"
             >
               {about.values.map((v, i) => {
                 const Icon = valueIcons[i] ?? Check;
                 return (
                   <li
                     key={v.title}
-                    className="reveal group relative rounded-3xl border border-asphalt-2 bg-asphalt p-6 transition-colors duration-300 hover:bg-[#1d2026] sm:rounded-none sm:border-0"
+                    className="reveal group relative rounded-3xl border border-asphalt-2 bg-asphalt p-4 max-sm:flex max-sm:gap-3.5 sm:p-6 transition-colors duration-300 hover:bg-[#1d2026] sm:rounded-none sm:border-0"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="shrink-0 sm:flex sm:items-center sm:justify-between">
                       <span className="grid size-11 place-items-center rounded-2xl bg-sarson text-asphalt transition-transform duration-300 group-hover:-rotate-6">
                         <Icon className="size-5" aria-hidden="true" />
                       </span>
-                      <span aria-hidden="true" className="signage text-2xl font-bold text-asphalt-3 transition-colors duration-300 group-hover:text-sarson">
+                      <span aria-hidden="true" className="signage text-2xl font-bold text-asphalt-3 transition-colors duration-300 group-hover:text-sarson max-sm:absolute max-sm:right-4 max-sm:top-3">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                     </div>
-                    <h3 className="mt-4 text-[1.35rem] font-extrabold text-paper">{v.title}</h3>
-                    <p className="mt-1.5 text-[0.95rem] leading-relaxed text-on-dark-muted">{v.text}</p>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-[1.35rem] font-extrabold text-paper max-sm:pr-9 sm:mt-4">{v.title}</h3>
+                      <p className="mt-1 text-[0.95rem] leading-relaxed text-on-dark-muted sm:mt-1.5">{v.text}</p>
+                    </div>
                   </li>
                 );
               })}
             </ul>
 
-            <div className="reveal relative overflow-hidden rounded-3xl bg-sarson p-6 text-asphalt sm:p-7">
+            <div className="reveal relative overflow-hidden rounded-3xl bg-sarson p-5 text-asphalt sm:p-7">
               <span aria-hidden="true" className="absolute -right-10 -top-10 size-40 rounded-full bg-[#ffc21a]" />
               <p className="relative text-xs font-bold uppercase tracking-[0.2em]">Driver standards</p>
               <h3 className="relative mt-1.5 text-[1.7rem] font-extrabold">Who will be behind the wheel</h3>

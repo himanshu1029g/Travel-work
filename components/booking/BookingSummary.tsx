@@ -88,7 +88,7 @@ export function BookingSummary({
         />
         <dl className="relative space-y-2">
           <Stop label="From" value={pickup} placeholder="Pickup place">
-            <span className="size-3 rounded-full border-2 border-sarson" />
+            <span className="block size-3 rounded-full border-2 border-sarson" />
           </Stop>
           <Stop label="To" value={drop} placeholder="Drop place">
             <MapPin className="size-5 fill-sarson text-asphalt" />
@@ -174,7 +174,7 @@ function Stop({
         <span aria-hidden="true">{children}</span>
         <span className="sr-only">{label}</span>
       </dt>
-      <dd className={`min-w-0 truncate text-lg font-bold leading-snug ${filled ? "text-paper" : "text-on-dark-muted"}`}>
+      <dd className={`min-w-0 break-words text-lg font-bold lg:truncate leading-snug ${filled ? "text-paper" : "text-on-dark-muted"}`}>
         {filled || placeholder}
       </dd>
     </div>

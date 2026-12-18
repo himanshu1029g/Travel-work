@@ -5,7 +5,7 @@ import { Check, PencilLine, Search, X } from "lucide-react";
 import type { FareTripType } from "@/data/fares";
 import type { VehicleId } from "@/data/fleet";
 import { formatINR } from "@/lib/format";
-import { inputClass } from "@/components/booking/fields";
+import { MOBILE_BAR, inputClass } from "@/components/booking/fields";
 import type { EstimatorRoute } from "./FareEstimator";
 import { browseRoutes, highlightParts, queryWords, searchRoutes, type Range, type RouteMatch } from "./routeSearch";
 import { shortVehicleName } from "./VehiclePicker";
@@ -17,8 +17,6 @@ const OTHER_TRIP: Record<FareTripType, FareTripType> = { outstation: "airport", 
 
 /** Popup height limits in px, and the room we want below the field before scrolling it up. */
 const POPUP = { min: 176, max: 400, wanted: 300 };
-/** Height of the fixed Call / WhatsApp bar shown under 768px. */
-const MOBILE_BAR = 64;
 
 function Highlighted({ text, ranges }: { text: string; ranges: Range[] }) {
   return highlightParts(text, ranges).map((part, i) =>
@@ -224,7 +222,7 @@ export function RoutePicker({
         if (!event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
-      <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-sign" aria-hidden="true" />
+      <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-sign max-sm:left-3.5" aria-hidden="true" />
       <input
         ref={inputRef}
         id={id}
@@ -241,7 +239,10 @@ export function RoutePicker({
         spellCheck={false}
         enterKeyHint="search"
         placeholder="Search a city, e.g. Shimla"
-        className={`${inputClass} h-[3.375rem] truncate pl-12 pr-12 font-semibold placeholder:font-normal`}
+        className={`${inputClass} h-[3.375rem] truncate pl-12 pr-12 font-semibold placeholder:font-normal max-sm:pl-11 max-sm:placeholder:text-[0.9rem] ${
+          // the clear button is gone when the field is empty, so the hint may use its space
+          text === "" ? "max-sm:pr-3" : ""
+        } ${typed === null ? "peer max-sm:not-focus:text-transparent" : ""}`}
         value={text}
         onChange={(event) => search(event.target.value)}
         onFocus={(event) => event.target.select()}
@@ -251,6 +252,16 @@ export function RoutePicker({
         }}
         onKeyDown={onKeyDown}
       />
+      {/* An input cannot wrap, so on phones the chosen route is drawn over it until the field is being edited.
+          The distance is left out: it is shown under the field. */}
+      {typed === null && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-[2.875rem] right-12 flex items-center font-semibold leading-tight text-asphalt peer-focus:hidden sm:hidden forced-colors:hidden"
+        >
+          {selected ? `${selected.from} → ${selected.to}` : chosenText}
+        </span>
+      )}
       {text !== "" && (
         <button
           type="button"
@@ -296,7 +307,7 @@ export function RoutePicker({
                           {group.label}
                         </span>
                         {showsFixedFare && (
-                          <span aria-hidden="true" className="truncate font-semibold text-ink-muted">
+                          <span aria-hidden="true" className="min-w-0 text-right font-semibold text-ink-muted lg:truncate">
                             {shortVehicleName(vehicle)}, one way
                           </span>
                         )}
@@ -314,7 +325,7 @@ export function RoutePicker({
                             aria-label={`${route.from} to ${route.to}, ${route.distanceKm} km, ${route.time}${
                               fare === undefined ? "" : `, fixed one-way fare ${formatINR(fare)} by ${shortVehicleName(vehicle)}`
                             }`}
-                            className={`${optionClass(index)} flex min-h-14 scroll-mt-9 items-center justify-between gap-3 py-2`}
+                            className={`${optionClass(index)} flex min-h-14 scroll-mt-12 items-center justify-between gap-3 py-2 lg:scroll-mt-9`}
                             onMouseMove={() => setActive(index)}
                             onClick={() => choose(index)}
                           >

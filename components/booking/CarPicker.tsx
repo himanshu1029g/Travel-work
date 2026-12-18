@@ -48,6 +48,13 @@ export function CarPicker({
   return (
     <fieldset className="min-w-0">
       <legend className="sr-only">Vehicle</legend>
+      {/* On phones the cards are taller than the screen, so the message shows where the page scrolls to. */}
+      {error && (
+        <p aria-hidden="true" className="mb-2 flex items-start gap-1.5 text-sm font-medium text-danger sm:hidden">
+          <AlertCircle className="mt-0.5 size-4 shrink-0" />
+          {error}
+        </p>
+      )}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {fleet.map((v) => {
           const checked = value === v.id;
@@ -86,16 +93,16 @@ export function CarPicker({
                     </span>
                   )}
                   {tooSmall && (
-                    <span className="absolute bottom-1.5 left-1.5 rounded-full bg-milestone px-2 py-0.5 text-xs font-bold text-danger">
+                    <span className="absolute bottom-1.5 left-1.5 rounded-full bg-milestone px-2 py-0.5 text-xs font-bold text-danger max-sm:left-1 max-sm:rounded-md max-sm:px-1.5 max-sm:leading-tight">
                       Too small for {passengers}
                     </span>
                   )}
                 </span>
-                <span className="flex flex-1 flex-col px-3 pb-2.5 pt-2 text-asphalt">
+                <span className="flex flex-1 flex-col px-2.5 pb-2.5 pt-2 text-asphalt sm:px-3">
                   <span className="text-sm font-bold leading-tight">{v.label.replace(/\s*\(.*\)\s*$/, "")}</span>
                   <span className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-xs text-ink-muted">
-                    <span className="inline-flex items-center gap-1">
-                      <Users className="size-3.5" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                      <Users className="size-3.5 shrink-0" aria-hidden="true" />
                       {seatRange(v)} seats
                     </span>
                     {perKm !== undefined && (
@@ -138,7 +145,7 @@ export function CarPicker({
       </div>
 
       {error && (
-        <p id="vehicle-error" className="mt-2 flex items-start gap-1.5 text-sm font-medium text-danger">
+        <p id="vehicle-error" className="mt-2 hidden items-start gap-1.5 text-sm font-medium text-danger sm:flex">
           <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           {error}
         </p>

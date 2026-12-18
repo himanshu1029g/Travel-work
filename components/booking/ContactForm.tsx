@@ -8,7 +8,9 @@ import { buttonClass } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import {
   Field,
+  dismissKeyboardOnEnter,
   fieldAria,
+  focusField,
   inputClass,
   isValidPersonName,
   normaliseIndianMobile,
@@ -41,7 +43,7 @@ export function ContactForm() {
     setErrors(e);
     const first = Object.keys(e)[0];
     if (first) {
-      document.getElementById(`c-${first}`)?.focus();
+      focusField(document.getElementById(`c-${first}`));
       return;
     }
     openWhatsApp(
@@ -58,7 +60,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate aria-label="Send an enquiry" className="space-y-4">
-      <fieldset>
+      <fieldset className="min-w-0">
         <legend className="mb-1.5 text-sm font-semibold text-asphalt">What is it about?</legend>
         <div className="flex flex-wrap gap-2">
           {topics.map((t) => {
@@ -86,12 +88,15 @@ export function ContactForm() {
         </div>
       </fieldset>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field id="c-name" label="Your name" error={errors.name}>
           <input
             {...fieldAria("c-name", errors.name)}
             type="text"
             autoComplete="name"
+            autoCapitalize="words"
+            enterKeyHint="done"
+            onKeyDown={dismissKeyboardOnEnter}
             placeholder="Full name"
             className={inputClass}
             value={name}
@@ -108,6 +113,8 @@ export function ContactForm() {
             type="tel"
             inputMode="numeric"
             autoComplete="tel"
+            enterKeyHint="done"
+            onKeyDown={dismissKeyboardOnEnter}
             placeholder="98765 43210"
             className={inputClass}
             value={phone}

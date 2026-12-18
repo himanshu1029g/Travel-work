@@ -10,6 +10,7 @@ import {
   Field,
   PlaceAutocomplete,
   TimePicker,
+  dismissKeyboardOnEnter,
   fieldAria,
   inputClass,
   isValidISODate,
@@ -161,9 +162,9 @@ export function BookingForm({ placeSuggestions, routes }: { placeSuggestions: st
       aria-label="Book a ride"
       aria-describedby="booking-note"
       // Right padding on small laptops keeps the summary clear of the floating call buttons.
-      className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:pr-12 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-6 min-[85rem]:pr-0"
+      className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:pr-12 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-6 min-[85rem]:pr-0"
     >
-      <div className="min-w-0 rounded-3xl border border-paper-2 bg-milestone p-5 shadow-[var(--shadow-lift)] sm:p-6">
+      <div className="min-w-0 rounded-3xl border border-paper-2 bg-milestone p-4 shadow-[var(--shadow-lift)] min-[25rem]:p-5 sm:p-6">
         <Group
           id="trip"
           step={1}
@@ -173,7 +174,7 @@ export function BookingForm({ placeSuggestions, routes }: { placeSuggestions: st
             <TripTypeTabs name="tripType" value={v.tripType} onChange={(tripType) => update({ tripType })} variant="pill" />
           }
         >
-          <div className="grid gap-x-2 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 gap-x-2 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
             <Field id="pickup" label="Pickup location" error={errors.pickup}>
               <PlaceAutocomplete
                 id="pickup"
@@ -211,7 +212,7 @@ export function BookingForm({ placeSuggestions, routes }: { placeSuggestions: st
           title="Date, time and people"
           done={isValidISODate(v.date) && isValidTime(v.time) && !!v.passengers}
         >
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Field id="date" label="Travel date" error={errors.date}>
               <DatePicker
                 id="date"
@@ -255,12 +256,15 @@ export function BookingForm({ placeSuggestions, routes }: { placeSuggestions: st
           title="Your details"
           done={isValidPersonName(v.name) && !!normaliseIndianMobile(v.phone)}
         >
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field id="name" label="Full name" error={errors.name}>
               <input
                 {...fieldAria("name", errors.name)}
                 type="text"
                 autoComplete="name"
+                autoCapitalize="words"
+                enterKeyHint="done"
+                onKeyDown={dismissKeyboardOnEnter}
                 className={inputClass}
                 value={v.name}
                 maxLength={80}
@@ -273,6 +277,8 @@ export function BookingForm({ placeSuggestions, routes }: { placeSuggestions: st
                 type="tel"
                 inputMode="numeric"
                 autoComplete="tel"
+                enterKeyHint="done"
+                onKeyDown={dismissKeyboardOnEnter}
                 placeholder="98765 43210"
                 className={inputClass}
                 value={v.phone}

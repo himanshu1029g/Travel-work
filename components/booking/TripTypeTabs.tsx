@@ -47,7 +47,7 @@ export function TripTypeTabs({
                 />
                 <label
                   htmlFor={id}
-                  className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-sm font-semibold text-ink-muted transition-[background-color,color,box-shadow] duration-150 hover:text-asphalt peer-checked:bg-asphalt peer-checked:text-paper peer-checked:hover:text-paper peer-checked:shadow-[0_4px_12px_-4px_rgb(23_25_30/0.45)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign sm:px-4 peer-checked:[&>svg]:text-sarson max-[410px]:[&>svg]:hidden"
+                  className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1 text-sm font-semibold text-ink-muted transition-[background-color,color,box-shadow] duration-150 hover:text-asphalt peer-checked:bg-asphalt peer-checked:text-paper peer-checked:hover:text-paper peer-checked:shadow-[0_4px_12px_-4px_rgb(23_25_30/0.45)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign sm:px-4 peer-checked:[&>svg]:text-sarson max-[410px]:[&>svg]:hidden"
                 >
                   <Icon className="size-4 shrink-0" aria-hidden="true" />
                   {t.label}

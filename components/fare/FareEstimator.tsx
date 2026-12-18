@@ -25,7 +25,7 @@ import { formatINR } from "@/lib/format";
 import { openWhatsApp } from "@/lib/whatsapp";
 import { buttonClass } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { Field, inputClass, readPrefill } from "@/components/booking/fields";
+import { Field, dismissKeyboardOnEnter, inputClass, readPrefill } from "@/components/booking/fields";
 import { PillToggle, type PillOption } from "./PillToggle";
 import { RoutePicker } from "./RoutePicker";
 import { VehiclePicker, shortVehicleName } from "./VehiclePicker";
@@ -160,9 +160,9 @@ export function FareEstimator({
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_25rem]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_25rem]">
         {/* ---------------- Inputs ---------------- */}
-        <div className="rounded-3xl border border-paper-2 bg-milestone p-5 shadow-[var(--shadow-lift)] sm:p-6">
+        <div className="rounded-3xl border border-paper-2 bg-milestone p-4 shadow-[var(--shadow-lift)] min-[25rem]:p-5 sm:p-6">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-sign">Step 1 · Your trip</p>
           <h2 className="mt-0.5 text-2xl font-extrabold leading-tight">Plan the ride</h2>
 
@@ -217,11 +217,14 @@ export function FareEstimator({
                   id={`${uid}-km`}
                   type="text"
                   inputMode="numeric"
+                  autoComplete="off"
+                  enterKeyHint="done"
                   className={`${inputClass} pr-12`}
                   aria-invalid={kmError ? true : undefined}
                   aria-describedby={kmError ? `${uid}-km-error` : `${uid}-km-hint`}
                   value={customKm}
                   onChange={(e) => setCustomKm(e.target.value.replace(/\D/g, "").slice(0, 5))}
+                  onKeyDown={dismissKeyboardOnEnter}
                 />
                 <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-sm font-semibold text-ink-muted">
                   km
@@ -268,18 +271,18 @@ export function FareEstimator({
         >
           <div aria-hidden="true" className="lane-dashes absolute inset-x-0 top-0 opacity-60" />
           <div className="relative">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
               <h2
                 id={`${uid}-result`}
                 className="text-xs font-bold uppercase tracking-[0.18em] text-sarson [font-family:var(--font-sans)] [font-stretch:100%]"
               >
                 Your estimate
               </h2>
-              <span className="rounded-full border border-asphalt-3 px-2.5 py-0.5 text-xs font-semibold text-on-dark-muted">
+              <span className="whitespace-nowrap rounded-full border border-asphalt-3 px-2.5 py-0.5 text-xs font-semibold text-on-dark-muted">
                 {est.basis === "route" ? "Fixed route fare" : est.basis === "minimum" ? "Minimum fare" : "Per-km fare"}
               </span>
             </div>
-            <p className="mt-2 truncate text-sm text-on-dark-muted">
+            <p className="mt-2 text-sm text-on-dark-muted lg:truncate">
               {routeLabel} · {shortVehicleName(vehicle)} · {roundTrip ? "Round trip" : "One way"}
             </p>
 
@@ -327,13 +330,13 @@ export function FareEstimator({
               )}
               <div className="flex justify-between gap-4">
                 <dt className="flex items-center gap-1.5 text-on-dark-muted">
-                  <Check className="size-3.5 text-whatsapp" aria-hidden="true" /> Fuel + driver allowance
+                  <Check className="size-3.5 shrink-0 text-whatsapp" aria-hidden="true" /> Fuel + driver allowance
                 </dt>
                 <dd className="font-semibold text-paper">Included</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="flex items-center gap-1.5 text-on-dark-muted">
-                  <Plus className="size-3.5" aria-hidden="true" /> Tolls, parking, permits
+                  <Plus className="size-3.5 shrink-0" aria-hidden="true" /> Tolls, parking, permits
                 </dt>
                 <dd className="text-on-dark-muted">At actuals</dd>
               </div>
@@ -356,7 +359,7 @@ export function FareEstimator({
                     <button
                       type="button"
                       onClick={() => setVehicle(c.id)}
-                      className="group flex min-h-9 w-full items-center justify-between gap-3 rounded-lg px-1 text-left text-sm transition-colors duration-150 hover:bg-asphalt-3/60"
+                      className="group flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-1 text-left text-sm transition-colors duration-150 hover:bg-asphalt-3/60 lg:min-h-9"
                       aria-label={`Switch to ${shortVehicleName(c.id)}, ${kmError ? "no estimate" : formatINR(c.total)}`}
                     >
                       <span className="flex items-center gap-2 text-paper">
@@ -375,7 +378,7 @@ export function FareEstimator({
               </ul>
             </div>
 
-            <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
               <button
                 type="button"
                 onClick={sendQuote}

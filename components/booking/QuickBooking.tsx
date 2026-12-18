@@ -12,7 +12,9 @@ import {
   Field,
   PlaceAutocomplete,
   TimePicker,
+  dismissKeyboardOnEnter,
   fieldAria,
+  focusField,
   inputClass,
   isValidISODate,
   isValidPersonName,
@@ -62,7 +64,7 @@ export function QuickBooking({
     setErrors(e);
     const first = Object.keys(e)[0];
     if (first) {
-      document.getElementById(ids(first))?.focus();
+      focusField(document.getElementById(ids(first)));
       return;
     }
     openWhatsApp(
@@ -88,7 +90,7 @@ export function QuickBooking({
         <TripTypeTabs name={ids("trip")} value={trip} onChange={setTrip} variant="pill" />
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-start lg:gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-start lg:gap-3">
         <Field id={ids("from")} label="From" error={errors.from}>
           <PlaceAutocomplete
             id={ids("from")}
@@ -147,12 +149,15 @@ export function QuickBooking({
         </div>
       </div>
 
-      <div id={ids("more")} hidden={!more} className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+      <div id={ids("more")} hidden={!more} className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         <Field id={ids("name")} label="Your name" optional>
           <input
             {...aria("name")}
             type="text"
             autoComplete="name"
+            autoCapitalize="words"
+            enterKeyHint="done"
+            onKeyDown={dismissKeyboardOnEnter}
             maxLength={80}
             className={inputClass}
             value={v.name}
@@ -179,6 +184,8 @@ export function QuickBooking({
             {...aria("notes")}
             type="text"
             placeholder="Flight no., luggage, stops"
+            enterKeyHint="done"
+            onKeyDown={dismissKeyboardOnEnter}
             className={inputClass}
             value={v.notes}
             onChange={(e) => set("notes", e.target.value)}

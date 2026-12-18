@@ -77,25 +77,33 @@ export default function FareEstimatorPage() {
             intro="One-way rates per car. Waiting time is charged per minute after a short free window."
           />
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-8">
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-8">
             <div className="reveal overflow-hidden rounded-3xl border border-paper-2 bg-paper/50 shadow-[var(--shadow-stone)]">
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[32rem] text-left text-sm">
+                <table className="w-full text-left text-sm max-sm:text-[0.8125rem] max-sm:leading-snug sm:min-w-[32rem]">
                   <caption className="sr-only">Per-km rate, minimum fare and waiting charge for each car</caption>
                   <thead>
-                    <tr className="border-b border-paper-2 bg-asphalt text-xs uppercase tracking-[0.12em] text-paper">
-                      <th scope="col" className="px-5 py-3.5 font-bold">Vehicle</th>
-                      <th scope="col" className="px-4 py-3.5 text-right font-bold">Per km</th>
-                      <th scope="col" className="px-4 py-3.5 text-right font-bold">Minimum</th>
-                      <th scope="col" className="px-5 py-3.5 text-right font-bold">Waiting</th>
+                    <tr className="border-b border-paper-2 bg-asphalt text-xs text-paper sm:uppercase sm:tracking-[0.12em]">
+                      <th scope="col" className="py-3.5 pl-3 pr-1.5 font-bold sm:px-5">Vehicle</th>
+                      <th scope="col" className="whitespace-nowrap px-1.5 py-3.5 text-right font-bold sm:px-4">Per km</th>
+                      <th scope="col" className="px-1.5 py-3.5 text-right font-bold sm:px-4">Minimum</th>
+                      <th scope="col" className="py-3.5 pl-1.5 pr-3 text-right font-bold sm:px-5">Waiting</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-paper-2 bg-milestone">
                     {rateRows.map((row) => (
                       <tr key={row.key} className="transition-colors duration-150 hover:bg-sarson-soft/40">
-                        <th scope="row" className="px-5 py-3 font-semibold">
+                        <th scope="row" className="py-3 pl-3 pr-1.5 font-semibold sm:px-5">
                           <span className="flex items-baseline justify-between gap-3">
-                            {row.label}
+                            <span>
+                              {row.label.split(" (")[0]}
+                              {row.label.includes(" (") && (
+                                <>
+                                  {" "}
+                                  <span className="max-sm:whitespace-nowrap">({row.label.split(" (")[1]}</span>
+                                </>
+                              )}
+                            </span>
                             <span className="hidden text-xs font-medium text-ink-muted sm:inline">{row.category}</span>
                           </span>
                           <span aria-hidden="true" className="mt-1.5 block h-1 rounded-full bg-paper-2">
@@ -105,17 +113,17 @@ export default function FareEstimatorPage() {
                             />
                           </span>
                         </th>
-                        <td className="px-4 py-3 text-right font-bold tabular-nums">{formatINR(row.perKm)}/km</td>
-                        <td className="px-4 py-3 text-right tabular-nums text-ink-muted">
+                        <td className="whitespace-nowrap px-1.5 py-3 text-right font-bold tabular-nums sm:px-4">{formatINR(row.perKm)}/km</td>
+                        <td className="px-1.5 py-3 text-right tabular-nums text-ink-muted sm:px-4">
                           {row.minFare !== null ? formatINR(row.minFare) : "By distance"}
                         </td>
-                        <td className="px-5 py-3 text-right tabular-nums text-ink-muted">{formatINR(row.waitPerMin)}/min</td>
+                        <td className="whitespace-nowrap py-3 pl-1.5 pr-3 text-right tabular-nums text-ink-muted sm:px-5">{formatINR(row.waitPerMin)}/min</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className="border-t border-paper-2 px-5 py-3.5 text-sm text-ink-muted">{fareDisclaimer}</p>
+              <p className="border-t border-paper-2 px-4 py-3.5 text-sm sm:px-5 text-ink-muted">{fareDisclaimer}</p>
             </div>
 
             <div className="grid content-start gap-4">

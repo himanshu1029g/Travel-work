@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { fleet, fleetNote } from "@/data/fleet";
@@ -70,9 +71,9 @@ export default function FleetPage() {
             { k: "Seats", v: `${minSeats} to ${maxSeats}` },
             { k: "Per km, from", v: formatINR(lowestPerKm) },
           ].map((s) => (
-            <div key={s.k} className="flex flex-col-reverse px-5 first:pl-0 sm:px-8">
+            <div key={s.k} className="flex flex-col-reverse px-3.5 first:pl-0 last:pr-0 min-[25rem]:px-5 sm:px-8">
               <dt className="text-sm text-on-dark-muted">{s.k}</dt>
-              <dd className="signage text-3xl font-extrabold leading-none text-sarson sm:text-4xl">{s.v}</dd>
+              <dd className="signage whitespace-nowrap text-3xl font-extrabold leading-none text-sarson sm:text-4xl">{s.v}</dd>
             </div>
           ))}
         </dl>
@@ -136,16 +137,21 @@ export default function FleetPage() {
           <div className="mt-5">
             <FleetCompare vehicles={fleet} />
           </div>
-          <div className="reveal mt-4 grid gap-x-10 gap-y-2 text-sm text-on-dark-muted lg:grid-cols-2">
+          <div className="reveal mt-4 grid grid-cols-1 gap-x-10 gap-y-2 text-sm text-on-dark-muted lg:grid-cols-2">
             {sizeRows.map((row) => (
               <p key={row.id}>
                 <span className="font-semibold text-paper">{row.name} by size: </span>
-                {row.list.map((s, i) => (
-                  <span key={s.seats} className="whitespace-nowrap">
-                    {i > 0 && ", "}
-                    {s.seats} seats <span className="font-bold tabular-nums text-sarson">{formatINR(s.perKm)}/km</span>
-                  </span>
-                ))}
+                <span className="lg:whitespace-nowrap">
+                  {row.list.map((s, i) => (
+                    // the comma stays outside the unbreakable part, so the list can wrap between sizes
+                    <Fragment key={s.seats}>
+                      {i > 0 && ", "}
+                      <span className="whitespace-nowrap">
+                        {s.seats} seats <span className="font-bold tabular-nums text-sarson">{formatINR(s.perKm)}/km</span>
+                      </span>
+                    </Fragment>
+                  ))}
+                </span>
               </p>
             ))}
             <p>{fleetNote}</p>

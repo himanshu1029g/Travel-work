@@ -17,6 +17,65 @@ import {
 export const inputClass =
   "block w-full min-h-12 rounded-xl border-[1.5px] border-paper-2 bg-milestone px-3.5 py-2.5 text-base text-asphalt placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 hover:border-asphalt-3/40 focus:border-asphalt focus:outline-hidden focus:ring-4 focus:ring-sarson/40 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/20";
 
+/** Height in px of the fixed Call / WhatsApp / Book bar shown under 768px. */
+export const MOBILE_BAR = 64;
+/** Sticky header plus a field label, in px: the least room to keep above a field. */
+const FIELD_TOP = 104;
+
+/** Enter on a phone keyboard puts the keyboard away instead of submitting a half-filled form. */
+export function dismissKeyboardOnEnter(event: KeyboardEvent<HTMLInputElement>) {
+  if (event.key !== "Enter" || event.defaultPrevented || event.nativeEvent.isComposing) return;
+  if (!window.matchMedia("(pointer: coarse)").matches) return;
+  event.preventDefault();
+  event.currentTarget.blur();
+}
+
+/** Focuses a field with an error and brings it clear of the sticky header and the phone action bar. */
+export function focusField(control: HTMLElement | null) {
+  if (!control) return;
+  control.focus({ preventScroll: true });
+  const { top, bottom } = control.getBoundingClientRect();
+  const floor = window.innerHeight - (window.innerWidth < 768 ? MOBILE_BAR : 0);
+  // 32px leaves room for the error message under the field
+  if (top < FIELD_TOP || bottom + 32 > floor) control.scrollIntoView({ block: "center" });
+}
+
+/**
+ * Below 1024px, scrolls the page so an open list under a field is not behind the action bar or the
+ * on-screen keyboard, and shortens the list when it still does not fit. The field stays in view.
+ */
+function useRevealPopup(
+  rootRef: { current: HTMLElement | null },
+  popupRef: { current: HTMLElement | null },
+  open: boolean,
+) {
+  useEffect(() => {
+    if (!open) return;
+    const viewport = window.visualViewport;
+    const popup = popupRef.current;
+    const reveal = () => {
+      const root = rootRef.current;
+      if (!root || !popup) return;
+      popup.style.maxHeight = "";
+      if (window.innerWidth >= 1024) return;
+      const barTop = window.innerHeight - (window.innerWidth < 768 ? MOBILE_BAR : 0);
+      const floor = (viewport ? Math.min(viewport.offsetTop + viewport.height, barTop) : barTop) - 8;
+      const box = popup.getBoundingClientRect();
+      const canScroll = Math.max(0, root.getBoundingClientRect().top - FIELD_TOP);
+      const scroll = Math.min(Math.max(0, box.bottom - floor), canScroll);
+      const room = floor - (box.top - scroll);
+      if (room < box.height) popup.style.maxHeight = `${Math.max(88, room)}px`;
+      if (scroll > 0) window.scrollBy({ top: scroll });
+    };
+    reveal();
+    viewport?.addEventListener("resize", reveal);
+    return () => {
+      viewport?.removeEventListener("resize", reveal);
+      if (popup) popup.style.maxHeight = "";
+    };
+  }, [rootRef, popupRef, open]);
+}
+
 /** Label + control + error message, wired for screen readers. */
 export function Field({
   id,
@@ -141,8 +200,10 @@ export function Dropdown({
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const popupRef = useRef<HTMLDivElement>(null);
   const selected = options.find((option) => option.value === value);
   useDismissOnOutside(rootRef, open, setOpen);
+  useRevealPopup(rootRef, popupRef, open);
   const moveFocus = (index: number) => {
     const next = Math.max(0, Math.min(options.length - 1, index));
     optionRefs.current[next]?.focus();
@@ -177,10 +238,11 @@ export function Dropdown({
         onKeyDown={onKeyDown}
         className={`${inputClass} flex items-center justify-between gap-3 text-left`}
       >
-        <span className={`min-w-0 truncate ${selected ? "" : "text-ink-muted"}`}>{selected?.label ?? placeholder}</span>
+        <span className={`min-w-0 lg:truncate ${selected ? "" : "text-ink-muted"}`}>{selected?.label ?? placeholder}</span>
         <ChevronDown className={`size-4 shrink-0 text-ink-muted transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       <div
+        ref={popupRef}
         id={`${id}-options`}
         role="listbox"
         aria-labelledby={id}
@@ -335,7 +397,7 @@ export function DatePicker({
             id={`${id}-calendar`}
             role="dialog"
             aria-label="Choose travel date"
-            className="fixed z-[1000] max-h-[calc(100dvh-1rem)] w-[min(22rem,calc(100vw-1rem))] overflow-y-auto rounded-2xl border border-paper-2 bg-milestone p-4 shadow-[var(--shadow-lift)]"
+            className="fixed z-[1000] max-h-[calc(100dvh-1rem)] w-[min(22rem,calc(100vw-1rem))] overflow-y-auto rounded-2xl border border-paper-2 bg-milestone p-2 shadow-[var(--shadow-lift)] sm:p-4"
             style={{ top: calendarPosition.top, left: calendarPosition.left }}
           >
             <div className="mb-3 flex items-center justify-between">
@@ -359,12 +421,12 @@ export function DatePicker({
                 <ChevronRight className="size-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-ink-muted" aria-hidden="true">
+            <div className="grid grid-cols-7 gap-1 text-center text-xs max-sm:gap-x-0 font-semibold text-ink-muted" aria-hidden="true">
               {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
                 <span key={day} className="py-1">{day}</span>
               ))}
             </div>
-            <div className="grid grid-cols-7 gap-0.5" role="grid" aria-label="Days">
+            <div className="grid grid-cols-7 gap-0.5 max-sm:gap-x-0" role="grid" aria-label="Days">
               {Array.from({ length: firstWeekday }, (_, index) => (
                 <span key={`empty-${index}`} aria-hidden="true" />
               ))}
@@ -430,7 +492,9 @@ export function TimePicker({
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
   useDismissOnOutside(rootRef, open, setOpen);
+  useRevealPopup(rootRef, popupRef, open);
   const options = Array.from({ length: 96 }, (_, index) => {
     const hour = Math.floor(index / 4);
     const minute = (index % 4) * 15;
@@ -451,11 +515,13 @@ export function TimePicker({
           type="text"
           inputMode="numeric"
           autoComplete="off"
+          enterKeyHint="done"
           placeholder="HH:MM"
           maxLength={5}
           className={`${inputClass} pr-12`}
           value={value}
           onChange={updateTime}
+          onKeyDown={dismissKeyboardOnEnter}
         />
         <button
           type="button"
@@ -469,6 +535,7 @@ export function TimePicker({
         </button>
       </div>
       <div
+        ref={popupRef}
         id={`${id}-times`}
         role="listbox"
         aria-label="Common pickup times"
@@ -516,7 +583,10 @@ export function PlaceAutocomplete({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
   useDismissOnOutside(rootRef, open, setOpen);
+  useRevealPopup(rootRef, popupRef, open);
   const matches = value.trim()
     ? suggestions.filter((place) => place.toLocaleLowerCase().includes(value.trim().toLocaleLowerCase())).slice(0, 8)
     : suggestions.slice(0, 8);
@@ -525,12 +595,15 @@ export function PlaceAutocomplete({
     onChange(place);
     setOpen(false);
     setActive(-1);
+    // On phones, put the keyboard away so the next field is visible.
+    if (window.matchMedia("(pointer: coarse)").matches) inputRef.current?.blur();
   }
 
   return (
     <div ref={rootRef} className="relative">
       <div className="relative">
         <input
+          ref={inputRef}
           {...fieldAria(id, error)}
           type="text"
           role="combobox"
@@ -539,6 +612,10 @@ export function PlaceAutocomplete({
           aria-controls={`${id}-suggestions`}
           aria-activedescendant={active >= 0 ? `${id}-suggestion-${active}` : undefined}
           autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="words"
+          spellCheck={false}
+          enterKeyHint="done"
           placeholder={placeholder}
           className={`${inputClass} pr-11`}
           value={value}
@@ -562,6 +639,8 @@ export function PlaceAutocomplete({
             } else if (event.key === "Escape") {
               setOpen(false);
               setActive(-1);
+            } else {
+              dismissKeyboardOnEnter(event);
             }
           }}
           onBlur={(event) => {
@@ -571,6 +650,7 @@ export function PlaceAutocomplete({
         <MapPin className="pointer-events-none absolute right-3.5 top-1/2 size-5 -translate-y-1/2 text-sign" aria-hidden="true" />
       </div>
       <div
+        ref={popupRef}
         id={`${id}-suggestions`}
         role="listbox"
         aria-label="City suggestions"

@@ -69,7 +69,7 @@ export function FleetCard({
         </dl>
         <p className="mb-3 mt-2 text-sm leading-snug text-ink-muted">{vehicle.bestFor}</p>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-paper-2 pt-3">
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-paper-2 pt-3 sm:gap-3">
           <p className="text-sm leading-tight text-ink-muted">
             {rate?.minFare != null ? (
               <>
@@ -83,7 +83,7 @@ export function FleetCard({
           </p>
           <Link
             href={`/book/?vehicle=${vehicle.id}`}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-asphalt px-4 text-sm font-semibold text-paper transition-[background-color,color,transform] duration-200 hover:bg-sarson hover:text-asphalt active:scale-[.97]"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-asphalt px-3 text-sm font-semibold text-paper transition-[background-color,color,transform] duration-200 hover:bg-sarson hover:text-asphalt active:scale-[.97] sm:px-4"
             aria-label={`Book the ${vehicle.name}`}
           >
             Book this car

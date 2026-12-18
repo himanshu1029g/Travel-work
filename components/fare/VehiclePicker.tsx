@@ -26,7 +26,7 @@ export function VehiclePicker({
   return (
     <fieldset className="min-w-0">
       <legend className="mb-1.5 text-sm font-semibold text-asphalt">Vehicle</legend>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {vehicles.map((id) => {
           const v = getVehicle(id);
           const seats = v?.seatOptions?.length ? `${Math.min(...v.seatOptions)}+` : String(v?.seats ?? "");
@@ -45,7 +45,7 @@ export function VehiclePicker({
               />
               <label
                 htmlFor={inputId}
-                className="relative flex h-full min-h-11 cursor-pointer flex-col rounded-2xl border-[1.5px] border-paper-2 bg-milestone px-3 py-2.5 transition-[border-color,background-color,box-shadow] duration-150 hover:border-asphalt-3/40 peer-checked:border-asphalt peer-checked:hover:border-asphalt peer-checked:bg-sarson-soft/60 peer-checked:shadow-[0_6px_16px_-10px_rgb(23_25_30/0.5)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign peer-checked:[&_[data-tick]]:opacity-100"
+                className="relative flex h-full min-h-11 cursor-pointer flex-col rounded-2xl border-[1.5px] border-paper-2 bg-milestone px-2.5 py-2.5 transition-[border-color,background-color,box-shadow] duration-150 hover:border-asphalt-3/40 peer-checked:border-asphalt peer-checked:hover:border-asphalt peer-checked:bg-sarson-soft/60 peer-checked:shadow-[0_6px_16px_-10px_rgb(23_25_30/0.5)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign peer-checked:[&_[data-tick]]:opacity-100 sm:px-3"
               >
                 <span
                   data-tick
@@ -54,16 +54,17 @@ export function VehiclePicker({
                 >
                   <Check className="size-3" strokeWidth={3} />
                 </span>
-                <span className="truncate pr-5 text-sm font-bold text-asphalt">{shortVehicleName(id)}</span>
-                <span className="mt-0.5 flex items-center justify-between gap-2 text-xs text-ink-muted">
-                  <span className="inline-flex items-center gap-1">
-                    <Users className="size-3.5" aria-hidden="true" />
+                <span className="pr-5 text-sm font-bold text-asphalt leading-snug">{shortVehicleName(id)}</span>
+                {/* narrow phones have no room for seats and rate on one line */}
+                <span className="mt-0.5 flex items-center justify-between gap-2 text-xs text-ink-muted max-[25rem]:flex-col max-[25rem]:items-start max-[25rem]:gap-0.5">
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                    <Users className="size-3.5 shrink-0" aria-hidden="true" />
                     {seats} seats
                   </span>
                   <span className="font-semibold tabular-nums text-asphalt">{formatINR(rates[id].perKm)}/km</span>
                 </span>
                 {fixed && (
-                  <span className="mt-1 self-start rounded-full bg-sign-soft px-1.5 py-px text-[0.65rem] font-bold uppercase tracking-wide text-sign">
+                  <span className="mt-1 self-start rounded-full bg-sign-soft px-1.5 py-px text-[0.75rem] font-bold uppercase tracking-wide text-sign lg:text-[0.65rem]">
                     Fixed fare
                   </span>
                 )}

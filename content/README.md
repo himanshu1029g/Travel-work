@@ -20,6 +20,11 @@ You do not need to touch any code. Change a file, build, upload. That's it.
 
 ## Common jobs
 
+**Home page video: play by itself, or move with the scroll**
+In `site.json`, set `heroVideoAutoplay` (no quotes around the value):
+- `true`: the video plays by itself in a loop, with a small pause button.
+- `false`: the video moves forward and back as the visitor scrolls.
+
 **Add a new route**
 1. Open `routes.json`, copy one whole route block `{ ... }` and paste it after another one (mind the commas).
 2. Change `slug` (lowercase with dashes, e.g. `ludhiana-to-solan`), `from`, `to`, `distanceKm`, `time` and the text.

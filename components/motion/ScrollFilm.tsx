@@ -1,13 +1,11 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { ASSET_VERSION, FilmPoster, FilmScrims, PORTRAIT, prefersLightPage } from "./filmParts";
 import { MOTION_OK, ScrollTrigger, gsap, useGSAP } from "./gsap";
 
-/** Every frame of the 24fps source from 2.3s on. Bump ASSET_VERSION when the files are re-encoded. */
+/** Every frame of the 24fps source from 2.3s on. */
 const FRAME_COUNT = 136;
-const ASSET_VERSION = 2;
-/** Phones get their own portrait crop (it follows the taxi); everything wider gets the 16:9 frames. */
-const PORTRAIT = "(max-aspect-ratio: 2/3)";
 
 type FrameSet = {
   dir: "lg" | "sm";
@@ -31,12 +29,6 @@ const GLIDE = 0.11;
 
 /** Download order: frame 1, then every 8th frame so the whole film can be scrubbed early. */
 const COARSE_PASS = Array.from({ length: FRAME_COUNT }, (_, i) => i).filter((i) => i % 8 === 0 || i === FRAME_COUNT - 1);
-
-/** True when the visitor asked for less data, or is on a 2G-class connection: the poster is enough. */
-function prefersLightPage() {
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
-  return Boolean(connection?.saveData || connection?.effectiveType?.endsWith("2g"));
-}
 
 /**
  * Plays the frame sequence on a canvas. Compressed frames stay in memory as blobs (a few MB in
@@ -282,29 +274,16 @@ export function ScrollFilm({ children, chapters }: { children: ReactNode; chapte
     >
       <div className="sticky top-0 h-[100svh] min-h-[38rem] overflow-hidden">
         {/* poster = first paint + reduced-motion fallback; the canvas paints over it */}
-        <picture>
-          <source media={PORTRAIT} srcSet={`/images/hero-film/poster-sm.webp?v=${ASSET_VERSION}`} />
-          <img
-            src={`/images/hero-film/poster.webp?v=${ASSET_VERSION}`}
-            alt=""
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover object-[68%_50%] landscape:object-center [@media(max-aspect-ratio:2/3)]:object-center"
-          />
-        </picture>
+        <FilmPoster />
         <canvas
           ref={canvas}
           aria-hidden="true"
           className="absolute inset-0 size-full [contain:strict] motion-reduce:hidden"
         />
 
-        {/* scrims keep the copy readable over a bright, sunny film */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgb(23_25_30/0.88)_0%,rgb(23_25_30/0.62)_38%,rgb(23_25_30/0.05)_72%)] max-md:bg-[linear-gradient(180deg,rgb(23_25_30/0.85)_0%,rgb(23_25_30/0.55)_55%,rgb(23_25_30/0.15)_100%)]"
-        />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-asphalt/70 to-transparent" />
+        <FilmScrims />
 
-        <div className="relative mx-auto flex h-full w-full max-w-7xl items-center px-4 pt-16 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex h-full w-full max-w-7xl items-center px-4 pt-16 motion-reduce:pb-24 motion-reduce:pt-4 sm:px-6 lg:px-8">
           <div data-film-chapter="0" className="max-w-2xl">
             {children}
           </div>

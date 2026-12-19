@@ -13,7 +13,8 @@ const raw: unknown = json;
 check(isObj(raw), FILE, "file", "must be a JSON object");
 checkText(raw, ["siteUrl", "name", "shortName", "tagline", "taglinePa", "description", "priceRange"], FILE, "site");
 check(!String(raw.siteUrl).endsWith("/"), FILE, "siteUrl", "must not end with a slash");
-check(isPositive(raw.foundedYear) && Number.isInteger(raw.foundedYear), FILE, "foundedYear", "must be a year like 2001");
+check(typeof raw.heroVideoAutoplay === "boolean", FILE, "heroVideoAutoplay", "must be true (video plays by itself) or false (video moves with the scroll)");
+check(isPositive(raw.foundedYear) && Number.isInteger(raw.foundedYear), FILE, "foundedYear", "must be a year like 2015");
 check(isObj(raw.founder), FILE, "founder", 'must look like { "name": "...", "role": "..." }');
 checkText(raw.founder, ["name", "role"], FILE, "founder");
 check(isObj(raw.address), FILE, "address", "is missing");
@@ -34,7 +35,7 @@ const contact: unknown = contactJson;
 /** The same number in the three formats the site needs. */
 export type PhoneFormats = { international: string; tel: string; display: string };
 
-/** "+91 85590 18327" -> digits for wa.me, a tel: value and a neat display text. */
+/** "+91 98765 43210" -> digits for wa.me, a tel: value and a neat display text. */
 function phoneFormats(v: unknown, key: string): PhoneFormats {
   const typed = isString(v) ? v.trim() : "";
   const digits = typed.replace(/\D/g, "");

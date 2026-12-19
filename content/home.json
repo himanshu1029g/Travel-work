@@ -6,7 +6,7 @@
     { "value": 24, "suffix": "x7", "label": "Phone & WhatsApp support" }
   ],
   "trustChips": [
-    { "icon": "badge", "label": "Serving since 2001" },
+    { "icon": "badge", "label": "Serving since 2015" },
     { "icon": "sparkles", "label": "Clean AC cabs" },
     { "icon": "clock", "label": "Open 24x7" },
     { "icon": "receipt", "label": "Clear, fair fares" }
@@ -35,7 +35,7 @@
     {
       "icon": "map",
       "title": "Highway know-how",
-      "text": "Over two decades on these roads. We know the shortcuts out of Ludhiana and the best time to cross every toll plaza."
+      "text": "Over ten years on these roads. We know the shortcuts out of Ludhiana and the best time to cross every toll plaza."
     },
     {
       "icon": "zap",

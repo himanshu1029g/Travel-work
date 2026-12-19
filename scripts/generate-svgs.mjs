@@ -70,13 +70,6 @@ const vehicles = {
     wheels: [70, 250],
     r: 22,
   },
-  urbania: {
-    body: "M24 112V42Q24 26 42 26H238Q258 26 270 44L286 68Q300 74 300 92V112Z",
-    windows: "M40 36H232Q248 36 256 50L264 62H40Z",
-    pillars: [86, 132, 178, 224],
-    wheels: [72, 248],
-    r: 22,
-  },
 };
 
 const wheel = (x, r) => `

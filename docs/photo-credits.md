@@ -21,11 +21,6 @@ CC BY-SA licence.
 Retouching was done with ordinary filters (crop, blur, and filling small areas from the surrounding colour). No AI
 tools were used.
 
-## Still an illustration
-
-**Force Urbania** (`urbania.svg`): no photo with a suitable licence was found on Wikimedia Commons, Unsplash or Pexels.
-Two that were once on Commons were deleted there as copyright violations, so do not use copies of them.
-
 ## Using your own photos
 
 Photos of your own vehicles are the best choice. Save each one as a 1200 x 750 `.webp` in `public/images/fleet/`, set

@@ -64,7 +64,7 @@
       "id": "group",
       "title": "Group travel",
       "kicker": "Saari toli ikatthe",
-      "short": "Tempo Traveller and Urbania for 12 to 20 people: yatras, tours and college trips.",
+      "short": "Tempo Travellers for 12 to 20 people: yatras, tours and college trips.",
       "long": "Travel together in one vehicle with push-back seats and room for luggage. Ideal for pilgrimages, hill tours and team outings.",
       "points": [
         "12-, 16- and 20-seat Tempo Travellers",
@@ -72,7 +72,7 @@
         "Experienced group drivers"
       ],
       "icon": "users",
-      "waText": "Hello Sakshi Taxi Service, I want to book a Tempo Traveller / Urbania for a group.",
+      "waText": "Hello Sakshi Taxi Service, I want to book a Tempo Traveller for a group.",
       "tripType": "round-trip"
     }
   ]

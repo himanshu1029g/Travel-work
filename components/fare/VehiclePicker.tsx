@@ -26,7 +26,7 @@ export function VehiclePicker({
   return (
     <fieldset className="min-w-0">
       <legend className="mb-1.5 text-sm font-semibold text-asphalt">Vehicle</legend>
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4 [&>:last-child:nth-child(odd)]:col-span-2">
         {vehicles.map((id) => {
           const v = getVehicle(id);
           const seats = v?.seatOptions?.length ? `${Math.min(...v.seatOptions)}+` : String(v?.seats ?? "");

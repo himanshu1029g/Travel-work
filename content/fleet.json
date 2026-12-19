@@ -1,5 +1,5 @@
 {
-  "note": "Photos show the model; the actual car and colour may vary. Per-km prices are one-way rates. The Tempo Traveller comes in 12-, 16- and 20-seat sizes and the Urbania in 12- and 17-seat sizes; larger sizes on request.",
+  "note": "Photos show the model; the actual car and colour may vary. Per-km prices are one-way rates. The Tempo Traveller comes in 12-, 16- and 20-seat sizes; larger sizes on request.",
   "vehicles": [
     {
       "id": "hatchback",
@@ -147,20 +147,6 @@
         "source": "https://commons.wikimedia.org/wiki/File:Force_Traveller_Luxury.jpg",
         "changes": "Cropped and resized; number plates blurred; colours toned down"
       }
-    },
-    {
-      "id": "urbania",
-      "name": "Force Urbania",
-      "label": "Urbania (12 seats)",
-      "category": "Luxury group",
-      "seats": 12,
-      "seatOptions": [12, 17],
-      "luggage": "Large rear luggage bay",
-      "ac": true,
-      "bestFor": "Corporate groups, premium family tours, long multi-day trips",
-      "description": "The newer, quieter, more premium van with individual AC vents. Available in 12- and 17-seat sizes.",
-      "image": "/images/fleet/urbania.svg",
-      "imageAlt": "Illustration of a Force Urbania van"
     }
   ]
 }

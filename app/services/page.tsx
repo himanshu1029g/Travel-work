@@ -64,8 +64,8 @@ const airportRoutes = routes
 /** Cars we usually send for each extra service (ids that are missing from fleet.json are skipped). */
 const suggestedCarIds: Record<string, string[]> = {
   corporate: ["sedan", "innova-crysta", "innova-hycross"],
-  wedding: ["innova-crysta", "tempo-traveller", "urbania"],
-  group: ["tempo-traveller", "urbania"],
+  wedding: ["innova-crysta", "tempo-traveller"],
+  group: ["tempo-traveller"],
 };
 const carsFor = (s: Service): Vehicle[] =>
   (suggestedCarIds[s.id] ?? []).map((id) => fleet.find((v) => v.id === id)).filter((v): v is Vehicle => v !== undefined);

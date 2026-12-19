@@ -1,5 +1,5 @@
 {
-  "estimatorVehicles": ["hatchback", "sedan", "ertiga", "kia-carens", "innova-crysta", "innova-hycross", "tempo-traveller", "urbania"],
+  "estimatorVehicles": ["hatchback", "sedan", "ertiga", "kia-carens", "innova-crysta", "innova-hycross", "tempo-traveller"],
   "rates": {
     "hatchback": { "perKm": 10, "minFare": null, "waitPerMin": 1 },
     "sedan": { "perKm": 12, "minFare": 1500, "waitPerMin": 1 },
@@ -7,8 +7,7 @@
     "kia-carens": { "perKm": 16, "minFare": 2200, "waitPerMin": 2 },
     "innova-crysta": { "perKm": 19, "minFare": 2800, "waitPerMin": 2 },
     "innova-hycross": { "perKm": 22, "minFare": 3200, "waitPerMin": 2 },
-    "tempo-traveller": { "perKm": 26, "minFare": null, "waitPerMin": 2 },
-    "urbania": { "perKm": 30, "minFare": null, "waitPerMin": 3 }
+    "tempo-traveller": { "perKm": 26, "minFare": null, "waitPerMin": 2 }
   },
   "sizeRates": {
     "tempo-traveller": [

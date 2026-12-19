@@ -1,7 +1,7 @@
 # Sakshi Taxi Service — website
 
-A multi-page website for **Sakshi Taxi Service, Ludhiana**: outstation (one-way and round-trip) and airport cabs,
-tempo travellers and Urbania. It runs entirely in the browser. Every booking enquiry opens **WhatsApp**
+A multi-page website for **Sakshi Taxi Service, Ludhiana**: outstation (one-way and round-trip), airport cabs
+and tempo travellers. It runs entirely in the browser. Every booking enquiry opens **WhatsApp**
 with a ready-made message, so there is no backend, database or email server.
 
 - **Stack:** Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS v4,
@@ -14,9 +14,9 @@ with a ready-made message, so there is no backend, database or email server.
 | URL | What it is |
 | --- | --- |
 | `/` | Home: animated hero with quick booking, city ticker, services, why us, fleet, fare teaser, popular routes, how it works, stats, reviews, FAQ, CTA |
-| `/book/` | Full booking form (validation + WhatsApp). Accepts prefill: `?vehicle=sedan&seats=17&trip=airport&from=…&to=…&date=YYYY-MM-DD&notes=…` |
+| `/book/` | Full booking form (validation + WhatsApp). Accepts prefill: `?vehicle=sedan&seats=16&trip=airport&from=…&to=…&date=YYYY-MM-DD&notes=…` |
 | `/fare-estimator/` | Fare estimator (vehicle × trip type × route/custom km × round trip), rate card |
-| `/fleet/` | 8 vehicles with photos, seats, luggage, per-km "from" price, comparison, book buttons, photo credits |
+| `/fleet/` | 7 vehicles with photos, seats, luggage, per-km "from" price, comparison, book buttons, photo credits |
 | `/services/` | 5 services with anchors (`#outstation`, `#airport`, …) |
 | `/routes/` | All 65 routes: search, filters, popular routes and a board grouped by region |
 | `/routes/<slug>/` | 65 route pages with their own copy, fare table, road notes, tips, FAQ (+ JSON-LD) |
@@ -55,15 +55,14 @@ name and phone inputs are filtered and validated before a WhatsApp message is op
 
 - [ ] **Domain**: set `siteUrl` in `content/site.json` (currently `https://www.example.com`). It drives
       canonical URLs, the sitemap, robots and JSON-LD. **Rebuild after changing it.**
-- [ ] **Email**: `testing@example.com` in `content/contact.json`.
+- [x] **Email**: set in `content/contact.json`.
 - [ ] **Address**: confirm "Street no 2, Bajra Colony, Rahon Road, Basti Jodhewal, Ludhiana 141007".
 - [ ] **Map pin**: `geo` in `content/site.json` (approximate 30.9254, 75.8807). Also check the map on `/contact/`.
 - [ ] **Social links**: Facebook and Instagram URLs in `content/contact.json`. Set to `""` to hide.
-- [ ] **Fares**: rates and route fares follow the client's reference data (Dec 2026). Hatchback, Urbania and waiting charges are still our own placeholders.
-- [ ] **Fleet photos**: seven vehicles use openly licensed photos; keep their credits (see `docs/photo-credits.md`). The Force Urbania
-      still uses an illustration. Photos of your own cars (`.webp`, 1200×750) are better: update `image` in `content/fleet.json`.
+- [ ] **Fares**: rates and route fares follow the client's reference data (Dec 2026). Hatchback and waiting charges are still our own placeholders.
+- [ ] **Fleet photos**: all seven vehicles use openly licensed photos; keep their credits (see `docs/photo-credits.md`). Photos of your own cars (`.webp`, 1200×750) are better: update `image` in `content/fleet.json`.
 - [ ] **Reviews**: `content/reviews.json` holds SAMPLE reviews (`isSample: true`). Replace them with real Google reviews or remove them.
-- [ ] **Photos**: founder, office and route destination photos show "Photo coming soon" until a path is set (see `content/README.md`).
+- [ ] **Photos**: founder and office photos are in. Route destination photos show "Photo coming soon" until a path is set (see `content/README.md`).
 - [ ] **About story**: review the copy in `content/about.json` with the owner.
 - [x] **Legal pages**: text in `app/privacy-policy/page.tsx` and `app/terms/page.tsx` approved by the client (Dec 2026).
 - [ ] **Route copy and FAQs**: review timings, tolls and permit notes in `content/routes.json` and `content/faqs.json`.

@@ -56,14 +56,18 @@ export function CarPicker({
         </p>
       )}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {fleet.map((v) => {
+        {fleet.map((v, i) => {
           const checked = value === v.id;
           const size = checked ? seats : bestSize(v, people);
           const tooSmall = people > maxSeats(v);
           const perKm = perKmFor(v.id, size);
           const est = estimateTrip(route, v.id, size, trip);
           return (
-            <div key={v.id} className="relative min-w-0">
+            <div
+              key={v.id}
+              // an odd last card spans two columns, so the row has no empty slot
+              className={`relative min-w-0 ${i === fleet.length - 1 && i % 2 === 0 ? "col-span-2" : ""}`}
+            >
               <input
                 type="radio"
                 id={`vehicle-${v.id}`}

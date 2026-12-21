@@ -14,6 +14,7 @@ export function RouteBoard({
   limit,
   phoneLimit,
   noun = "routes",
+  lead,
   onToggle,
 }: {
   routes: RouteSummary[];
@@ -23,6 +24,8 @@ export function RouteBoard({
   phoneLimit: number;
   /** Used in the button: "Show all 22 {noun}" */
   noun?: string;
+  /** Which city is the large one in each row */
+  lead?: "from" | "to";
   onToggle?: () => void;
 }) {
   const id = useId();
@@ -43,7 +46,7 @@ export function RouteBoard({
               open ? "" : i >= desk ? (i >= phone ? "hidden" : "lg:hidden") : i >= phone ? "max-lg:hidden" : ""
             }`}
           >
-            <RouteRow route={r} />
+            <RouteRow route={r} lead={lead} />
           </li>
         ))}
       </ul>

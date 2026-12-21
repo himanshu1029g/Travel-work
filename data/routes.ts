@@ -1,12 +1,15 @@
 /**
- * Routes are edited in /content/routes.json (see /content/README.md).
- * Every route in that file gets its own page (/routes/<slug>/), a sitemap entry and links
+ * Routes are edited in /content (see /content/README.md):
+ *   - more-routes.json: one line per route; the page text is written for you (/data/moreRoutes.ts)
+ *   - routes.json: the main routes, with their own hand-written page text
+ * Every route in those files gets its own page (/routes/<slug>/), a sitemap entry and links
  * automatically. Travel times are typical daytime estimates, not promises.
  */
 import json from "@/content/routes.json";
 import { check, checkFaqs, checkText, isObj, isPositive, isString, isText, isTextList } from "@/lib/validate";
 import type { FareTripType } from "./fares";
 import { vehicleIds, type VehicleId } from "./fleet";
+import { buildMoreRoutes } from "./moreRoutes";
 
 const FILE = "routes.json";
 
@@ -18,7 +21,7 @@ export type RouteInfo = {
   to: string;
   /** Outstation or airport trip (used by the estimator's trip type) */
   fareType: FareTripType;
-  /** Groups the routes index; must be one of `hubs` */
+  /** Starting city, used by the "Starting from" filter (an airport counts as its city) */
   hub: string;
   distanceKm: number;
   time: string;
@@ -77,11 +80,17 @@ for (const r of raw.routes as { slug: string; related: string[] }[]) {
 check(isTextList(raw.popular), FILE, "popular", "must be a list of route slugs");
 for (const s of raw.popular) check(slugs.has(s), FILE, "popular", `"${s}" is not a route slug`);
 
-export const routes = json.routes as RouteInfo[];
+const mainRoutes = json.routes as RouteInfo[];
+
+export const routes: RouteInfo[] = [...mainRoutes, ...buildMoreRoutes(mainRoutes)];
 
 export const getRoute = (slug: string) => routes.find((r) => r.slug === slug);
 
-export const routeHubs: string[] = json.hubs;
+/** Starting cities: the main ones in the order of routes.json, then the rest A to Z */
+export const routeHubs: string[] = [
+  ...json.hubs,
+  ...[...new Set(routes.map((r) => r.hub))].filter((h) => !json.hubs.includes(h)).sort((a, b) => a.localeCompare(b, "en-IN")),
+];
 
 /** Featured on the home page and in the footer */
 export const popularRouteSlugs: string[] = json.popular;

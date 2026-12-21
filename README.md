@@ -18,8 +18,8 @@ with a ready-made message, so there is no backend, database or email server.
 | `/fare-estimator/` | Fare estimator (vehicle × trip type × route/custom km × round trip), rate card |
 | `/fleet/` | 7 vehicles with photos, seats, luggage, per-km "from" price, comparison, book buttons, photo credits |
 | `/services/` | 5 services with anchors (`#outstation`, `#airport`, …) |
-| `/routes/` | All 65 routes: search, filters, popular routes and a board grouped by region |
-| `/routes/<slug>/` | 65 route pages with their own copy, fare table, road notes, tips, FAQ (+ JSON-LD) |
+| `/routes/` | All 295 routes: search, filters, popular routes and a board grouped by region |
+| `/routes/<slug>/` | 295 route pages with copy, fare table, road notes, tips, FAQ (+ JSON-LD) |
 | `/about/`, `/faq/`, `/contact/` | About, FAQ (FAQPage JSON-LD), contact form + Google Map |
 | `/privacy-policy/`, `/terms/` | Privacy policy and terms (text approved by the client, Dec 2026) |
 | `404.html` | Custom not-found page |
@@ -60,6 +60,7 @@ name and phone inputs are filtered and validated before a WhatsApp message is op
 - [ ] **Map pin**: `geo` in `content/site.json` (approximate 30.9254, 75.8807). Also check the map on `/contact/`.
 - [ ] **Social links**: Facebook and Instagram URLs in `content/contact.json`. Set to `""` to hide.
 - [ ] **Fares**: rates and route fares follow the client's reference data (Dec 2026). Hatchback and waiting charges are still our own placeholders.
+- [ ] **Route fares**: the client must confirm the fares in `content/more-routes.json` and `content/routes.json`; they came from another operator's public fare list (Dec 2026). Delhi to Kharar and back have no fare yet.
 - [ ] **Fleet photos**: all seven vehicles use openly licensed photos; keep their credits (see `docs/photo-credits.md`). Photos of your own cars (`.webp`, 1200×750) are better: update `image` in `content/fleet.json`.
 - [ ] **Reviews**: `content/reviews.json` holds SAMPLE reviews (`isSample: true`). Replace them with real Google reviews or remove them.
 - [ ] **Photos**: founder and office photos are in. Route destination photos show "Photo coming soon" until a path is set (see `content/README.md`).

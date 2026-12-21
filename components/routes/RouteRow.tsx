@@ -3,8 +3,12 @@ import { ArrowRight, Plane } from "lucide-react";
 import { formatINR } from "@/lib/format";
 import type { RouteSummary } from "./summary";
 
-/** One line of the departure board: km stone, from → to, fare and drive time. The whole line is the link. */
-export function RouteRow({ route: r }: { route: RouteSummary }) {
+/**
+ * One line of the departure board: km stone, from → to, fare and drive time. The whole line is the link.
+ * `lead="from"` makes the starting city the large one, for lists where every trip ends in the same city.
+ */
+export function RouteRow({ route: r, lead = "to" }: { route: RouteSummary; lead?: "from" | "to" }) {
+  const big = "signage block text-[1.05rem] min-[360px]:text-[1.15rem] min-[400px]:text-[1.3rem] font-extrabold leading-[1.05] text-asphalt";
   return (
     <Link
       href={`/routes/${r.slug}/`}
@@ -18,13 +22,27 @@ export function RouteRow({ route: r }: { route: RouteSummary }) {
       </span>
 
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5 text-[0.8rem] leading-tight text-ink-muted">
-          {r.from}
-          <ArrowRight className="size-3.5 text-sign" aria-hidden="true" />
-          <span className="sr-only">to</span>
-          {r.airport && <Plane className="size-3.5 text-sign" aria-hidden="true" />}
-        </span>
-        <span className="signage mt-0.5 block text-[1.05rem] min-[360px]:text-[1.15rem] min-[400px]:text-[1.3rem] font-extrabold leading-[1.05] text-asphalt">{r.to}</span>
+        {lead === "from" ? (
+          <>
+            <span className={big}>{r.from}</span>
+            <span className="mt-0.5 flex items-center gap-1.5 text-[0.8rem] leading-tight text-ink-muted">
+              <ArrowRight className="size-3.5 text-sign" aria-hidden="true" />
+              <span className="sr-only">to</span>
+              {r.to}
+              {r.airport && <Plane className="size-3.5 text-sign" aria-hidden="true" />}
+            </span>
+          </>
+        ) : (
+          <>
+            <span className="flex items-center gap-1.5 text-[0.8rem] leading-tight text-ink-muted">
+              {r.from}
+              <ArrowRight className="size-3.5 text-sign" aria-hidden="true" />
+              <span className="sr-only">to</span>
+              {r.airport && <Plane className="size-3.5 text-sign" aria-hidden="true" />}
+            </span>
+            <span className={`mt-0.5 ${big}`}>{r.to}</span>
+          </>
+        )}
       </span>
 
       <span className="shrink-0 text-right">

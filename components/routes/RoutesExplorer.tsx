@@ -286,7 +286,7 @@ export function RoutesExplorer({
                         {fares.length > 0 && <span className="block">from {formatINR(Math.min(...fares))}</span>}
                       </p>
                     </div>
-                    <RouteBoard routes={g.list} limit={8} phoneLimit={5} onToggle={remeasure} />
+                    <RouteBoard routes={g.list} limit={8} phoneLimit={5} lead={g.id.startsWith("to-") ? "from" : "to"} onToggle={remeasure} />
                   </section>
                 );
               })}

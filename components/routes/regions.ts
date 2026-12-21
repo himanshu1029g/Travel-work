@@ -1,9 +1,9 @@
 /**
  * Groups the /routes/ board by where a trip goes. Plain data, safe to import in client components.
  * A destination that is not listed here still shows up, under "More destinations", so a new
- * route in content/routes.json never needs a change in this file.
+ * route in /content never needs a change in this file.
  */
-export type RegionId = "gateway" | "tricity" | "doaba-majha" | "malwa" | "hills" | "more" | "return";
+export type RegionId = "gateway" | "tricity" | "doaba-majha" | "malwa" | "hills" | "more" | "from-delhi" | "from-chandigarh" | "to-delhi" | "to-chandigarh" | "return";
 
 export type Region = { id: RegionId; name: string; blurb: string };
 
@@ -15,7 +15,11 @@ export const regions: Region[] = [
   { id: "doaba-majha", name: "Doaba and Majha", blurb: "Jalandhar, Amritsar and up to Pathankot" },
   { id: "malwa", name: "Malwa", blurb: "Patiala, Bathinda and the south of Punjab" },
   { id: "more", name: "More destinations", blurb: "Other places we drive to" },
-  { id: "return", name: "From other cities", blurb: "Trips that do not start in Ludhiana" },
+  { id: "from-delhi", name: "From Delhi", blurb: "City and IGI Airport pickups" },
+  { id: "to-delhi", name: "To Delhi", blurb: "Delhi city and IGI Airport, from all over Punjab" },
+  { id: "from-chandigarh", name: "From Chandigarh", blurb: "Punjab, the hills and Delhi Airport" },
+  { id: "to-chandigarh", name: "To Chandigarh", blurb: "From cities across Punjab" },
+  { id: "return", name: "Other cities", blurb: "More trips that do not start in Ludhiana" },
 ];
 
 const byDestination: Partial<Record<RegionId, string[]>> = {
@@ -39,7 +43,13 @@ const regionByCity = new Map(
 );
 
 export function regionOf(route: { from: string; to: string; hub: string; fareType: string }, homeHub: string): RegionId {
-  if (route.hub !== homeHub) return "return";
+  if (route.hub !== homeHub) {
+    if (route.hub === "Delhi") return "from-delhi";
+    if (route.hub === "Chandigarh") return "from-chandigarh";
+    if (/^delhi\b/i.test(route.to)) return "to-delhi";
+    if (/^chandigarh\b/i.test(route.to)) return "to-chandigarh";
+    return "return";
+  }
   if (route.fareType === "airport") return "gateway";
   return regionByCity.get(route.to.toLowerCase()) ?? "more";
 }

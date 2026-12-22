@@ -53,7 +53,7 @@ name and phone inputs are filtered and validated before a WhatsApp message is op
 
 ## ✅ Placeholder checklist (replace before launch)
 
-- [ ] **Domain**: set `siteUrl` in `content/site.json` (currently `https://www.example.com`). It drives
+- [ ] **Domain**: `siteUrl` in `content/site.json` is `https://sakshitaxiservice.in`; buy that domain. It drives
       canonical URLs, the sitemap, robots and JSON-LD. **Rebuild after changing it.**
 - [x] **Email**: set in `content/contact.json`.
 - [ ] **Address**: confirm "Street no 2, Bajra Colony, Rahon Road, Basti Jodhewal, Ludhiana 141007".

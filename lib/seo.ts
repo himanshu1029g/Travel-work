@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL, fullAddress, site } from "@/data/site";
+import { SITE_URL, fullAddress, site, socialProfiles } from "@/data/site";
 import { services } from "@/data/services";
 import type { Faq } from "@/data/faqs";
 
@@ -43,8 +43,8 @@ export function pageMetadata({ title, description, path, absoluteTitle }: PageMe
 /* ---------------- JSON-LD builders ---------------- */
 
 export function localBusinessJsonLd() {
-  // empty links in contact.json mean "no profile": leave them out
-  const sameAs = Object.values(site.social).filter(Boolean);
+  // only real profile pages, never an empty link or a bare home page
+  const sameAs = socialProfiles.map(([, link]) => link);
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",

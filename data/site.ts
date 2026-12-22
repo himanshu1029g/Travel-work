@@ -91,6 +91,12 @@ export const site: SiteInfo = {
 
 export const SITE_URL = site.siteUrl;
 
+/**
+ * Social links that open a real profile, for Google and /llms.txt. A bare home page such as
+ * "https://www.facebook.com/" still shows its icon in the footer but is not claimed as our profile.
+ */
+export const socialProfiles = Object.entries(site.social).filter(([, link]) => link && new URL(link).pathname.replace(/\/+$/, "") !== "");
+
 /** Full years in business, worked out at build time from foundedYear. */
 export const yearsInBusiness = new Date().getFullYear() - site.foundedYear;
 

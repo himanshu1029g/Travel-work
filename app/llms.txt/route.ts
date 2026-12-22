@@ -6,7 +6,7 @@ import { fareDisclaimer, fareRules } from "@/data/fares";
 import { fleet } from "@/data/fleet";
 import { getRoute, popularRouteSlugs, routeHubs, routes } from "@/data/routes";
 import { services } from "@/data/services";
-import { fullAddress, site, whatsapp } from "@/data/site";
+import { fullAddress, site, socialProfiles, whatsapp } from "@/data/site";
 import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -35,7 +35,7 @@ const pages: [string, string][] = [
 export function GET() {
   const popular = popularRouteSlugs.map(getRoute).filter((r) => r !== undefined);
   const hubs = routeHubs.filter((h) => routes.some((r) => r.hub === h));
-  const social = Object.entries(site.social).filter(([, link]) => link);
+  const social = socialProfiles;
 
   const lines = [
     `# ${site.name}`,

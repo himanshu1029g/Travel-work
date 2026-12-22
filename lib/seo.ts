@@ -43,6 +43,8 @@ export function pageMetadata({ title, description, path, absoluteTitle }: PageMe
 /* ---------------- JSON-LD builders ---------------- */
 
 export function localBusinessJsonLd() {
+  // empty links in contact.json mean "no profile": leave them out
+  const sameAs = Object.values(site.social).filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -87,7 +89,7 @@ export function localBusinessJsonLd() {
         itemOffered: { "@type": "TaxiService", name: s.title, description: s.short },
       })),
     },
-    sameAs: Object.values(site.social).filter(Boolean),
+    ...(sameAs.length ? { sameAs } : {}),
     hasMap: `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}`,
   };
 }
@@ -119,14 +121,56 @@ export function faqJsonLd(items: Faq[]) {
   };
 }
 
-export function serviceJsonLd(opts: { name: string; description: string; path: string; areaServed?: string[] }) {
+/** A place for areaServed: airports as Airport, everything else as City. */
+export function placeJsonLd(name: string) {
+  return /\bairport\b/i.test(name) ? { "@type": "Airport", name } : { "@type": "City", name };
+}
+
+export type ServiceOffer = { name: string; price: number };
+
+export function serviceJsonLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  areaServed?: string[];
+  serviceType?: string;
+  /** Fixed fares in rupees, shown as schema.org Offers */
+  offers?: ServiceOffer[];
+}) {
+  const url = absoluteUrl(opts.path);
   return {
     "@context": "https://schema.org",
     "@type": "TaxiService",
     name: opts.name,
     description: opts.description,
-    url: absoluteUrl(opts.path),
+    url,
+    ...(opts.serviceType ? { serviceType: opts.serviceType } : {}),
     provider: { "@id": `${SITE_URL}/#business`, "@type": "LocalBusiness", name: site.name, telephone: site.phone.tel },
-    areaServed: (opts.areaServed ?? [site.address.city]).map((name) => ({ "@type": "City", name })),
+    areaServed: (opts.areaServed ?? [site.address.city]).map(placeJsonLd),
+    ...(opts.offers?.length
+      ? {
+          offers: opts.offers.map((o) => ({
+            "@type": "Offer",
+            name: o.name,
+            price: o.price,
+            priceCurrency: "INR",
+            url,
+          })),
+        }
+      : {}),
+  };
+}
+
+/** Lets Google show the business name as the site name in results (home page only). */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: site.name,
+    alternateName: site.shortName,
+    url: absoluteUrl("/"),
+    inLanguage: "en-IN",
+    publisher: { "@id": `${SITE_URL}/#business` },
   };
 }

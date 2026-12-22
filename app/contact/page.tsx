@@ -22,7 +22,7 @@ const contactLine =
 export const metadata = pageMetadata({
   title: "Contact Us: Call or WhatsApp 24x7",
   description:
-    `Contact ${site.name}, ${site.address.city}. ${contactLine}, ${site.hours.display.toLowerCase()}. Office: ${fullAddress}.`,
+    `${contactLine}, ${site.hours.display.toLowerCase()}. Office: ${fullAddress}.`,
   path: "/contact/",
 });
 

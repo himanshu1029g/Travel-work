@@ -59,7 +59,14 @@ export default async function RoutePage({ params }: PageProps<"/routes/[slug]">)
     <>
       <JsonLd
         data={[
-          serviceJsonLd({ name: r.h1, description: r.metaDescription, path: `/routes/${r.slug}/`, areaServed: [r.from, r.to.replace(/ \(.*\)$/, "")] }),
+          serviceJsonLd({
+            name: r.h1,
+            description: r.metaDescription,
+            path: `/routes/${r.slug}/`,
+            serviceType: r.fareType === "airport" ? "Airport taxi" : "Outstation taxi",
+            areaServed: [r.from, r.to],
+            offers: priced.map(({ v, fare }) => ({ name: `${v.name}, one way, ${r.from} to ${r.to}`, price: fare })),
+          }),
           faqJsonLd(r.faqs),
         ]}
       />

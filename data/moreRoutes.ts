@@ -123,6 +123,20 @@ function expand(r: ShortRoute): RouteInfo {
     ["innova-crysta", "an Innova Crysta"],
   ].flatMap(([id, label]) => (fares[id] === undefined ? [] : [`${formatINR(fares[id])} for ${label}`]));
 
+  // search snippet: lead with the lowest fixed fare when there is one
+  const fareList = Object.values(fares).filter((n): n is number => typeof n === "number");
+  const lowest = fareList.length ? Math.min(...fareList) : undefined;
+  const pricedTitle = lowest === undefined ? "" : `${from} to ${to} Taxi Fare | One-Way from ${formatINR(lowest)}`;
+  const facts = `Book a ${from} to ${to} taxi: about ${km} km, ${time}.`;
+  const pricedDescription = `${facts} One-way from ${formatINR(lowest ?? 0)} with fuel and driver. Sedan, Ertiga, Carens, Innova. Book on WhatsApp 24x7.`;
+  // long place names: drop the car list so the snippet is not cut off
+  const metaDescription =
+    lowest === undefined
+      ? `${facts} Sedan, Ertiga, Kia Carens and Innova with fuel and driver included. Book on WhatsApp.`
+      : pricedDescription.length <= 160
+        ? pricedDescription
+        : `${facts} One-way from ${formatINR(lowest)}, fuel and driver included. Book on WhatsApp 24x7.`;
+
   return {
     slug,
     from,
@@ -133,8 +147,8 @@ function expand(r: ShortRoute): RouteInfo {
     time: `about ${time}`,
     summary: `One-way and round-trip cabs from ${from} to ${to}, about ${km} km.`,
     h1: `${from} to ${to} Taxi`,
-    metaTitle: `${from} to ${to} Taxi | One-Way Cab Fare`,
-    metaDescription: `Book a ${from} to ${to} taxi: about ${km} km, ${time}. Sedan, Ertiga, Kia Carens and Innova with fuel and driver included. Book on WhatsApp.`,
+    metaTitle: lowest !== undefined && pricedTitle.length <= 60 ? pricedTitle : `${from} to ${to} Taxi | One-Way Cab Fare`,
+    metaDescription,
     intro,
     roadNotes: `${road}It is about ${km} km and normally takes ${time} in daytime traffic. ${stop}`,
     suits: toAir

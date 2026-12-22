@@ -1,4 +1,4 @@
-import { pageMetadata, localBusinessJsonLd } from "@/lib/seo";
+import { pageMetadata, localBusinessJsonLd, websiteJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Hero } from "@/components/sections/Hero";
 import { CityTicker } from "@/components/sections/CityTicker";
@@ -23,7 +23,7 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={localBusinessJsonLd()} />
+      <JsonLd data={[websiteJsonLd(), localBusinessJsonLd()]} />
       <Hero />
       <CityTicker />
       <Services />

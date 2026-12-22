@@ -19,7 +19,7 @@ import { CTA } from "@/components/sections/CTA";
 
 export const metadata = pageMetadata({
   title: "Our Fleet: Sedan, Ertiga, Innova, Tempo Traveller",
-  description: `Choose your cab in Ludhiana: ${fleet.map((v) => v.name).join(", ")}. Seats, luggage and per-km rates.`,
+  description: `Compare our cabs: ${fleet.map((v) => v.name).join(", ")}. Seats, luggage and per-km rates.`,
   path: "/fleet/",
 });
 

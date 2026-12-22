@@ -42,3 +42,5 @@ next-env.d.ts
 
 
 .codegraph
+# manual deploy archive
+site.zip
